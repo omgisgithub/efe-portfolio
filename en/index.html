@@ -540,7 +540,7 @@ main{position:relative}
             fixed:+c.dataset.fixed||0,host:c.closest('[data-scene]'),on:false};
   });
   function fit(t){
-    var r=t.c.getBoundingClientRect();
+    var r={width:t.c.offsetWidth,height:t.c.offsetHeight};      // the layout size: a tilted or zoomed parent must not change the canvas
     if(!r.width||!r.height)return;
     var w=t.fixed||Math.round(Math.min(r.width*Math.min(devicePixelRatio||1,2),2560)*(t.mask?.5:1));
     var h=Math.max(2,Math.round(w*r.height/r.width));
@@ -565,7 +565,6 @@ main{position:relative}
     if(video.requestVideoFrameCallback)video.requestVideoFrameCallback(loop);else requestAnimationFrame(loop);
   }
   function refit(){targets.forEach(fit);if(source)targets.forEach(paint);}
-  addEventListener('resize',refit);
 
   poster.onload=function(){
     source=poster;refit();
@@ -603,8 +602,13 @@ main{position:relative}
   // the first scene, as shares of its scroll range: tilt down to Vienna, hold, the six versions come in, they leave, the camera settles again
   var T_TILT=.13,T_HOLD=.17,T_IN=.22,T_OUT=.84,T_BACK=.9;
 
+  // the window's height with a phone's address bar shown (100svh): it stays put while the bar hides and shows, innerHeight does not
+  var small=document.createElement('div');
+  small.style.cssText='position:absolute;left:0;top:0;width:0;height:100vh;height:100svh;visibility:hidden;pointer-events:none';
+  document.body.appendChild(small);
   function measure(){        // while the versions play the camera lifts again until the skyline keeps the bottom 40 % (a third on phones)
-    var h=cityImg.getBoundingClientRect().height||innerHeight*.6,keep=innerHeight*(innerWidth<=860?.33:.4);cityH=h;
+    var vs=small.offsetHeight||innerHeight;
+    var h=cityImg.getBoundingClientRect().height||vs*.6,keep=vs*(innerWidth<=860?.33:.4);cityH=h;
     liftTo=clamp(1-(1-Math.min(1,keep/h))/1.01);
   }
   // before and after: sv 0..1 is the whole day. Each version stands for most of its share of the scroll,
@@ -671,7 +675,12 @@ main{position:relative}
     }
   }
   addEventListener('scroll',onScroll,{passive:true});
-  addEventListener('resize',function(){measure();if(licht)licht.resize();onScroll();});
+  // a phone's address bar hiding or showing fires resize with only the height changed: nothing is re-measured or redrawn then
+  var lastW=innerWidth,lastS=small.offsetHeight,coarse=matchMedia('(pointer:coarse)').matches;
+  addEventListener('resize',function(){
+    if(!coarse||innerWidth!==lastW||small.offsetHeight!==lastS){lastW=innerWidth;lastS=small.offsetHeight;refit();measure();if(licht)licht.resize();}
+    onScroll();
+  });
   measure();onScroll();
 
   // the steps are deep links into the scene: each one to the moment its version stands complete
