@@ -64,12 +64,13 @@ p{margin:0}
 /* ---------- first scene: the sky, then the camera tilts down to Vienna and the day goes by ----------
    The script sets, from the scroll position: --t (how far the camera has tilted down), --ho (headline),
    --u (clock in view), --d and --n (time of day). */
-.scene{position:relative;height:220vh}
-.pin{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;background:#1d2016;--t:0;--u:0;--ho:1;--px:0;--py:0;--d:0;--g:0;--n:0}
+.scene{position:relative;height:620vh}
+.anchor{position:absolute;left:0;top:132vh;width:1px;height:1px}
+.pin{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;background:#1d2016;--t:0;--th:0;--u:0;--ho:1;--px:0;--py:0;--d:0;--g:0;--n:0}
 .zoom{position:absolute;inset:0;transition:transform 3.2s cubic-bezier(.16,.8,.2,1)}
 .pin .sky{transform:translate3d(0,calc(var(--t) * -30vh),0)}
 .pin h1{position:absolute;inset:24% 0 auto;padding:0 var(--gutter);text-align:center;color:#fff;font-size:clamp(40px,8.4vw,150px);line-height:.94;
-  opacity:var(--ho);transform:translate3d(calc(var(--px) * -18px),calc(var(--py) * -10px - var(--t) * 14vh),0)}
+  opacity:var(--ho);transform:translate3d(calc(var(--px) * -18px),calc(var(--py) * -10px - var(--th) * 14vh),0)}
 .city{position:absolute;left:0;bottom:0;width:100%;max-width:none;height:clamp(46vh,34.6vw,62vh);transform:translate3d(0,calc((1 - var(--t)) * 101%),0)}
 /* the city is lit by a shader that knows its depth (licht.js); without WebGL the plain picture stays and is tinted as a whole */
 img.city{object-fit:cover;object-position:51% 0;
@@ -82,6 +83,30 @@ img.city{object-fit:cover;object-position:51% 0;
 .scene:not(.ready) h1{visibility:hidden}
 .scene.ready h1{animation:come 1.8s .5s backwards}
 @keyframes come{from{opacity:0}}
+
+/* ---------- before and after, over the sky: the first picture of uslovie in six versions while the day goes by ----------
+   The six pictures are cut so that the sheet lies in the same place in each; a later version comes through the one before
+   (--r is how far). --w is how present the stage is. The picture itself is never tinted by the scene. */
+.gang{position:absolute;z-index:3;left:0;right:0;top:62px;height:calc(60vh - 62px);display:flex;justify-content:center;align-items:center;padding:0 var(--gutter);
+  --w:0;--fh:min(44vh,29vw);opacity:var(--w);transform:translate3d(0,calc((1 - var(--w)) * 26px),0)}
+.g-text{display:flex;flex-direction:column;flex:none;width:clamp(250px,22vw,330px);height:var(--fh);padding:clamp(18px,1.8vw,26px);
+  background:rgb(16 18 22 / .72);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);color:rgb(255 255 255 / .78)}
+.g-text h2{color:#fff;font-size:clamp(26px,2.4vw,36px)}
+.g-of{margin-top:10px;font-size:13px;color:rgb(255 255 255 / .6)}
+.g-copy{display:grid;margin-top:auto}
+.g-c{grid-area:1 / 1;align-self:end;font-size:15px;opacity:0;transition:opacity .35s}
+.g-c.on{opacity:1}
+.g-c b{display:block;margin-bottom:5px;font:300 clamp(22px,1.9vw,27px)/1.1 var(--serif);letter-spacing:-.025em;color:#fff}
+.g-steps{position:relative;display:flex;margin-top:16px;border-top:1px solid rgb(255 255 255 / .22)}
+.g-steps button{flex:1 1 0;height:38px;padding:0;border:0;background:none;color:rgb(255 255 255 / .55);font:500 13px/1 var(--sans);text-align:left;cursor:pointer}
+.g-steps button:last-of-type{flex:1.6 1 0;text-align:right}
+.g-steps button:hover,.g-steps button.on{color:#fff}
+.g-steps button:focus-visible{outline:2px solid #fff;outline-offset:-3px}
+.g-prog{position:absolute;left:0;top:-1px;width:100%;height:2px;background:var(--blue);transform-origin:0 0;transform:scaleX(var(--p,0));pointer-events:none}
+.g-frame{position:relative;flex:none;height:var(--fh);aspect-ratio:2400/1321;margin:0;overflow:hidden;background:#15171a;
+  box-shadow:0 0 0 1px rgb(255 255 255 / .16),0 28px 64px rgb(10 12 18 / .34)}
+.g-frame img{position:absolute;inset:0;width:100%;height:100%;max-width:none;object-fit:cover}
+.g-frame img+img{opacity:var(--r,0)}
 
 .top{position:absolute;inset:14px 14px auto 14px;display:flex;justify-content:space-between;align-items:flex-start;gap:12px;z-index:5}
 .mark{display:flex;align-items:center;gap:28px;height:48px;padding:0 22px;background:#fff;color:var(--ink);font-size:15px}
@@ -110,8 +135,7 @@ main{position:relative}
 .facts b{display:block;font-weight:500;color:var(--ink)}
 .facts span{display:block;font-size:14px;color:var(--muted)}
 
-/* ---------- before and after: the first picture of uslovie in its first version and as it is today ---------- */
-.fall{padding-bottom:clamp(96px,13vw,190px)}
+/* ---------- a picture compared with another: drag the line ---------- */
 .cmp{--x:50%;position:relative;z-index:3;margin-top:clamp(28px,4vw,56px);aspect-ratio:2400/1321;overflow:hidden;box-shadow:0 0 0 1px var(--line);background:#15171a;cursor:ew-resize;touch-action:pan-y;-webkit-user-select:none;user-select:none}
 .cmp img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:top;pointer-events:none}
 .cmp .was{clip-path:inset(0 calc(100% - var(--x)) 0 0)}
@@ -123,18 +147,6 @@ main{position:relative}
 .cmp-h::after{content:"";position:absolute;top:50%;left:50%;width:46px;height:46px;margin:-23px;background:var(--blue) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23fff' stroke-width='1.8'%3E%3Cpath d='M9 6l-6 6 6 6M15 6l6 6-6 6'/%3E%3C/svg%3E") center/22px no-repeat}
 .cmp input{position:absolute;left:0;bottom:0;width:100%;height:1px;margin:0;opacity:0;pointer-events:none}
 .cmp:has(input:focus-visible) .cmp-h::after{outline:2px solid #fff;outline-offset:-6px}
-.fall-more{display:grid;grid-template-columns:auto minmax(0,1fr);align-items:start;gap:clamp(32px,6.5vw,104px);margin-top:clamp(40px,5.5vw,80px)}
-.steps{display:grid;grid-template-columns:repeat(2,clamp(128px,15vw,204px));gap:clamp(14px,2vw,28px);margin:0}
-.steps figure{margin:0}
-.steps img{width:100%;height:auto;box-shadow:0 0 0 1px var(--line)}
-.steps figcaption{margin-top:8px;font-size:13px;color:var(--muted)}
-.pts{list-style:none;margin:0;padding:0}
-.pts li{padding:20px 0;border-top:1px solid var(--line)}
-.pts li:last-child{border-bottom:1px solid var(--line)}
-.pts b{display:block;font:300 clamp(23px,2.3vw,32px)/1.12 var(--serif);letter-spacing:-.025em;color:var(--ink)}
-.pts span{display:block;max-width:35em;margin-top:7px;font-size:15px;color:var(--muted)}
-
-/* ---------- the work: each page as a film of itself; the first one has chapters, laid out to scale along its time ---------- */
 /* ---------- the work: each page as a film of itself; the first one has chapters, laid out to scale along its time ---------- */
 .work{padding-bottom:clamp(96px,13vw,190px)}
 .lead{max-width:35em;margin-top:18px;font-size:clamp(17px,1.5vw,20px)}
@@ -232,6 +244,15 @@ main{position:relative}
   .city{height:clamp(42vh,34.6vw,62vh)}
   .top{inset:10px 10px auto 10px}
   .mark nav{display:none}
+  .gang{top:64px;height:calc(67vh - 64px);flex-direction:column;justify-content:center;align-items:stretch;--fh:auto}
+  .g-frame{order:-1;width:100%;height:auto}
+  .g-text{width:auto;height:auto;padding:14px 16px 6px}
+  .g-text h2{font-size:22px}
+  .g-of{margin-top:4px}
+  .g-copy{margin-top:12px}
+  .g-c{font-size:14px;min-height:5.6em}
+  .g-c b{font-size:20px}
+  .g-steps{margin-top:8px}
   .mark,.top .btn{height:44px}
   .mark{padding:0 16px}
   .top .btn{padding:0 18px}
@@ -240,8 +261,6 @@ main{position:relative}
   .case-text{grid-template-columns:1fr}
   .werk-list{grid-template-columns:1fr}
   .werk-list li,.werk-list li.wide{grid-column:auto}
-  .fall-more{grid-template-columns:1fr}
-  .steps{grid-template-columns:1fr 1fr;max-width:460px}
   .specs{grid-template-columns:1fr}
   .chapters button{height:20px;font-size:0;padding:0}
   .film-now{display:grid}
@@ -284,6 +303,7 @@ main{position:relative}
 <video id="skysrc" muted loop playsinline preload="auto" aria-hidden="true"></video>
 
 <section class="scene" id="scene" data-scene>
+  <i class="anchor" id="fall"></i>
   <div class="pin day" id="pin">
     <div class="zoom">
       <div class="sky">
@@ -312,6 +332,32 @@ main{position:relative}
       <a class="btn" href="#kontakt">Kontakt</a>
     </header>
 
+    <div class="gang" id="gang">
+      <div class="g-text">
+        <h2>Vorher und nachher</h2>
+        <p class="g-of">uslovie, das erste Bild in sechs Fassungen</p>
+        <div class="g-copy">
+          <p class="g-c"><b>Fassung 1</b>Flach in CSS gezeichnet. Auf dem Blatt läuft noch ein Timer.</p>
+          <p class="g-c"><b>Fassung 2</b>Der erste Render aus Blender. Sauber, aber steril: Das Licht kommt gerade von oben.</p>
+          <p class="g-c"><b>Fassung 3</b>Die Kamera geht in die Schräge. Licht von der Seite, Kratzer im Holz.</p>
+          <p class="g-c"><b>Fassung 4</b>Der Raum wird dunkler, das Blatt liegt mit einer Welle auf dem Tisch.</p>
+          <p class="g-c"><b>Fassung 5</b>Der Stift bekommt eine blaue Kappe, das Blatt ein Karomuster.</p>
+          <p class="g-c"><b>Heute</b>Vier Aufgaben auf dem Blatt. Die Kamera fährt hinein, und das Blatt wird zur Seite.</p>
+        </div>
+        <div class="g-steps" role="group" aria-label="Fassungen">
+          <button type="button">1</button><button type="button">2</button><button type="button">3</button><button type="button">4</button><button type="button">5</button><button type="button">Heute</button>
+          <i class="g-prog"></i>
+        </div>
+      </div>
+      <figure class="g-frame">
+        <img src="img/tag-1.webp" width="2400" height="1321" alt="Fassung 1: ein flach gezeichnetes Blatt mit Stift auf einem Tisch aus einem dunklen Verlauf">
+        <img src="img/tag-2.webp" width="2400" height="1321" alt="Fassung 2: Blatt und Stift von oben auf einem hellen Holztisch, gleichmäßig ausgeleuchtet">
+        <img src="img/tag-3.webp" width="2400" height="1321" alt="Fassung 3: schräger Blick auf den Tisch, Licht von der Seite, Kratzer im Holz">
+        <img src="img/tag-4.webp" width="2400" height="1321" alt="Fassung 4: dunklerer Raum, das Blatt liegt mit einer leichten Welle auf dem Tisch">
+        <img src="img/tag-5.webp" width="2400" height="1321" alt="Fassung 5: Stift mit blauer Kappe, blasses Karomuster auf dem Blatt, dunkle Bildränder">
+        <img src="img/tag-6.webp" width="2400" height="1321" alt="Heute: ein Aufgabenblatt mit vier Aufgaben und ein blauer Kugelschreiber auf einem dunklen Prüfungstisch">
+      </figure>
+    </div>
     <p class="chip hint" aria-hidden="true">Scrollen</p>
     <p class="chip clock" id="clock1" aria-hidden="true">Wien, 12:10 Uhr</p>
   </div>
@@ -386,31 +432,6 @@ main{position:relative}
     </div>
   </section>
 
-  <section class="fall wrap" id="fall">
-    <h2>Vorher und nachher</h2>
-    <p class="lead">Das erste Bild von uslovie: in der ersten Fassung flach in CSS gezeichnet, heute eine Szene aus Blender. Zwischen den beiden liegen die vier Schritte darunter.</p>
-    <div class="cmp" id="cmp">
-      <img src="img/weg-nachher.webp" width="2400" height="1321" loading="lazy" alt="Heutige Fassung: ein Aufgabenblatt mit vier Aufgaben und ein blauer Kugelschreiber auf einem dunklen Prüfungstisch, dahinter Stühle im Halbdunkel">
-      <img class="was" src="img/weg-vorher.webp" width="2400" height="1321" loading="lazy" alt="Erste Fassung: ein flach gezeichnetes Blatt mit Stift auf blaugrauem Grund, darüber eine Menüleiste und eine Überschrift">
-      <span class="chip c-was">Erste Fassung</span>
-      <span class="chip c-now">Heute</span>
-      <i class="cmp-h" aria-hidden="true"></i>
-      <input type="range" min="0" max="100" value="50" aria-label="Vergleich verschieben: links die erste Fassung, rechts die heutige">
-    </div>
-    <div class="fall-more">
-      <div class="steps">
-        <figure><img src="img/weg-2.webp" width="960" height="600" loading="lazy" alt="Zweite Fassung: Blatt und Stift von oben auf einem hellen Holztisch, gleichmäßig ausgeleuchtet"><figcaption>Fassung 2</figcaption></figure>
-        <figure><img src="img/weg-3.webp" width="960" height="600" loading="lazy" alt="Dritte Fassung: schräger Blick auf den Tisch, Licht von der Seite, Stuhlbeine im Hintergrund, Kratzer im Holz"><figcaption>Fassung 3</figcaption></figure>
-        <figure><img src="img/weg-4.webp" width="960" height="600" loading="lazy" alt="Vierte Fassung: dunklerer Raum, das Blatt liegt mit einer leichten Welle auf dem Tisch"><figcaption>Fassung 4</figcaption></figure>
-        <figure><img src="img/weg-5.webp" width="960" height="600" loading="lazy" alt="Fünfte Fassung: der Stift hat eine blaue Kappe, das Blatt unten ein blasses Karomuster, die Ränder des Bildes sind dunkel"><figcaption>Fassung 5</figcaption></figure>
-      </div>
-      <ul class="pts">
-        <li><b>Das Blatt wird zur Seite</b><span>Die Kamera fährt auf das Blatt zu, und wenn sie landet, steht dieselbe Aufgabe an derselben Stelle: jetzt als echte Schrift, mit Feld für die Antwort.</span></li>
-        <li><b>Das karierte Papier ist das Raster</b><span>In der Wortfalle steht jede Zeile auf den Kästchen, die Gleichung mit zwei Zeichen pro Kästchen. Ein anderes Wort streicht das Zeichen durch und schreibt das neue darüber.</span></li>
-        <li><b>Achtzehn Fassungen für das Schlussbild</b><span>Der Tisch auf dem Hügel über den Wolken ist in Blender gerendert. Online ist die achtzehnte Fassung von Licht, Gras und Himmel.</span></li>
-      </ul>
-    </div>
-  </section>
 </main>
 
 <section class="bau" id="bau" data-scene>
@@ -568,11 +589,27 @@ main{position:relative}
   /* ----- scroll: the page is one day ----- */
   var scene=$('scene'),pin=$('pin'),bau=$('bau'),baupin=$('baupin'),dusk=$('kontakt'),dusksky=$('dusksky');
   var tags=[].slice.call(baupin.querySelectorAll('.tag')),names=[].slice.call(baupin.querySelectorAll('.legend b')),paths=[].slice.call(baupin.querySelectorAll('.lines path'));
-  var cityCanvas=$('licht');
+  var cityImg=$('cityimg'),cityCanvas=$('licht'),gang=$('gang'),liftTo=.6;
   var useL=!/[?&](nomod|nolicht)/.test(location.search);      // switch for testing
-  // the first scene, as a share of its scroll range: the camera tilts down to Vienna, then the afternoon goes by
-  var T_TILT=.5;
+  // the first scene, as shares of its scroll range: tilt down to Vienna, hold, the six versions come in, they leave, the camera settles again
+  var T_TILT=.13,T_HOLD=.17,T_IN=.22,T_OUT=.84,T_BACK=.9;
 
+  function measure(){        // while the versions play the camera lifts again until the skyline keeps the bottom 40 % (a third on phones)
+    var h=cityImg.getBoundingClientRect().height||innerHeight*.6,keep=innerHeight*(innerWidth<=860?.33:.4);
+    liftTo=clamp(1-(1-Math.min(1,keep/h))/1.01);
+  }
+  // before and after: sv 0..1 is the whole day. Each version stands for most of its share of the scroll,
+  // then the next one comes through it, scrubbed by the scroll.
+  var gImgs=gang?[].slice.call(gang.querySelectorAll('.g-frame img')):[],gBtns=gang?[].slice.call(gang.querySelectorAll('.g-steps button')):[];
+  var gCopy=gang?[].slice.call(gang.querySelectorAll('.g-c')):[],gProg=gang&&gang.querySelector('.g-prog');
+  var G_N=6,G_END=.75,G_FADE=.22,gCur=-1;
+  function gangSet(sv){
+    var v=Math.min(G_N-1,clamp(sv)*(G_N-1+G_END)),k=Math.min(G_N-2,Math.floor(v)),x=ease((v-k-(1-G_FADE))/G_FADE),cur=x>.5?k+1:k;
+    gImgs.forEach(function(im,i){if(i)im.style.setProperty('--r',i<=k?1:i===k+1?x.toFixed(4):0);});
+    gProg.style.setProperty('--p',(v/(G_N-1)).toFixed(4));
+    if(cur!==gCur){gCur=cur;gBtns.forEach(function(b,i){b.classList.toggle('on',i===cur);b.setAttribute('aria-pressed',i===cur);});
+      gCopy.forEach(function(c,i){c.classList.toggle('on',i===cur);});}
+  }
   function clock(el,min){
     var h=Math.floor(min/60),m=Math.floor(min%60);
     el.textContent='Wien, '+h+':'+(m<10?'0':'')+m+' Uhr';
@@ -588,17 +625,20 @@ main{position:relative}
   }
   function onScroll(){
     var vh=innerHeight;
-    // first scene: tilt down to Vienna, then the light goes from midday over sunset into dusk
+    // first scene: tilt down to Vienna, then the six versions over the sky while the day passes into dusk
     var r=scene.getBoundingClientRect();
     if(r.bottom>-vh){
-      var p=clamp(-r.top/(r.height-vh)),t=ease(p/T_TILT),q=clamp((p-T_TILT)/(.985-T_TILT));
-      var tau=q<.74?.86*q/.74:.86+.14*ease((q-.74)/.26);
+      var p=clamp(-r.top/(r.height-vh)),reveal=ease(p/T_TILT);
+      var lift=ease((p-T_HOLD)/(T_IN-T_HOLD))*(1-ease((p-T_OUT)/(T_BACK-T_OUT)));
+      var t=reveal*(1-(1-liftTo)*lift),sv=clamp((p-T_IN)/(T_OUT-T_IN));
+      var tau=p<T_TILT?0:p<T_OUT?.8*(p-T_TILT)/(T_OUT-T_TILT):p<T_BACK?.8+.06*(p-T_OUT)/(T_BACK-T_OUT):.86+.14*ease((p-T_BACK)/(.985-T_BACK));
       var d=clamp(tau/.82),n=.5*ease((tau-.82)/.18),st=pin.style;
-      st.setProperty('--t',t.toFixed(4));st.setProperty('--u',clamp((t-.78)/.22).toFixed(3));
-      st.setProperty('--ho',clamp(1.25-t*1.9).toFixed(3));
+      st.setProperty('--t',t.toFixed(4));st.setProperty('--th',reveal.toFixed(4));st.setProperty('--u',clamp((reveal-.78)/.22).toFixed(3));
+      st.setProperty('--ho',clamp(1.25-reveal*1.9).toFixed(3));
       st.setProperty('--d',d.toFixed(4));st.setProperty('--g',d.toFixed(4));st.setProperty('--n',n.toFixed(4));
-      pin.classList.toggle('day',d<.002);pin.classList.toggle('noink',t>.66);
+      pin.classList.toggle('day',d<.002);pin.classList.toggle('noink',reveal>.66);
       if(licht)licht.set(tau);
+      if(gang){gang.style.setProperty('--w',lift.toFixed(4));gang.inert=lift<.02;gangSet(sv);}
       clock($('clock1'),12*60+10+tau*540);
     }
     // how it is built
@@ -617,9 +657,15 @@ main{position:relative}
     }
   }
   addEventListener('scroll',onScroll,{passive:true});
-  addEventListener('resize',function(){if(licht)licht.resize();onScroll();});
-  onScroll();
+  addEventListener('resize',function(){measure();if(licht)licht.resize();onScroll();});
+  measure();onScroll();
 
+  // the steps are deep links into the scene: each one to the moment its version stands complete
+  gBtns.forEach(function(b,i){b.addEventListener('click',function(){
+    var sv=(i+(i<G_N-1?.3:.4))/(G_N-1+G_END);                       // the middle of the stretch where version i stands alone
+    var top=scene.getBoundingClientRect().top+scrollY,range=scene.offsetHeight-innerHeight;
+    scrollTo({top:top+(T_IN+(T_OUT-T_IN)*sv)*range,behavior:still?'auto':'smooth'});
+  });});
   // the light on the city
   if(useL&&window.Licht&&cityCanvas){
     Licht.mount(cityCanvas,{albedo:'img/wien-3840.webp',albedoSmall:'img/wien-1920.webp',maps:'img/licht',anchor:[.51,0],clouds:video}).then(function(c){
