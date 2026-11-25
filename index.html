@@ -197,6 +197,17 @@ main{position:relative}
 .lines{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;overflow:visible}
 .lines path{fill:none;stroke:var(--blue);stroke-width:1;stroke-dasharray:1;stroke-dashoffset:calc(1 - var(--k))}
 
+/* ---------- what the sky is made of: the photograph against the repainted frame, then mask, cracks and depth ---------- */
+.werk{padding-bottom:clamp(96px,13vw,190px)}
+.werk h3{margin:0;font:300 clamp(30px,3.4vw,46px)/1.05 var(--serif);letter-spacing:-.03em;color:var(--ink)}
+.cmp.sky{aspect-ratio:16/9;background:#3f69a0}
+.werk-list{display:grid;grid-template-columns:repeat(6,1fr);gap:clamp(36px,4.5vw,64px) clamp(24px,3vw,40px);list-style:none;margin:clamp(32px,4.5vw,64px) 0 0;padding:0}
+.werk-list li{grid-column:span 2}
+.werk-list li.wide{grid-column:span 3}
+.werk-list img{width:100%;height:auto;aspect-ratio:16/10;object-fit:cover;margin-bottom:18px;box-shadow:0 0 0 1px var(--line)}
+.werk-list b{display:block;font:300 clamp(23px,2.3vw,32px)/1.12 var(--serif);letter-spacing:-.025em;color:var(--ink)}
+.werk-list span{display:block;max-width:35em;margin-top:7px;font-size:15px;color:var(--muted)}
+
 /* ---------- the end of the day: the same sky from sunset to night (--n 0..1), stars come out behind the clouds ---------- */
 .dusk{position:relative;height:130vh;color:#fff;background:#23397f}
 .dusk-pin{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden}
@@ -227,6 +238,8 @@ main{position:relative}
   .clock{right:10px;bottom:10px}
   .facts{grid-template-columns:1fr 1fr}
   .case-text{grid-template-columns:1fr}
+  .werk-list{grid-template-columns:1fr}
+  .werk-list li,.werk-list li.wide{grid-column:auto}
   .fall-more{grid-template-columns:1fr}
   .steps{grid-template-columns:1fr 1fr;max-width:460px}
   .specs{grid-template-columns:1fr}
@@ -433,6 +446,26 @@ main{position:relative}
   </div>
 </section>
 
+<section class="werk wrap" id="himmel">
+  <h3>Woraus der Himmel gemacht ist</h3>
+  <p class="lead">Der Himmel ist ein echter Zeitraffer, die Stadt ein Gemälde von Bernardo Bellotto. Was dazwischen passiert, in fünf Schritten.</p>
+  <div class="cmp sky">
+    <img src="img/bau-gemalt.webp" width="2560" height="1440" loading="lazy" alt="Dasselbe Bild neu gemalt: gedämpftes Blau, warmer Horizont, die Wolken in cremigen Flächen wie mit dem Pinsel gesetzt">
+    <img class="was" src="img/bau-foto.webp" width="2560" height="1440" loading="lazy" alt="Ein Bild aus dem Zeitraffer: weiße Haufenwolken vor kräftig blauem Himmel, fotografiert">
+    <span class="chip c-was">Zeitraffer</span>
+    <span class="chip c-now">Neu gemalt</span>
+    <i class="cmp-h" aria-hidden="true"></i>
+    <input type="range" min="0" max="100" value="50" aria-label="Vergleich verschieben: links das Foto aus dem Zeitraffer, rechts dasselbe Bild neu gemalt">
+  </div>
+  <ul class="werk-list">
+    <li class="wide"><b>Echte Wolken</b><span>Ein Zeitraffer von Wolken über Hof an der Saale, aufgenommen mit 9504 × 6336 Pixeln. Die Seite zeigt einen Ausschnitt davon: 660 Bilder in einer Schleife.</span></li>
+    <li class="wide"><b>Neu gemalt</b><span>Jedes der 660 Bilder wird neu eingefärbt: die Wolken nach ihrer Helligkeit, der Himmel nach der Höhe, beides abgestimmt auf Bellottos Horizont. Danach zieht ein Kuwahara-Filter die Flächen zu Pinselstrichen zusammen.</span></li>
+    <li><img src="img/bau-maske.webp" width="1280" height="719" loading="lazy" alt="Die Maske zum selben Bild: offener Himmel weiß, Wolken schwarz, mit weichen Rändern"><b>Maske</b><span>Zu jedem Bild gibt es eine zweite Fassung, die nur Wolke oder Himmel kennt. Sie ist über die Nachbarbilder gemittelt, damit sie nicht flackert, und liegt im selben Video unter dem Bild.</span></li>
+    <li><img src="img/bau-risse.webp" width="640" height="400" loading="lazy" alt="Ausschnitt des gemalten Himmels in Originalgröße: ein feines Netz aus Rissen liegt über Blau und Wolke"><b>Risse</b><span>Die feinen Risse sind nicht gezeichnet. Sie stammen aus dem Scan von Bellottos Himmel und liegen als eigene Schicht über dem Video.</span></li>
+    <li><img src="img/bau-tiefe.webp" width="1064" height="664" loading="lazy" alt="Oben ein Ausschnitt des Gemäldes mit dem Stephansdom, unten dieselbe Stelle als Tiefenkarte in Grautönen: nah ist hell, fern ist dunkel"><b>Tiefe</b><span>Die Stadt ist aus dem Gemälde ausgeschnitten. Eine Tiefenkarte sagt für jeden Punkt, wie weit er entfernt ist. Daraus rechnet ein Shader das Licht für jede Uhrzeit, zündet in der Dämmerung die Fenster an und legt die Schatten derselben Wolken auf das Land.</span></li>
+  </ul>
+</section>
+
 <section class="dusk" id="kontakt" data-scene>
   <div class="dusk-pin">
     <div class="sky" id="dusksky">
@@ -612,8 +645,7 @@ main{position:relative}
 </script>
 <script>
 // before / after: drag the line, or use the arrow keys; it sweeps across once when it first comes into view
-(function(){
-  var c=document.getElementById('cmp');if(!c)return;
+[].forEach.call(document.querySelectorAll('.cmp'),function(c){
   var input=c.querySelector('input'),used=false,drag=null;
   function set(v){v=Math.max(0,Math.min(100,v));c.style.setProperty('--x',v.toFixed(2)+'%');input.value=Math.round(v);
     c.classList.toggle('lo',v<16);c.classList.toggle('hi',v>84);}
@@ -641,7 +673,7 @@ main{position:relative}
     });
   },{threshold:.6});
   io.observe(c);
-})();
+});
 </script>
 <script>
 // the films of the pages: loaded shortly before they come into view, playing only while they are on screen;
