@@ -1,0 +1,776 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Efe Seyhan, web designer in Vienna</title>
+<meta name="description" content="Personal portfolio of Efe Seyhan, Vienna: websites I designed and built myself.">
+<link rel="alternate" hreflang="de" href="https://www.efe.works/">
+<link rel="alternate" hreflang="en" href="https://www.efe.works/en/">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,300;6..72,400&family=Schibsted+Grotesk:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="preload" as="image" href="../img/gemalt-poster.jpg">
+<style>
+:root{
+  --paper:#fff;
+  --ink:#000;
+  --text:#23262b;
+  --muted:#667080;
+  --line:#e3e6eb;
+  --blue:#1650e0;
+  --blue-deep:#0f3bb0;
+  --serif:"Newsreader", "Iowan Old Style", Georgia, serif;
+  --sans:"Schibsted Grotesk", "Helvetica Neue", Arial, sans-serif;
+  --wrap:1240px;
+  --gutter:clamp(16px, 3.4vw, 40px);
+  --edge:max(var(--gutter), calc((100vw - var(--wrap)) / 2 + var(--gutter)));   /* left edge of the text column */
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;scrollbar-width:none}
+html::-webkit-scrollbar,body::-webkit-scrollbar{display:none}
+html,body{overflow-x:clip}
+body{margin:0;background:var(--paper);color:var(--text);font:400 16px/1.5 var(--sans);-webkit-font-smoothing:antialiased}
+img,canvas{display:block;max-width:100%}
+a{color:inherit}
+h1,h2{font-family:var(--serif);font-weight:300;letter-spacing:-.035em;margin:0;font-optical-sizing:auto;text-wrap:balance}
+h2{color:var(--ink);font-size:clamp(34px,4.3vw,58px);line-height:1}
+p{margin:0}
+:focus-visible{outline:2px solid var(--blue);outline-offset:3px}
+.wrap{max-width:var(--wrap);margin:0 auto;padding:0 var(--gutter)}
+.btn{display:inline-flex;align-items:center;justify-content:center;height:48px;padding:0 26px;border:0;background:var(--blue);color:#fff;font:500 15px/1 var(--sans);text-decoration:none;white-space:nowrap;cursor:pointer}
+.btn:hover{background:var(--blue-deep)}
+#skysrc{position:fixed;left:0;top:0;width:2px;height:2px;opacity:0;pointer-events:none}
+
+/* ---------- the sky ----------
+   One real video is drawn twice: as the picture (.pic) and as a mask of where its clouds are (.mask).
+   Whatever sits in .ink is white on black, gets multiplied by the mask and is then screened onto the picture:
+   it shows in open sky and disappears behind the clouds.
+   --d (0 midday .. 1 sunset) and --n (0 .. 1 night) colour the same footage for the time of day. */
+.sky{position:absolute;inset:0;isolation:isolate}
+.sky canvas{position:absolute;inset:0;width:100%;height:100%}
+.sky .pic{filter:grayscale(var(--g)) contrast(calc(1 + .5 * var(--g))) brightness(calc(1 - .1 * var(--g) - .45 * var(--n)))}
+.tod{position:absolute;inset:0;pointer-events:none}
+.tod.sm{mix-blend-mode:multiply;background:linear-gradient(#ffe2cf,#ffc7a1 55%,#ffd693);opacity:calc(var(--d) * (1 - var(--n)))}
+.tod.ss{mix-blend-mode:screen;background:linear-gradient(#1f2a6b,#5a3a86 34%,#b94f6e 62%,#ec8a4d 86%,#f6b468);opacity:calc(var(--d) * var(--d) * (1 - var(--n)))}
+.tod.nm{mix-blend-mode:multiply;background:#8d9bc4;opacity:var(--n)}
+.tod.ns{mix-blend-mode:screen;background:linear-gradient(#01040f,#050d28 55%,#0b1c48);opacity:var(--n)}
+.day .sky .pic,.bau .sky .pic{filter:none}
+.day .tod{display:none}
+.noink .ink{display:none}
+.ink{position:absolute;inset:0;background:#000;mix-blend-mode:screen}
+.ink .mask{mix-blend-mode:multiply;pointer-events:none}
+.varnish{position:absolute;inset:0;background:url(../img/firnis.webp) center/cover;mix-blend-mode:multiply;pointer-events:none}
+@supports not (mix-blend-mode:screen){ .ink{background:none} .ink .mask,.tod,.varnish{display:none} }
+
+/* ---------- first scene: the sky, then the camera tilts down to Vienna and the day goes by ----------
+   The script sets, from the scroll position: --t (how far the camera has tilted down), --ho (headline),
+   --u (clock in view), --d and --n (time of day). */
+.scene{position:relative;height:620vh}
+.anchor{position:absolute;left:0;top:132vh;width:1px;height:1px}
+.pin{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;background:#1d2016;--t:0;--th:0;--u:0;--ho:1;--px:0;--py:0;--d:0;--g:0;--n:0}
+.zoom{position:absolute;inset:0;transition:transform 3.2s cubic-bezier(.16,.8,.2,1)}
+.pin .sky{transform:translate3d(0,calc(var(--t) * -30vh),0)}
+.pin h1{position:absolute;inset:24% 0 auto;padding:0 var(--gutter);text-align:center;color:#fff;font-size:clamp(40px,8.4vw,150px);line-height:.94;
+  opacity:var(--ho);transform:translate3d(calc(var(--px) * -18px),calc(var(--py) * -10px - var(--th) * 14vh),0)}
+.city{position:absolute;left:0;bottom:0;width:100%;max-width:none;height:clamp(46vh,34.6vw,62vh);transform:translate3d(0,calc((1 - var(--t)) * 101%),0)}
+/* the city is lit by a shader that knows its depth (licht.js); without WebGL the plain picture stays and is tinted as a whole */
+img.city{object-fit:cover;object-position:51% 0;
+  filter:sepia(calc(var(--d) * .45)) saturate(calc(1 + var(--d) * .35)) brightness(calc(1.02 - var(--d) * .34 - var(--n) * .5)) contrast(calc(1 + var(--d) * .08))}
+.pin:not(.lit) canvas.city,.pin.lit img.city{visibility:hidden}
+.veil{position:absolute;inset:0;background:#fff;opacity:0;pointer-events:none;transition:opacity 2s ease .15s}
+/* one entrance: out of a white cloud into the open sky, then the headline */
+.scene:not(.ready) .zoom{transform:scale(1.22)}
+.scene:not(.ready) .veil{opacity:1}
+.scene:not(.ready) h1{visibility:hidden}
+.scene.ready h1{animation:come 1.8s .5s backwards}
+@keyframes come{from{opacity:0}}
+
+/* ---------- before and after, over the sky: the first picture of uslovie in six versions while the day goes by ----------
+   The six pictures are cut so that the sheet lies in the same place in each; a later version comes through the one before
+   (--r is how far). --w is how present the stage is. The picture itself is never tinted by the scene. */
+.gang{position:absolute;z-index:3;left:0;right:0;top:62px;height:calc(60vh - 62px);display:flex;justify-content:center;align-items:center;padding:0 var(--gutter);
+  --w:0;--fh:min(44vh,29vw);opacity:var(--w);transform:translate3d(0,calc((1 - var(--w)) * 26px),0)}
+.g-text{display:flex;flex-direction:column;flex:none;width:clamp(250px,22vw,330px);height:var(--fh);padding:clamp(18px,1.8vw,26px);
+  background:rgb(16 18 22 / .72);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);color:rgb(255 255 255 / .78)}
+.g-text h2{color:#fff;font-size:clamp(26px,2.4vw,36px)}
+.g-of{margin-top:10px;font-size:13px;color:rgb(255 255 255 / .6)}
+.g-copy{display:grid;margin-top:auto}
+.g-c{grid-area:1 / 1;align-self:end;font-size:15px;opacity:0;transition:opacity .35s}
+.g-c.on{opacity:1}
+.g-c b{display:block;margin-bottom:5px;font:300 clamp(22px,1.9vw,27px)/1.1 var(--serif);letter-spacing:-.025em;color:#fff}
+.g-steps{position:relative;display:flex;margin-top:16px;border-top:1px solid rgb(255 255 255 / .22)}
+.g-steps button{flex:1 1 0;height:38px;padding:0;border:0;background:none;color:rgb(255 255 255 / .55);font:500 13px/1 var(--sans);text-align:left;cursor:pointer}
+.g-steps button:last-of-type{flex:1.6 1 0;text-align:right}
+.g-steps button:hover,.g-steps button.on{color:#fff}
+.g-steps button:focus-visible{outline:2px solid #fff;outline-offset:-3px}
+.g-prog{position:absolute;left:0;top:-1px;width:100%;height:2px;background:var(--blue);transform-origin:0 0;transform:scaleX(var(--p,0));pointer-events:none}
+.g-frame{position:relative;flex:none;height:var(--fh);aspect-ratio:2400/1321;margin:0;overflow:hidden;background:#15171a;
+  box-shadow:0 0 0 1px rgb(255 255 255 / .16),0 28px 64px rgb(10 12 18 / .34)}
+.g-frame img{position:absolute;inset:0;width:100%;height:100%;max-width:none;object-fit:cover}
+.g-frame img+img{opacity:var(--r,0)}
+
+.top{position:absolute;inset:14px 14px auto 14px;display:flex;justify-content:space-between;align-items:flex-start;gap:12px;z-index:5}
+.mark{display:flex;align-items:center;gap:28px;height:48px;padding:0 22px;background:#fff;color:var(--ink);font-size:15px}
+.mark b{font:500 19px/1 var(--sans);letter-spacing:-.02em}
+.mark nav{display:flex;gap:22px}
+.mark nav a{text-decoration:none;color:var(--text)}
+.mark nav a:hover{color:var(--blue)}
+.top-r{display:flex;gap:8px}
+.top .btn{background:#fff;color:var(--ink)}
+.top .btn.lang{padding:0 16px}
+.top .btn:hover{background:#eaf1ff}
+.chip{position:absolute;z-index:4;height:34px;padding:0 14px;display:grid;place-items:center;background:#fff;color:var(--ink);font-size:13px;white-space:nowrap}
+.hint{left:50%;bottom:18px;transform:translateX(-50%);opacity:calc(1 - var(--t) * 6);pointer-events:none}
+.clock{right:14px;bottom:14px;opacity:var(--u)}
+
+/* ---------- the white part of the page, with the shadows of the same clouds drifting over it ---------- */
+main{position:relative}
+.rail{position:absolute;inset:0;z-index:2;pointer-events:none;overflow:clip}
+.shade{position:sticky;top:0;left:0;width:100%;height:100vh;height:100svh;mix-blend-mode:multiply;opacity:.05;filter:blur(16px)}
+.intro{display:grid;grid-template-columns:clamp(190px,23vw,310px) 1fr;align-items:end;gap:clamp(28px,6.5vw,104px);padding-block:clamp(64px,9vw,128px) clamp(48px,6vw,80px)}
+.me{margin:0}
+.me img{width:100%;height:auto;box-shadow:0 0 0 1px var(--line)}
+.who{display:flex;align-items:center;gap:18px;font-size:15px;color:var(--text)}
+.who::after{content:"";width:clamp(28px,6vw,72px);height:1px;background:var(--line)}
+.say{max-width:17em;margin:22px 0 0;font:300 clamp(26px,3.3vw,46px)/1.12 var(--serif);letter-spacing:-.03em;color:var(--ink)}
+.facts{display:grid;grid-template-columns:repeat(4,1fr);gap:28px 32px;list-style:none;margin:0 auto;padding:0 var(--gutter) clamp(88px,11vw,152px);max-width:var(--wrap)}
+.facts li{padding-left:16px;border-left:2px solid var(--blue)}
+.facts b{display:block;font-weight:500;color:var(--ink)}
+.facts span{display:block;font-size:14px;color:var(--muted)}
+
+/* ---------- a picture compared with another: drag the line ---------- */
+.cmp{--x:50%;position:relative;z-index:3;margin-top:clamp(28px,4vw,56px);aspect-ratio:2400/1321;overflow:hidden;box-shadow:0 0 0 1px var(--line);background:#15171a;cursor:ew-resize;touch-action:pan-y;-webkit-user-select:none;user-select:none}
+.cmp img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:top;pointer-events:none}
+.cmp .was{clip-path:inset(0 calc(100% - var(--x)) 0 0)}
+.cmp .chip{top:14px;transition:opacity .2s}
+.cmp .c-was{left:14px}
+.cmp .c-now{right:14px}
+.cmp.lo .c-was,.cmp.hi .c-now{opacity:0}
+.cmp-h{position:absolute;z-index:3;top:0;bottom:0;left:var(--x);width:2px;margin-left:-1px;background:var(--blue)}
+.cmp-h::after{content:"";position:absolute;top:50%;left:50%;width:46px;height:46px;margin:-23px;background:var(--blue) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23fff' stroke-width='1.8'%3E%3Cpath d='M9 6l-6 6 6 6M15 6l6 6-6 6'/%3E%3C/svg%3E") center/22px no-repeat}
+.cmp input{position:absolute;left:0;bottom:0;width:100%;height:1px;margin:0;opacity:0;pointer-events:none}
+.cmp:has(input:focus-visible) .cmp-h::after{outline:2px solid #fff;outline-offset:-6px}
+/* ---------- the work: each page as a film of itself; the first one has chapters, laid out to scale along its time ---------- */
+.work{padding-bottom:clamp(96px,13vw,190px)}
+.lead{max-width:35em;margin-top:18px;font-size:clamp(17px,1.5vw,20px)}
+.case{margin-top:clamp(28px,4vw,56px)}
+.film{position:relative;z-index:3;display:block;aspect-ratio:16/10;overflow:hidden;background:#101114;box-shadow:0 0 0 1px var(--line)}      /* above the cloud shadows: they would smear the picture */
+.film video,.film img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.film-now{display:none;left:10px;bottom:10px}      /* names the chapter where the bar below has no room for words */
+.chapters{position:relative;display:flex;border-bottom:1px solid var(--line)}
+.chapters button{flex:var(--f,1) 1 0;min-width:0;height:46px;padding:0 0 0 12px;border:0;border-left:1px solid var(--line);background:none;overflow:hidden;
+  font:400 13px/46px var(--sans);color:var(--muted);text-align:left;white-space:nowrap;cursor:pointer}
+.chapters button:first-child{border-left:0;padding-left:0}
+.chapters button:hover{color:var(--blue)}
+.chapters button.on{color:var(--ink)}
+.chapters button:focus-visible{outline-offset:-2px}
+.chapters .prog{position:absolute;left:0;top:0;width:100%;height:2px;background:var(--blue);transform-origin:0 0;transform:scaleX(var(--p,0));pointer-events:none}
+.case-text{display:grid;grid-template-columns:clamp(190px,23vw,310px) 1fr;gap:20px clamp(28px,6.5vw,104px);margin-top:clamp(24px,3vw,40px)}
+.work h3{margin:0;font:300 clamp(30px,3.4vw,46px)/1.05 var(--serif);letter-spacing:-.03em;color:var(--ink)}
+.kind{margin-top:8px;font-size:14px;color:var(--muted)}
+.about{max-width:35em;font-size:clamp(16px,1.35vw,18px)}
+.specs{display:grid;grid-template-columns:repeat(3,1fr);gap:0 32px;margin:26px 0 0}
+.specs div{padding:13px 0;border-top:1px solid var(--line)}
+.specs dt{font-size:13px;color:var(--muted)}
+.specs dd{margin:3px 0 0;font-size:15px;color:var(--ink)}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:clamp(40px,5.5vw,80px) clamp(24px,4.5vw,64px);margin-top:clamp(64px,8vw,120px)}
+.pair article:nth-child(even){margin-top:clamp(40px,7vw,104px)}
+.pair h3{margin-top:18px;font-size:clamp(26px,2.6vw,36px)}
+.pair .about{margin-top:8px;font-size:15px;color:var(--muted)}
+.more{margin-top:8px;font-size:14px}
+.more a{color:var(--blue)}
+
+/* ---------- how it is built: the same sky, small, taken apart while you scroll (--e 0..1, --k labels) ---------- */
+.bau{position:relative;height:260vh}
+.bau-pin{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;--e:0;--k:0;--gap:min(200px,21vh);--d:0;--g:0;--n:0}
+.explain{position:absolute;left:var(--edge);top:50%;z-index:2;width:min(33vw,430px);transform:translateY(-50%)}
+.explain h3{margin:0;font:300 clamp(34px,4.3vw,58px)/1 var(--serif);letter-spacing:-.035em;color:var(--ink);text-wrap:balance}
+.explain p{margin-top:20px;font-size:17px}
+.legend{list-style:none;margin:26px 0 0;padding:0;border-top:1px solid var(--line)}
+.legend li{display:grid;grid-template-columns:26px 1fr;gap:2px 14px;padding:13px 0;border-bottom:1px solid var(--line)}
+.legend i{grid-row:1 / 3;width:26px;height:26px;border-radius:50%;display:grid;place-items:center;background:var(--blue);color:#fff;font:600 13px/1 var(--sans)}
+.legend b{font-weight:500;color:var(--ink);justify-self:start}
+.legend span{font-size:14px;color:var(--muted)}
+.explain .note{margin-top:16px;font-size:14px;color:var(--muted)}
+.world{position:absolute;right:max(var(--gutter),3vw);top:50%;width:min(49vw,800px);aspect-ratio:16/9;transform:translateY(-50%);perspective:2400px}
+.stack{position:absolute;inset:0;transform-style:preserve-3d;will-change:transform;
+  transform:rotateX(calc(58deg * var(--e))) rotateZ(calc(-33deg * var(--e))) scale(calc(1 - .22 * var(--e)))}
+.ly{position:absolute;inset:0;overflow:hidden}
+.ly::after{content:"";position:absolute;inset:0;border:2px solid var(--blue);opacity:calc(var(--e) * .6);pointer-events:none}
+.ly b{position:absolute;inset:23% 0 auto;text-align:center;font:300 clamp(18px,3.5vw,58px)/.94 var(--serif);letter-spacing:-.035em;color:#fff}
+.l-sky{transform:translateZ(calc(var(--gap) * -1 * var(--e)))}
+.l-sky .ink{opacity:calc(1 - var(--e) * 1.7)}
+.l-txt{background:#eef3ff;opacity:calc(var(--e) * 2.4)}
+.l-txt b{color:var(--blue-deep)}
+.l-msk{transform:translateZ(calc(var(--gap) * var(--e)));opacity:calc(var(--e) * 2.4);background:var(--blue);isolation:isolate}
+.l-msk canvas{position:absolute;inset:0;width:100%;height:100%;filter:invert(1);mix-blend-mode:screen}
+.axis{position:absolute;width:0;height:calc(var(--gap) * 2 * var(--e));border-left:2px dashed rgb(22 80 224 / .55);opacity:var(--k);
+  transform-origin:0 0;transform:translateZ(calc(var(--gap) * -1 * var(--e))) rotateX(90deg)}
+.axis:nth-of-type(1){left:0;top:0}.axis:nth-of-type(2){left:100%;top:0}.axis:nth-of-type(3){left:0;top:100%}.axis:nth-of-type(4){left:100%;top:100%}
+.tag{position:absolute;left:0;top:0;width:0;height:0;opacity:var(--k);
+  transform:translateZ(calc(var(--z) * var(--gap) * var(--e))) rotateZ(calc(33deg * var(--e))) rotateX(calc(-58deg * var(--e))) scale(calc(1 / (1 - .22 * var(--e)))) translateZ(60px)}
+.tag b{position:absolute;left:-13px;top:-13px;width:26px;height:26px;border-radius:50%;display:grid;place-items:center;background:var(--blue);color:#fff;font:600 13px/1 var(--sans)}
+.lines{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;overflow:visible}
+.lines path{fill:none;stroke:var(--blue);stroke-width:1;stroke-dasharray:1;stroke-dashoffset:calc(1 - var(--k))}
+
+/* ---------- how the page is built, in one place: the idea, the sky (photograph against repainted frame, cracks), the city (depth), then the text behind the clouds ---------- */
+.werk{padding-bottom:clamp(40px,6vw,88px)}
+.cmp.sky{aspect-ratio:16/9;background:#3f69a0}
+.werk-list{display:grid;grid-template-columns:repeat(6,1fr);gap:clamp(36px,4.5vw,64px) clamp(24px,3vw,40px);list-style:none;margin:clamp(32px,4.5vw,64px) 0 0;padding:0}
+.werk-list li{grid-column:span 3}
+.werk-list img{width:100%;height:auto;aspect-ratio:16/10;object-fit:cover;margin-bottom:18px;box-shadow:0 0 0 1px var(--line)}
+.werk-list b{display:block;font:300 clamp(23px,2.3vw,32px)/1.12 var(--serif);letter-spacing:-.025em;color:var(--ink)}
+.werk-list span{display:block;max-width:35em;margin-top:7px;font-size:15px;color:var(--muted)}
+
+/* ---------- the end of the day: the same sky from sunset to night (--n 0..1), stars come out behind the clouds ---------- */
+.dusk{position:relative;height:130vh;color:#fff;background:#23397f}
+.dusk-pin{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden}
+.dusk .sky{--d:1;--g:1;--n:.5}
+.stars{position:absolute;inset:0;background:url(../img/night.webp) center top/1200px auto;opacity:calc((var(--n) - .5) * (var(--n) - .5) * 4)}
+.dusk-in{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;text-align:center;padding:clamp(84px,15vh,170px) var(--gutter) 0}
+.dusk h2{color:#fff;font-size:clamp(38px,6.8vw,112px);line-height:.96;max-width:9.5em}
+.dusk-in.over{z-index:3;pointer-events:none}
+.dusk-in.over h2{visibility:hidden}
+.dusk-in.over p{max-width:26em;margin-top:26px;font-size:17px;color:rgb(255 255 255 / .92)}
+.dusk-in.over .btn{margin-top:26px;background:#fff;color:var(--ink);pointer-events:auto;box-shadow:0 14px 34px -14px rgb(20 10 40 / .5)}
+.dusk-in.over .btn:hover{background:#eaf1ff}
+.dusk .clock{opacity:1}
+.foot{padding:22px 0 26px;font-size:13px;color:rgb(255 255 255 / .72);background:#040919}
+.foot .wrap{display:grid;grid-template-columns:auto 1fr;gap:10px 48px}
+.foot a{color:#fff}
+.foot p{max-width:62em}
+
+/* ---------- small screens ---------- */
+@media (max-width:860px){
+  .pin h1{inset:27% 0 auto;font-size:clamp(40px,12.4vw,84px)}
+  .city{height:clamp(42vh,34.6vw,62vh)}
+  .top{inset:10px 10px auto 10px}
+  .mark nav{display:none}
+  .gang{top:64px;height:calc(67vh - 64px);flex-direction:column;justify-content:center;align-items:stretch;--fh:auto}
+  .g-frame{order:-1;width:100%;height:auto}
+  .g-text{width:auto;height:auto;padding:14px 16px 6px}
+  .g-text h2{font-size:22px}
+  .g-of{margin-top:4px}
+  .g-copy{margin-top:12px}
+  .g-c{font-size:14px;min-height:5.6em}
+  .g-c b{font-size:20px}
+  .g-steps{margin-top:8px}
+  .mark,.top .btn{height:44px}
+  .mark{padding:0 16px}
+  .top .btn{padding:0 18px}
+  .top .btn.lang{padding:0 13px}
+  .clock{right:10px;bottom:10px}
+  .facts{grid-template-columns:1fr 1fr}
+  .case-text{grid-template-columns:1fr}
+  .werk-list{grid-template-columns:1fr}
+  .werk-list li{grid-column:auto}
+  .specs{grid-template-columns:1fr}
+  .chapters button{height:20px;font-size:0;padding:0}
+  .film-now{display:grid}
+  .film-now:empty{display:none}
+  .bau-pin{--gap:min(150px,17vh)}
+  .world{left:6vw;right:auto;top:15%;width:88vw;transform:none}
+  .explain{left:var(--gutter);right:var(--gutter);top:auto;bottom:20px;width:auto;transform:none}
+  .explain h3{font-size:clamp(26px,7.4vw,34px)}
+  .explain p,.explain .note{display:none}
+  .legend{margin-top:16px}
+  .legend li{padding:9px 0}
+  .lines{display:none}
+  .foot .wrap{grid-template-columns:1fr}
+  .dusk-in{padding-top:44vh;padding-top:44svh}
+}
+@media (min-width:861px) and (max-height:800px){
+  .city{height:clamp(46vh,34.6vw,57vh)}
+  .explain h3{font-size:clamp(28px,3.3vw,42px)}
+  .explain p{display:none}
+}
+@media (max-width:620px){
+  .intro{grid-template-columns:1fr;align-items:start}
+  .me{width:min(46vw,200px)}
+  .cmp .chip{top:10px;height:28px;padding:0 10px;font-size:12px}
+  .cmp .c-was{left:10px}
+  .cmp .c-now{right:10px}
+  .pair{grid-template-columns:1fr}
+  .pair article:nth-child(even){margin-top:0}
+}
+@media (max-width:420px){
+  .facts{grid-template-columns:1fr}
+}
+@media (prefers-reduced-motion:reduce){
+  .zoom,.veil{transition:none}
+  .scene.ready h1{animation:none}
+}
+</style>
+</head>
+<body>
+
+<video id="skysrc" muted loop playsinline preload="auto" aria-hidden="true"></video>
+
+<section class="scene" id="scene" data-scene>
+  <i class="anchor" id="fall"></i>
+  <div class="pin day" id="pin">
+    <div class="zoom">
+      <div class="sky">
+        <canvas class="pic" data-sky="pic"></canvas>
+        <i class="tod sm"></i><i class="tod ss"></i><i class="tod nm"></i><i class="tod ns"></i>
+        <div class="ink">
+          <h1>Web design and code<br>by one person</h1>
+          <canvas class="mask" data-sky="mask"></canvas>
+        </div>
+        <i class="varnish"></i>
+      </div>
+    </div>
+    <canvas class="city" id="licht" aria-hidden="true"></canvas>
+    <img class="city" id="cityimg" src="../img/wien-1920.webp" srcset="../img/wien-1920.webp 1920w, ../img/wien-3840.webp 3840w" sizes="100vw" width="3840" height="1329" alt="Vienna around 1760, seen from the Belvedere: the Karlskirche on the left, St Stephen’s Cathedral in the middle, the Salesian church on the right. Painting by Bernardo Bellotto.">
+    <div class="veil"></div>
+
+    <header class="top">
+      <div class="mark">
+        <b>Efe Seyhan</b>
+        <nav aria-label="Page">
+          <a href="#arbeiten">Work</a>
+          <a href="#fall">Before and after</a>
+          <a href="#technik">How it is built</a>
+        </nav>
+      </div>
+      <div class="top-r"><a class="btn lang" href="../" lang="de" hreflang="de" aria-label="Deutsche Fassung">DE</a><a class="btn" href="#kontakt">Contact</a></div>
+    </header>
+
+    <div class="gang" id="gang">
+      <div class="g-text">
+        <h2>Before and after</h2>
+        <p class="g-of">The first picture of my project uslovie, in six versions</p>
+        <div class="g-copy">
+          <p class="g-c"><b>Version 1</b>Drawn flat in CSS. A timer still runs on the sheet.</p>
+          <p class="g-c"><b>Version 2</b>The first render from Blender. Clean but sterile: the light comes straight from above.</p>
+          <p class="g-c"><b>Version 3</b>The camera tilts. Light from the side, scratches in the wood.</p>
+          <p class="g-c"><b>Version 4</b>The room gets darker, the sheet lies on the desk with a slight wave.</p>
+          <p class="g-c"><b>Version 5</b>The pen gets a blue cap, the sheet a squared pattern.</p>
+          <p class="g-c"><b>Today</b>The sheet is full of tasks. The camera flies in, and the sheet becomes the page.</p>
+        </div>
+        <div class="g-steps" role="group" aria-label="Versions">
+          <button type="button">1</button><button type="button">2</button><button type="button">3</button><button type="button">4</button><button type="button">5</button><button type="button">Today</button>
+          <i class="g-prog"></i>
+        </div>
+      </div>
+      <figure class="g-frame">
+        <img src="../img/tag-1.webp" width="2400" height="1321" alt="Version 1: a sheet and a pen drawn flat on a desk made of a dark gradient">
+        <img src="../img/tag-2.webp" width="2400" height="1321" alt="Version 2: sheet and pen from above on a light wooden desk, evenly lit">
+        <img src="../img/tag-3.webp" width="2400" height="1321" alt="Version 3: the desk seen at an angle, light from the side, scratches in the wood">
+        <img src="../img/tag-4.webp" width="2400" height="1321" alt="Version 4: a darker room, the sheet lies on the desk with a slight wave">
+        <img src="../img/tag-5.webp" width="2400" height="1321" alt="Version 5: a pen with a blue cap, a pale squared pattern on the sheet, dark edges">
+        <img src="../img/tag-6.webp" width="2400" height="1321" alt="Today: a task sheet full of tasks and a blue ballpoint pen on a dark exam desk">
+      </figure>
+    </div>
+    <p class="chip hint" aria-hidden="true">Scroll</p>
+    <p class="chip clock" id="clock1" aria-hidden="true">Vienna, 12:10</p>
+  </div>
+</section>
+
+<main data-scene>
+  <div class="rail" aria-hidden="true"><canvas class="shade" data-sky="mask" data-fixed="96" data-ay="0"></canvas></div>
+
+  <section class="intro wrap">
+    <figure class="me"><img src="../img/efe.webp" width="880" height="1100" loading="lazy" alt="Portrait of Efe Seyhan"></figure>
+    <div>
+      <p class="who">Efe Seyhan, web designer and creative developer in Vienna</p>
+      <p class="say">I design websites and build them myself. This is my personal portfolio with samples of my work.</p>
+    </div>
+  </section>
+  <ul class="facts">
+    <li><b>Design and code</b><span>Both come from me, with no handover in between.</span></li>
+    <li><b>Animation and 3D</b><span>Blender, WebGL and canvas, built by hand.</span></li>
+    <li><b>Student in Vienna</b><span>Open to part-time employment of up to 20 hours a week.</span></li>
+    <li><b>German, English, Russian</b><span>The languages I work in.</span></li>
+  </ul>
+
+  <section class="work wrap" id="arbeiten">
+    <h2>Work</h2>
+    <p class="lead">Three websites, each designed and built by me. The films show the real pages, recorded in the browser.</p>
+
+    <article class="case">
+      <div class="film" data-film>
+        <video muted loop playsinline preload="none" poster="../img/film-uslovie.jpg" data-src="../img/film-uslovie-1920.mp4" data-small="../img/film-uslovie-1280.mp4" aria-label="Film of the uslovie website: from the dark exam desk through the task sheet to the desk on a hill above the clouds"></video>
+        <span class="chip film-now" aria-hidden="true"></span>
+      </div>
+      <div class="chapters" role="group" aria-label="Chapters of the film" data-d="42.96">
+        <button type="button" data-t="0">Exam desk</button>
+        <button type="button" data-t="5.15">Task</button>
+        <button type="button" data-t="8.08">Word trap</button>
+        <button type="button" data-t="16.25">Diagnosis</button>
+        <button type="button" data-t="20.34">Study plan</button>
+        <button type="button" data-t="26.46">Price</button>
+        <button type="button" data-t="29.41">Passed</button>
+        <button type="button" data-t="35.05">Hill</button>
+        <i class="prog"></i>
+      </div>
+      <div class="case-text">
+        <div>
+          <h3>uslovie</h3>
+          <p class="kind">My own product, 2026</p>
+          <p class="more"><a href="https://uslovie.efe.works">uslovie.efe.works</a></p>
+        </div>
+        <div>
+          <p class="about">A trainer for the maths exam of the university preparation programme in Vienna: tasks in German, hints in Russian. The page is a short film. It starts at the dark exam desk, becomes the task sheet and ends with the same desk on a hill above the clouds.</p>
+          <dl class="specs">
+            <div><dt>My role</dt><dd>Concept, design, 3D and code</dd></div>
+            <div><dt>Technique</dt><dd>Blender, WebGL, plain JavaScript</dd></div>
+            <div><dt>Accessible</dt><dd>Works with a keyboard and without JavaScript</dd></div>
+          </dl>
+        </div>
+      </div>
+    </article>
+
+    <div class="pair">
+      <article>
+        <a class="film" href="https://pitchside.efe.works" data-film><video muted loop playsinline preload="none" poster="../img/film-pitchside.jpg" data-src="../img/film-pitchside.mp4" data-small="../img/film-pitchside.mp4" aria-label="Film of the Pitchside website: a football made of lines on a dark ground, then the page from top to bottom"></video></a>
+        <h3>Pitchside</h3>
+        <p class="about">Website for a terminal for live football markets. Designed and built in two days.</p>
+        <p class="more"><a href="https://pitchside.efe.works">pitchside.efe.works</a></p>
+      </article>
+      <article>
+        <a class="film" href="https://aruaq.efe.works" data-film><video muted loop playsinline preload="none" poster="../img/film-aruaq.jpg" data-src="../img/film-aruaq.mp4" data-small="../img/film-aruaq.mp4" aria-label="Film of the Aruaq website: a marble angel made of bright dots, scanned by the light of the cursor, then the nights, the artists’ masks and a red heart"></video></a>
+        <h3>Aruaq</h3>
+        <p class="about">Website for a series of events in Almaty. Candlelight follows the cursor. A prototype, designed and built in two days.</p>
+        <p class="more"><a href="https://aruaq.efe.works">aruaq.efe.works</a></p>
+      </article>
+    </div>
+  </section>
+
+</main>
+
+<div id="technik">
+<section class="werk wrap">
+  <h2>A painting that moves</h2>
+  <p class="lead">The page is one day in Vienna. The sky is a real time-lapse, repainted in the colours of Bernardo Bellotto’s view from the Belvedere. The headline stands behind the clouds, and as you scroll the day passes over the city. This is how it is built, from the sky to the city to the lettering.</p>
+  <div class="cmp sky">
+    <img src="../img/bau-gemalt.webp" width="2560" height="1440" loading="lazy" alt="The same frame repainted: a muted blue, a warm horizon, the clouds in creamy patches as if set with a brush">
+    <img class="was" src="../img/bau-foto.webp" width="2560" height="1440" loading="lazy" alt="A frame of the time-lapse: white cumulus clouds against a deep blue sky, photographed">
+    <span class="chip c-was">Time-lapse</span>
+    <span class="chip c-now">Repainted</span>
+    <i class="cmp-h" aria-hidden="true"></i>
+    <input type="range" min="0" max="100" value="50" aria-label="Move the comparison: the photograph from the time-lapse on the left, the same frame repainted on the right">
+  </div>
+  <ul class="werk-list">
+    <li><b>Real clouds</b><span>A time-lapse of clouds over Hof an der Saale, shot at 9504 × 6336 pixels. The page shows a part of it: 660 frames in a loop.</span></li>
+    <li><b>Repainted</b><span>Each of the 660 frames is recoloured: the clouds by their brightness, the sky by its height, both matched to Bellotto’s horizon. Then a Kuwahara filter pulls the surfaces together into brushstrokes.</span></li>
+    <li><img src="../img/bau-risse.webp" width="1120" height="700" loading="lazy" alt="A piece of the painted sky at full size: a fine net of cracks lies over the blue and the cloud"><b>Cracks</b><span>The fine cracks are not drawn. They come from the scan of Bellotto’s sky and lie over the video as a layer of their own.</span></li>
+    <li><img src="../img/bau-tiefe.webp" width="1064" height="664" loading="lazy" alt="Above, a part of the painting with St Stephen’s Cathedral; below, the same place as a depth map in greys: near is light, far is dark"><b>Depth</b><span>The city is cut out of the painting. A depth map says how far away every point is. From it a shader works out the light for every time of day, lights the windows at dusk and lays the shadows of the same clouds on the land.</span></li>
+  </ul>
+</section>
+
+<section class="bau" id="bau" data-scene>
+  <div class="bau-pin" id="baupin">
+    <div class="explain">
+      <h3>How the lettering disappears behind the clouds</h3>
+      <p>One video, used twice: once as the picture and once as a mask that knows, for every pixel, whether a cloud is there right now.</p>
+      <ol class="legend">
+        <li><i>1</i><b>Mask</b><span>The same video, reduced to cloud or sky and averaged over neighbouring frames so that nothing flickers. Where there is cloud, it hides the lettering.</span></li>
+        <li><i>2</i><b>Text</b><span>Real text. You can select it, and Google reads it.</span></li>
+        <li><i>3</i><b>Sky</b><span>The repainted clouds. Picture and mask sit in the same video, so both always belong to the same moment.</span></li>
+      </ol>
+      <p class="note">This effect needs no WebGL and no library.</p>
+    </div>
+    <div class="world" aria-hidden="true">
+      <div class="stack">
+        <div class="ly l-sky">
+          <div class="sky">
+            <canvas class="pic" data-sky="pic"></canvas>
+            <div class="ink"><b>Web design and code<br>by one person</b><canvas class="mask" data-sky="mask"></canvas></div>
+            <i class="varnish"></i>
+          </div>
+        </div>
+        <div class="ly l-txt"><b>Web design and code<br>by one person</b></div>
+        <div class="ly l-msk"><canvas data-sky="mask"></canvas></div>
+        <i class="axis"></i><i class="axis"></i><i class="axis"></i><i class="axis"></i>
+        <i class="tag" style="--z:1"><b>1</b></i>
+        <i class="tag" style="--z:0"><b>2</b></i>
+        <i class="tag" style="--z:-1"><b>3</b></i>
+      </div>
+    </div>
+    <svg class="lines" aria-hidden="true"><path pathLength="1"/><path pathLength="1"/><path pathLength="1"/></svg>
+  </div>
+</section>
+</div>
+
+<section class="dusk" id="kontakt" data-scene>
+  <div class="dusk-pin">
+    <div class="sky" id="dusksky">
+      <canvas class="pic" data-sky="pic"></canvas>
+      <i class="tod sm"></i><i class="tod ss"></i><i class="tod nm"></i><i class="tod ns"></i>
+      <div class="ink">
+        <i class="stars"></i>
+        <div class="dusk-in"><h2>Write to me</h2></div>
+        <canvas class="mask" data-sky="mask"></canvas>
+      </div>
+      <i class="varnish"></i>
+    </div>
+    <div class="dusk-in over">
+      <h2 aria-hidden="true">Write to me</h2>
+      <p>I am a student in Vienna, open to part-time employment of up to 20 hours a week and to talking with studios.</p>
+      <a class="btn" href="mailto:hallo@efe.works">Write an email</a>
+    </div>
+    <p class="chip clock" id="clock2" aria-hidden="true">Vienna, 21:10</p>
+  </div>
+</section>
+
+<footer class="foot">
+  <div class="wrap">
+    <p>Efe Seyhan, Vienna<br>Personal portfolio and work samples<br><a href="mailto:hallo@efe.works">hallo@efe.works</a><br><a href="../impressum.html" lang="de">Impressum</a> (legal notice, in German)</p>
+    <p>Picture credits: cloud video “Wolken über Hof (Saale)” by PantheraLeo1359531, Wikimedia Commons, CC BY 4.0, edited: cropped and repainted in the colours of the painting. Bernardo Bellotto, Vienna Viewed from the Belvedere Palace, Kunsthistorisches Museum Wien, public domain. Stars: Wikimedia Commons, CC0.</p>
+  </div>
+</footer>
+
+<script src="../licht.js"></script>
+<script>
+(function(){
+  var still=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var clamp=function(v){return v<0?0:v>1?1:v;};
+  var ease=function(v){v=clamp(v);return v*v*(3-2*v);};
+  var $=function(id){return document.getElementById(id);};
+
+  /* ----- the sky: every canvas marked data-sky shows the picture or the mask part of the same video frame -----
+     The file is "packed": the picture fills the top two thirds, the mask sits in the left half of the bottom third. */
+  var video=$('skysrc'),poster=new Image(),source=null,ticks=0,licht=null;
+  var targets=[].map.call(document.querySelectorAll('canvas[data-sky]'),function(c){
+    return {c:c,ctx:c.getContext('2d'),mask:c.dataset.sky==='mask',ax:c.dataset.ax?+c.dataset.ax:.5,ay:c.dataset.ay?+c.dataset.ay:1,
+            fixed:+c.dataset.fixed||0,host:c.closest('[data-scene]'),on:false};
+  });
+  function fit(t){
+    var r=t.c.getBoundingClientRect();
+    if(!r.width||!r.height)return;
+    var w=t.fixed||Math.round(Math.min(r.width*Math.min(devicePixelRatio||1,2),2560)*(t.mask?.5:1));
+    var h=Math.max(2,Math.round(w*r.height/r.width));
+    if(t.c.width!==w||t.c.height!==h){t.c.width=w;t.c.height=h;}
+  }
+  function paint(t){
+    var W=source.videoWidth||source.naturalWidth,H=source.videoHeight||source.naturalHeight;
+    if(!W||!t.c.width)return;
+    var rx=0,ry=t.mask?H*2/3+1:0,rw=t.mask?W/2:W,rh=(t.mask?H/3:H*2/3)-1;        // which part of the frame
+    var ca=t.c.width/t.c.height,sw=rw,sh=rh;                                    // cropped like object-fit: cover
+    if(ca>rw/rh)sh=rw/ca;else sw=rh*ca;
+    t.ctx.drawImage(source,rx+(rw-sw)*t.ax,ry+(rh-sh)*t.ay,sw,sh,0,0,t.c.width,t.c.height);
+  }
+  function frame(){
+    if(!source)return;
+    ticks++;
+    if(licht&&licht.tick&&seen[0]!==false&&source===video)licht.tick();      // shadows of the same clouds on the land
+    targets.forEach(function(t){if(t.on&&!(t.fixed&&ticks%3))paint(t);});
+  }
+  function loop(){
+    frame();
+    if(video.requestVideoFrameCallback)video.requestVideoFrameCallback(loop);else requestAnimationFrame(loop);
+  }
+  function refit(){targets.forEach(fit);if(source)targets.forEach(paint);}
+  addEventListener('resize',refit);
+
+  poster.onload=function(){
+    source=poster;refit();
+    requestAnimationFrame(function(){$('scene').classList.add('ready');});
+    if(still)return;
+    var lite=navigator.connection&&navigator.connection.saveData;      // the small file only for small screens or data saving
+    video.src=!lite&&Math.max(innerWidth,innerHeight)*(devicePixelRatio||1)>1300?'../img/gemalt-2560.mp4':'../img/gemalt-1280.mp4';
+    // the loop starts where the poster was taken: the headline stands in open sky, a few seconds before a cloud drifts across it
+    video.addEventListener('loadedmetadata',function(){video.currentTime=16;},{once:true});
+    video.addEventListener('playing',function(){if(source!==video){source=video;loop();}});
+    watch();
+  };
+  poster.onerror=function(){$('scene').classList.add('ready');};
+  setTimeout(function(){$('scene').classList.add('ready');},2500);
+  poster.src='../img/gemalt-poster.jpg';
+
+  var hosts=[].slice.call(document.querySelectorAll('[data-scene]')),seen=[];
+  function watch(){
+    var io=new IntersectionObserver(function(list){
+      list.forEach(function(en){
+        var i=hosts.indexOf(en.target);seen[i]=en.isIntersecting;
+        targets.forEach(function(t){if(t.host===en.target)t.on=en.isIntersecting;});
+      });
+      if(seen.some(Boolean))video.play().catch(function(){});else video.pause();
+    },{rootMargin:'120px'});
+    hosts.forEach(function(h){io.observe(h);});
+  }
+  targets.forEach(function(t){t.on=true;});      // until the observer reports, everything may draw (the poster)
+
+  /* ----- scroll: the page is one day ----- */
+  var scene=$('scene'),pin=$('pin'),bau=$('bau'),baupin=$('baupin'),dusk=$('kontakt'),dusksky=$('dusksky');
+  var tags=[].slice.call(baupin.querySelectorAll('.tag')),names=[].slice.call(baupin.querySelectorAll('.legend b')),paths=[].slice.call(baupin.querySelectorAll('.lines path'));
+  var cityImg=$('cityimg'),cityCanvas=$('licht'),gang=$('gang'),liftTo=.6;
+  var useL=!/[?&](nomod|nolicht)/.test(location.search);      // switch for testing
+  // the first scene, as shares of its scroll range: tilt down to Vienna, hold, the six versions come in, they leave, the camera settles again
+  var T_TILT=.13,T_HOLD=.17,T_IN=.22,T_OUT=.84,T_BACK=.9;
+
+  function measure(){        // while the versions play the camera lifts again until the skyline keeps the bottom 40 % (a third on phones)
+    var h=cityImg.getBoundingClientRect().height||innerHeight*.6,keep=innerHeight*(innerWidth<=860?.33:.4);
+    liftTo=clamp(1-(1-Math.min(1,keep/h))/1.01);
+  }
+  // before and after: sv 0..1 is the whole day. Each version stands for most of its share of the scroll,
+  // then the next one comes through it, scrubbed by the scroll.
+  var gImgs=gang?[].slice.call(gang.querySelectorAll('.g-frame img')):[],gBtns=gang?[].slice.call(gang.querySelectorAll('.g-steps button')):[];
+  var gCopy=gang?[].slice.call(gang.querySelectorAll('.g-c')):[],gProg=gang&&gang.querySelector('.g-prog');
+  var G_N=6,G_END=.75,G_FADE=.22,gCur=-1;
+  function gangSet(sv){
+    var v=Math.min(G_N-1,clamp(sv)*(G_N-1+G_END)),k=Math.min(G_N-2,Math.floor(v)),x=ease((v-k-(1-G_FADE))/G_FADE),cur=x>.5?k+1:k;
+    gImgs.forEach(function(im,i){if(i)im.style.setProperty('--r',i<=k?1:i===k+1?x.toFixed(4):0);});
+    gProg.style.setProperty('--p',(v/(G_N-1)).toFixed(4));
+    if(cur!==gCur){gCur=cur;gBtns.forEach(function(b,i){b.classList.toggle('on',i===cur);b.setAttribute('aria-pressed',i===cur);});
+      gCopy.forEach(function(c,i){c.classList.toggle('on',i===cur);});}
+  }
+  function clock(el,min){
+    var h=Math.floor(min/60),m=Math.floor(min%60);
+    el.textContent='Vienna, '+h+':'+(m<10?'0':'')+m;
+  }
+  var explain=baupin.querySelector('.explain');
+  function leaders(){
+    var base=baupin.getBoundingClientRect(),ex=explain.getBoundingClientRect().right+26-base.left;
+    tags.forEach(function(t,i){
+      var a=names[i].getBoundingClientRect(),b=t.getBoundingClientRect();
+      var x1=a.right+12-base.left,y1=a.top+a.height/2-base.top,x2=b.left-base.left,y2=b.top-base.top;
+      paths[i].setAttribute('d','M'+x1.toFixed(1)+' '+y1.toFixed(1)+' H'+Math.min(ex,x2-10).toFixed(1)+' L'+x2.toFixed(1)+' '+y2.toFixed(1));
+    });
+  }
+  function onScroll(){
+    var vh=innerHeight;
+    // first scene: tilt down to Vienna, then the six versions over the sky while the day passes into dusk
+    var r=scene.getBoundingClientRect();
+    if(r.bottom>-vh){
+      var p=clamp(-r.top/(r.height-vh)),reveal=ease(p/T_TILT);
+      var lift=ease((p-T_HOLD)/(T_IN-T_HOLD))*(1-ease((p-T_OUT)/(T_BACK-T_OUT)));
+      var t=reveal*(1-(1-liftTo)*lift),sv=clamp((p-T_IN)/(T_OUT-T_IN));
+      var tau=p<T_TILT?0:p<T_OUT?.8*(p-T_TILT)/(T_OUT-T_TILT):p<T_BACK?.8+.06*(p-T_OUT)/(T_BACK-T_OUT):.86+.14*ease((p-T_BACK)/(.985-T_BACK));
+      var d=clamp(tau/.82),n=.5*ease((tau-.82)/.18),st=pin.style;
+      st.setProperty('--t',t.toFixed(4));st.setProperty('--th',reveal.toFixed(4));st.setProperty('--u',clamp((reveal-.78)/.22).toFixed(3));
+      st.setProperty('--ho',clamp(1.25-reveal*1.9).toFixed(3));
+      st.setProperty('--d',d.toFixed(4));st.setProperty('--g',d.toFixed(4));st.setProperty('--n',n.toFixed(4));
+      pin.classList.toggle('day',d<.002);pin.classList.toggle('noink',reveal>.66);
+      if(licht)licht.set(tau);
+      var gw=ease((p-T_HOLD)/(T_IN-T_HOLD))*(1-ease((p-T_OUT)/((T_BACK-T_OUT)*.4)));      // the stage leaves faster than the camera settles
+      if(gang){gang.style.setProperty('--w',gw.toFixed(4));gang.inert=gw<.02;gangSet(sv);}
+      clock($('clock1'),12*60+10+tau*540);
+    }
+    // how it is built
+    r=bau.getBoundingClientRect();
+    if(r.top<vh&&r.bottom>0){
+      var e=ease((clamp(-r.top/(r.height-vh))-.1)/.55);
+      baupin.style.setProperty('--e',e.toFixed(4));baupin.style.setProperty('--k',clamp((e-.72)/.28).toFixed(4));
+      if(e>.6)leaders();
+    }
+    // the evening
+    r=dusk.getBoundingClientRect();
+    if(r.top<vh){
+      var q=clamp(-r.top/(r.height-vh));                      // from dusk, where the first scene ended, into the night
+      dusksky.style.setProperty('--n',(.5+.5*q).toFixed(4));
+      clock($('clock2'),21*60+10+q*150);
+    }
+  }
+  addEventListener('scroll',onScroll,{passive:true});
+  addEventListener('resize',function(){measure();if(licht)licht.resize();onScroll();});
+  measure();onScroll();
+
+  // the steps are deep links into the scene: each one to the moment its version stands complete
+  gBtns.forEach(function(b,i){b.addEventListener('click',function(){
+    var sv=(i+(i<G_N-1?.3:.4))/(G_N-1+G_END);                       // the middle of the stretch where version i stands alone
+    var top=scene.getBoundingClientRect().top+scrollY,range=scene.offsetHeight-innerHeight;
+    scrollTo({top:top+(T_IN+(T_OUT-T_IN)*sv)*range,behavior:still?'auto':'smooth'});
+  });});
+  // the light on the city
+  if(useL&&window.Licht&&cityCanvas){
+    Licht.mount(cityCanvas,{albedo:'../img/wien-3840.webp',albedoSmall:'../img/wien-1920.webp',maps:'../img/licht',anchor:[.51,0],clouds:video}).then(function(c){
+      if(!c)return;
+      licht=c;pin.classList.add('lit');c.resize();onScroll();
+    }).catch(function(){});
+  }
+
+  // the headline shifts a little against the pointer, so its letters slide behind the clouds
+  if(!still&&matchMedia('(hover:hover) and (pointer:fine)').matches){
+    var tx=0,ty=0,cx=0,cy=0,raf=0;
+    var move=function(){
+      cx+=(tx-cx)*.08;cy+=(ty-cy)*.08;
+      pin.style.setProperty('--px',cx.toFixed(4));pin.style.setProperty('--py',cy.toFixed(4));
+      raf=Math.abs(tx-cx)+Math.abs(ty-cy)>.002?requestAnimationFrame(move):0;
+    };
+    pin.addEventListener('pointermove',function(e){
+      tx=e.clientX/innerWidth*2-1;ty=e.clientY/innerHeight*2-1;
+      if(!raf)raf=requestAnimationFrame(move);
+    },{passive:true});
+  }
+})();
+</script>
+<script>
+// before / after: drag the line, or use the arrow keys; it sweeps across once when it first comes into view
+[].forEach.call(document.querySelectorAll('.cmp'),function(c){
+  var input=c.querySelector('input'),used=false,drag=null;
+  function set(v){v=Math.max(0,Math.min(100,v));c.style.setProperty('--x',v.toFixed(2)+'%');input.value=Math.round(v);
+    c.classList.toggle('lo',v<16);c.classList.toggle('hi',v>84);}
+  function at(e){var r=c.getBoundingClientRect();set((e.clientX-r.left)/r.width*100);}
+  c.addEventListener('pointerdown',function(e){
+    drag={id:e.pointerId,x:e.clientX,on:e.pointerType!=='touch'};     // a finger may be starting to scroll the page: wait for a sideways move
+    if(drag.on){used=true;c.setPointerCapture(e.pointerId);at(e);}
+  });
+  c.addEventListener('pointermove',function(e){
+    if(!drag||drag.id!==e.pointerId)return;
+    if(!drag.on&&Math.abs(e.clientX-drag.x)>6){drag.on=true;used=true;c.setPointerCapture(e.pointerId);}
+    if(drag.on)at(e);
+  });
+  ['pointerup','pointercancel'].forEach(function(n){c.addEventListener(n,function(){drag=null;});});
+  input.addEventListener('input',function(){used=true;set(+input.value);});
+  if(matchMedia('(prefers-reduced-motion: reduce)').matches||!('IntersectionObserver' in window)){set(50);return;}
+  set(94);
+  var io=new IntersectionObserver(function(list){
+    if(!list[0].isIntersecting)return;io.disconnect();
+    var t0=performance.now();
+    requestAnimationFrame(function step(now){
+      if(used)return;
+      var k=Math.min(1,(now-t0)/1700);k=k<.5?4*k*k*k:1-Math.pow(-2*k+2,3)/2;
+      set(94+(36-94)*k);if(k<1)requestAnimationFrame(step);
+    });
+  },{threshold:.6});
+  io.observe(c);
+});
+</script>
+<script>
+// the films of the pages: loaded shortly before they come into view, playing only while they are on screen;
+// the chapters are laid out to scale along the film's time, the blue line is the playhead
+(function(){
+  var still=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  [].forEach.call(document.querySelectorAll('[data-film]'),function(box){
+    var v=box.querySelector('video'),now=box.querySelector('.film-now'),bar=box.parentNode.querySelector('.chapters');
+    var marks=bar?[].slice.call(bar.querySelectorAll('button')):[],prog=bar&&bar.querySelector('.prog'),cur=-1,seen=false;
+    var times=marks.map(function(b){return +b.dataset.t;});
+    function load(){
+      if(v.src)return;
+      var lite=navigator.connection&&navigator.connection.saveData;
+      v.src=!lite&&box.clientWidth*(devicePixelRatio||1)>1300?v.dataset.src:v.dataset.small;
+    }
+    function scale(){                                   // each chapter as wide as it is long
+      var d=v.duration||(bar&&+bar.dataset.d);if(!d)return;
+      marks.forEach(function(b,i){b.style.setProperty('--f',(((times[i+1]||d)-times[i])/d).toFixed(4));});
+    }
+    function tick(){
+      var d=v.duration||1,t=v.currentTime,i=0;
+      if(prog)prog.style.setProperty('--p',(t/d).toFixed(4));
+      while(i<times.length-1&&t>=times[i+1]-.05)i++;
+      if(i!==cur&&marks.length){cur=i;marks.forEach(function(b,k){b.classList.toggle('on',k===i);b.setAttribute('aria-pressed',k===i);});if(now)now.textContent=marks[i].textContent;}
+      if(seen&&!v.paused)requestAnimationFrame(tick);
+    }
+    scale();tick();
+    v.addEventListener('loadedmetadata',scale);
+    v.addEventListener('playing',function(){requestAnimationFrame(tick);});
+    v.addEventListener('seeked',tick);
+    marks.forEach(function(b,i){b.addEventListener('click',function(){
+      load();
+      var go=function(){v.currentTime=times[i]+.02;if(!still)v.play().catch(function(){});};
+      if(v.readyState>0)go();else v.addEventListener('loadedmetadata',go,{once:true});
+    });});
+    if(!('IntersectionObserver' in window)){load();return;}
+    new IntersectionObserver(function(l){if(l[0].isIntersecting)load();},{rootMargin:'100% 0px'}).observe(box);
+    new IntersectionObserver(function(l){
+      seen=l[0].isIntersecting;
+      if(seen&&!still){load();v.play().catch(function(){});}else v.pause();
+    },{threshold:.35}).observe(box);
+  });
+})();
+</script>
+</body>
+</html>

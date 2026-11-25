@@ -5,6 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Efe Seyhan, Webdesigner in Wien</title>
 <meta name="description" content="Persönliches Portfolio von Efe Seyhan, Wien: Websites, die ich entworfen und selbst gebaut habe.">
+<link rel="alternate" hreflang="de" href="https://www.efe.works/">
+<link rel="alternate" hreflang="en" href="https://www.efe.works/en/">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,300;6..72,400&family=Schibsted+Grotesk:wght@400;500;600&display=swap" rel="stylesheet">
@@ -114,7 +116,9 @@ img.city{object-fit:cover;object-position:51% 0;
 .mark nav{display:flex;gap:22px}
 .mark nav a{text-decoration:none;color:var(--text)}
 .mark nav a:hover{color:var(--blue)}
+.top-r{display:flex;gap:8px}
 .top .btn{background:#fff;color:var(--ink)}
+.top .btn.lang{padding:0 16px}
 .top .btn:hover{background:#eaf1ff}
 .chip{position:absolute;z-index:4;height:34px;padding:0 14px;display:grid;place-items:center;background:#fff;color:var(--ink);font-size:13px;white-space:nowrap}
 .hint{left:50%;bottom:18px;transform:translateX(-50%);opacity:calc(1 - var(--t) * 6);pointer-events:none}
@@ -181,6 +185,7 @@ main{position:relative}
 .bau{position:relative;height:260vh}
 .bau-pin{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;--e:0;--k:0;--gap:min(200px,21vh);--d:0;--g:0;--n:0}
 .explain{position:absolute;left:var(--edge);top:50%;z-index:2;width:min(33vw,430px);transform:translateY(-50%)}
+.explain h3{margin:0;font:300 clamp(34px,4.3vw,58px)/1 var(--serif);letter-spacing:-.035em;color:var(--ink);text-wrap:balance}
 .explain p{margin-top:20px;font-size:17px}
 .legend{list-style:none;margin:26px 0 0;padding:0;border-top:1px solid var(--line)}
 .legend li{display:grid;grid-template-columns:26px 1fr;gap:2px 14px;padding:13px 0;border-bottom:1px solid var(--line)}
@@ -209,13 +214,11 @@ main{position:relative}
 .lines{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;overflow:visible}
 .lines path{fill:none;stroke:var(--blue);stroke-width:1;stroke-dasharray:1;stroke-dashoffset:calc(1 - var(--k))}
 
-/* ---------- what the sky is made of: the photograph against the repainted frame, then mask, cracks and depth ---------- */
-.werk{padding-bottom:clamp(96px,13vw,190px)}
-.werk h3{margin:0;font:300 clamp(30px,3.4vw,46px)/1.05 var(--serif);letter-spacing:-.03em;color:var(--ink)}
+/* ---------- how the page is built, in one place: the idea, the sky (photograph against repainted frame, cracks), the city (depth), then the text behind the clouds ---------- */
+.werk{padding-bottom:clamp(40px,6vw,88px)}
 .cmp.sky{aspect-ratio:16/9;background:#3f69a0}
 .werk-list{display:grid;grid-template-columns:repeat(6,1fr);gap:clamp(36px,4.5vw,64px) clamp(24px,3vw,40px);list-style:none;margin:clamp(32px,4.5vw,64px) 0 0;padding:0}
-.werk-list li{grid-column:span 2}
-.werk-list li.wide{grid-column:span 3}
+.werk-list li{grid-column:span 3}
 .werk-list img{width:100%;height:auto;aspect-ratio:16/10;object-fit:cover;margin-bottom:18px;box-shadow:0 0 0 1px var(--line)}
 .werk-list b{display:block;font:300 clamp(23px,2.3vw,32px)/1.12 var(--serif);letter-spacing:-.025em;color:var(--ink)}
 .werk-list span{display:block;max-width:35em;margin-top:7px;font-size:15px;color:var(--muted)}
@@ -256,11 +259,12 @@ main{position:relative}
   .mark,.top .btn{height:44px}
   .mark{padding:0 16px}
   .top .btn{padding:0 18px}
+  .top .btn.lang{padding:0 13px}
   .clock{right:10px;bottom:10px}
   .facts{grid-template-columns:1fr 1fr}
   .case-text{grid-template-columns:1fr}
   .werk-list{grid-template-columns:1fr}
-  .werk-list li,.werk-list li.wide{grid-column:auto}
+  .werk-list li{grid-column:auto}
   .specs{grid-template-columns:1fr}
   .chapters button{height:20px;font-size:0;padding:0}
   .film-now{display:grid}
@@ -268,16 +272,17 @@ main{position:relative}
   .bau-pin{--gap:min(150px,17vh)}
   .world{left:6vw;right:auto;top:15%;width:88vw;transform:none}
   .explain{left:var(--gutter);right:var(--gutter);top:auto;bottom:20px;width:auto;transform:none}
-  .explain h2{font-size:clamp(26px,7.4vw,34px)}
+  .explain h3{font-size:clamp(26px,7.4vw,34px)}
   .explain p,.explain .note{display:none}
   .legend{margin-top:16px}
   .legend li{padding:9px 0}
   .lines{display:none}
   .foot .wrap{grid-template-columns:1fr}
+  .dusk-in{padding-top:44vh;padding-top:44svh}
 }
 @media (min-width:861px) and (max-height:800px){
   .city{height:clamp(46vh,34.6vw,57vh)}
-  .explain h2{font-size:clamp(28px,3.3vw,42px)}
+  .explain h3{font-size:clamp(28px,3.3vw,42px)}
   .explain p{display:none}
 }
 @media (max-width:620px){
@@ -326,23 +331,23 @@ main{position:relative}
         <nav aria-label="Seite">
           <a href="#arbeiten">Arbeiten</a>
           <a href="#fall">Vorher und nachher</a>
-          <a href="#bau">Technik</a>
+          <a href="#technik">Technik</a>
         </nav>
       </div>
-      <a class="btn" href="#kontakt">Kontakt</a>
+      <div class="top-r"><a class="btn lang" href="en/" lang="en" hreflang="en" aria-label="English version">EN</a><a class="btn" href="#kontakt">Kontakt</a></div>
     </header>
 
     <div class="gang" id="gang">
       <div class="g-text">
         <h2>Vorher und nachher</h2>
-        <p class="g-of">uslovie, das erste Bild in sechs Fassungen</p>
+        <p class="g-of">Das erste Bild meines Projekts uslovie in sechs Fassungen</p>
         <div class="g-copy">
           <p class="g-c"><b>Fassung 1</b>Flach in CSS gezeichnet. Auf dem Blatt läuft noch ein Timer.</p>
           <p class="g-c"><b>Fassung 2</b>Der erste Render aus Blender. Sauber, aber steril: Das Licht kommt gerade von oben.</p>
           <p class="g-c"><b>Fassung 3</b>Die Kamera geht in die Schräge. Licht von der Seite, Kratzer im Holz.</p>
           <p class="g-c"><b>Fassung 4</b>Der Raum wird dunkler, das Blatt liegt mit einer Welle auf dem Tisch.</p>
           <p class="g-c"><b>Fassung 5</b>Der Stift bekommt eine blaue Kappe, das Blatt ein Karomuster.</p>
-          <p class="g-c"><b>Heute</b>Vier Aufgaben auf dem Blatt. Die Kamera fährt hinein, und das Blatt wird zur Seite.</p>
+          <p class="g-c"><b>Heute</b>Das Blatt ist voll beschrieben. Die Kamera fährt hinein, und das Blatt wird zur Seite.</p>
         </div>
         <div class="g-steps" role="group" aria-label="Fassungen">
           <button type="button">1</button><button type="button">2</button><button type="button">3</button><button type="button">4</button><button type="button">5</button><button type="button">Heute</button>
@@ -355,7 +360,7 @@ main{position:relative}
         <img src="img/tag-3.webp" width="2400" height="1321" alt="Fassung 3: schräger Blick auf den Tisch, Licht von der Seite, Kratzer im Holz">
         <img src="img/tag-4.webp" width="2400" height="1321" alt="Fassung 4: dunklerer Raum, das Blatt liegt mit einer leichten Welle auf dem Tisch">
         <img src="img/tag-5.webp" width="2400" height="1321" alt="Fassung 5: Stift mit blauer Kappe, blasses Karomuster auf dem Blatt, dunkle Bildränder">
-        <img src="img/tag-6.webp" width="2400" height="1321" alt="Heute: ein Aufgabenblatt mit vier Aufgaben und ein blauer Kugelschreiber auf einem dunklen Prüfungstisch">
+        <img src="img/tag-6.webp" width="2400" height="1321" alt="Heute: ein voll beschriebenes Aufgabenblatt und ein blauer Kugelschreiber auf einem dunklen Prüfungstisch">
       </figure>
     </div>
     <p class="chip hint" aria-hidden="true">Scrollen</p>
@@ -386,7 +391,7 @@ main{position:relative}
 
     <article class="case">
       <div class="film" data-film>
-        <video muted loop playsinline preload="none" poster="img/film-uslovie.jpg" data-src="img/film-uslovie-2560.mp4" data-small="img/film-uslovie-1280.mp4" aria-label="Film der Website uslovie: vom dunklen Prüfungstisch über das Aufgabenblatt bis zum Tisch auf einem Hügel über den Wolken"></video>
+        <video muted loop playsinline preload="none" poster="img/film-uslovie.jpg" data-src="img/film-uslovie-1920.mp4" data-small="img/film-uslovie-1280.mp4" aria-label="Film der Website uslovie: vom dunklen Prüfungstisch über das Aufgabenblatt bis zum Tisch auf einem Hügel über den Wolken"></video>
         <span class="chip film-now" aria-hidden="true"></span>
       </div>
       <div class="chapters" role="group" aria-label="Kapitel des Films" data-d="42.96">
@@ -425,26 +430,47 @@ main{position:relative}
         <p class="more"><a href="https://pitchside.efe.works">pitchside.efe.works</a></p>
       </article>
       <article>
-        <div class="film" data-film><video muted loop playsinline preload="none" poster="img/film-aruaq.jpg" data-src="img/film-aruaq.mp4" data-small="img/film-aruaq.mp4" aria-label="Film der Website Aruaq: ein Marmorengel aus hellen Punkten, den das Licht des Cursors abtastet, dann die Nächte, die Masken der Künstler und ein rotes Herz"></video></div>
+        <a class="film" href="https://aruaq.efe.works" data-film><video muted loop playsinline preload="none" poster="img/film-aruaq.jpg" data-src="img/film-aruaq.mp4" data-small="img/film-aruaq.mp4" aria-label="Film der Website Aruaq: ein Marmorengel aus hellen Punkten, den das Licht des Cursors abtastet, dann die Nächte, die Masken der Künstler und ein rotes Herz"></video></a>
         <h3>Aruaq</h3>
         <p class="about">Website für eine Eventreihe in Almaty. Kerzenlicht folgt dem Cursor. Prototyp, in zwei Tagen entworfen und gebaut.</p>
+        <p class="more"><a href="https://aruaq.efe.works">aruaq.efe.works</a></p>
       </article>
     </div>
   </section>
 
 </main>
 
+<div id="technik">
+<section class="werk wrap">
+  <h2>Ein Gemälde, das sich bewegt</h2>
+  <p class="lead">Die Seite ist ein Tag in Wien. Der Himmel ist ein echter Zeitraffer, neu gemalt in den Farben von Bernardo Bellottos Blick vom Belvedere. Die Überschrift steht hinter den Wolken, und beim Scrollen vergeht der Tag über der Stadt. So ist es gebaut, vom Himmel über die Stadt bis zur Schrift.</p>
+  <div class="cmp sky">
+    <img src="img/bau-gemalt.webp" width="2560" height="1440" loading="lazy" alt="Dasselbe Bild neu gemalt: gedämpftes Blau, warmer Horizont, die Wolken in cremigen Flächen wie mit dem Pinsel gesetzt">
+    <img class="was" src="img/bau-foto.webp" width="2560" height="1440" loading="lazy" alt="Ein Bild aus dem Zeitraffer: weiße Haufenwolken vor kräftig blauem Himmel, fotografiert">
+    <span class="chip c-was">Zeitraffer</span>
+    <span class="chip c-now">Neu gemalt</span>
+    <i class="cmp-h" aria-hidden="true"></i>
+    <input type="range" min="0" max="100" value="50" aria-label="Vergleich verschieben: links das Foto aus dem Zeitraffer, rechts dasselbe Bild neu gemalt">
+  </div>
+  <ul class="werk-list">
+    <li><b>Echte Wolken</b><span>Ein Zeitraffer von Wolken über Hof an der Saale, aufgenommen mit 9504 × 6336 Pixeln. Die Seite zeigt einen Ausschnitt davon: 660 Bilder in einer Schleife.</span></li>
+    <li><b>Neu gemalt</b><span>Jedes der 660 Bilder wird neu eingefärbt: die Wolken nach ihrer Helligkeit, der Himmel nach der Höhe, beides abgestimmt auf Bellottos Horizont. Danach zieht ein Kuwahara-Filter die Flächen zu Pinselstrichen zusammen.</span></li>
+    <li><img src="img/bau-risse.webp" width="1120" height="700" loading="lazy" alt="Ausschnitt des gemalten Himmels in Originalgröße: ein feines Netz aus Rissen liegt über Blau und Wolke"><b>Risse</b><span>Die feinen Risse sind nicht gezeichnet. Sie stammen aus dem Scan von Bellottos Himmel und liegen als eigene Schicht über dem Video.</span></li>
+    <li><img src="img/bau-tiefe.webp" width="1064" height="664" loading="lazy" alt="Oben ein Ausschnitt des Gemäldes mit dem Stephansdom, unten dieselbe Stelle als Tiefenkarte in Grautönen: nah ist hell, fern ist dunkel"><b>Tiefe</b><span>Die Stadt ist aus dem Gemälde ausgeschnitten. Eine Tiefenkarte sagt für jeden Punkt, wie weit er entfernt ist. Daraus rechnet ein Shader das Licht für jede Uhrzeit, zündet in der Dämmerung die Fenster an und legt die Schatten derselben Wolken auf das Land.</span></li>
+  </ul>
+</section>
+
 <section class="bau" id="bau" data-scene>
   <div class="bau-pin" id="baupin">
     <div class="explain">
-      <h2>So verschwindet die Schrift hinter den Wolken</h2>
+      <h3>So verschwindet die Schrift hinter den Wolken</h3>
       <p>Ein Video, zweimal benutzt: einmal als Bild und einmal als Maske, die für jedes Pixel weiß, ob dort gerade eine Wolke ist.</p>
       <ol class="legend">
-        <li><i>1</i><b>Maske</b><span>Dasselbe Video, nur noch Wolke oder Himmel. Wo Wolke ist, blendet sie die Schrift aus.</span></li>
+        <li><i>1</i><b>Maske</b><span>Dasselbe Video, nur noch Wolke oder Himmel, über die Nachbarbilder gemittelt, damit nichts flackert. Wo Wolke ist, blendet sie die Schrift aus.</span></li>
         <li><i>2</i><b>Text</b><span>Echte Schrift. Man kann sie markieren, und Google liest sie.</span></li>
-        <li><i>3</i><b>Himmel</b><span>Echte Wolken im Zeitraffer, Bild für Bild in den Farben des Gemäldes neu gemalt.</span></li>
+        <li><i>3</i><b>Himmel</b><span>Die neu gemalten Wolken. Bild und Maske stecken im selben Video, damit beide immer zum selben Moment gehören.</span></li>
       </ol>
-      <p class="note">Dieser Effekt braucht kein WebGL und keine Bibliothek. Die feinen Risse stammen vom Original: aus dem Scan von Bellottos Himmel.</p>
+      <p class="note">Dieser Effekt braucht kein WebGL und keine Bibliothek.</p>
     </div>
     <div class="world" aria-hidden="true">
       <div class="stack">
@@ -466,26 +492,7 @@ main{position:relative}
     <svg class="lines" aria-hidden="true"><path pathLength="1"/><path pathLength="1"/><path pathLength="1"/></svg>
   </div>
 </section>
-
-<section class="werk wrap" id="himmel">
-  <h3>Woraus der Himmel gemacht ist</h3>
-  <p class="lead">Der Himmel ist ein echter Zeitraffer, die Stadt ein Gemälde von Bernardo Bellotto. Was dazwischen passiert, in fünf Schritten.</p>
-  <div class="cmp sky">
-    <img src="img/bau-gemalt.webp" width="2560" height="1440" loading="lazy" alt="Dasselbe Bild neu gemalt: gedämpftes Blau, warmer Horizont, die Wolken in cremigen Flächen wie mit dem Pinsel gesetzt">
-    <img class="was" src="img/bau-foto.webp" width="2560" height="1440" loading="lazy" alt="Ein Bild aus dem Zeitraffer: weiße Haufenwolken vor kräftig blauem Himmel, fotografiert">
-    <span class="chip c-was">Zeitraffer</span>
-    <span class="chip c-now">Neu gemalt</span>
-    <i class="cmp-h" aria-hidden="true"></i>
-    <input type="range" min="0" max="100" value="50" aria-label="Vergleich verschieben: links das Foto aus dem Zeitraffer, rechts dasselbe Bild neu gemalt">
-  </div>
-  <ul class="werk-list">
-    <li class="wide"><b>Echte Wolken</b><span>Ein Zeitraffer von Wolken über Hof an der Saale, aufgenommen mit 9504 × 6336 Pixeln. Die Seite zeigt einen Ausschnitt davon: 660 Bilder in einer Schleife.</span></li>
-    <li class="wide"><b>Neu gemalt</b><span>Jedes der 660 Bilder wird neu eingefärbt: die Wolken nach ihrer Helligkeit, der Himmel nach der Höhe, beides abgestimmt auf Bellottos Horizont. Danach zieht ein Kuwahara-Filter die Flächen zu Pinselstrichen zusammen.</span></li>
-    <li><img src="img/bau-maske.webp" width="1280" height="719" loading="lazy" alt="Die Maske zum selben Bild: offener Himmel weiß, Wolken schwarz, mit weichen Rändern"><b>Maske</b><span>Zu jedem Bild gibt es eine zweite Fassung, die nur Wolke oder Himmel kennt. Sie ist über die Nachbarbilder gemittelt, damit sie nicht flackert, und liegt im selben Video unter dem Bild.</span></li>
-    <li><img src="img/bau-risse.webp" width="640" height="400" loading="lazy" alt="Ausschnitt des gemalten Himmels in Originalgröße: ein feines Netz aus Rissen liegt über Blau und Wolke"><b>Risse</b><span>Die feinen Risse sind nicht gezeichnet. Sie stammen aus dem Scan von Bellottos Himmel und liegen als eigene Schicht über dem Video.</span></li>
-    <li><img src="img/bau-tiefe.webp" width="1064" height="664" loading="lazy" alt="Oben ein Ausschnitt des Gemäldes mit dem Stephansdom, unten dieselbe Stelle als Tiefenkarte in Grautönen: nah ist hell, fern ist dunkel"><b>Tiefe</b><span>Die Stadt ist aus dem Gemälde ausgeschnitten. Eine Tiefenkarte sagt für jeden Punkt, wie weit er entfernt ist. Daraus rechnet ein Shader das Licht für jede Uhrzeit, zündet in der Dämmerung die Fenster an und legt die Schatten derselben Wolken auf das Land.</span></li>
-  </ul>
-</section>
+</div>
 
 <section class="dusk" id="kontakt" data-scene>
   <div class="dusk-pin">
@@ -638,7 +645,8 @@ main{position:relative}
       st.setProperty('--d',d.toFixed(4));st.setProperty('--g',d.toFixed(4));st.setProperty('--n',n.toFixed(4));
       pin.classList.toggle('day',d<.002);pin.classList.toggle('noink',reveal>.66);
       if(licht)licht.set(tau);
-      if(gang){gang.style.setProperty('--w',lift.toFixed(4));gang.inert=lift<.02;gangSet(sv);}
+      var gw=ease((p-T_HOLD)/(T_IN-T_HOLD))*(1-ease((p-T_OUT)/((T_BACK-T_OUT)*.4)));      // the stage leaves faster than the camera settles
+      if(gang){gang.style.setProperty('--w',gw.toFixed(4));gang.inert=gw<.02;gangSet(sv);}
       clock($('clock1'),12*60+10+tau*540);
     }
     // how it is built
