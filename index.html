@@ -110,35 +110,9 @@ main{position:relative}
 .facts b{display:block;font-weight:500;color:var(--ink)}
 .facts span{display:block;font-size:14px;color:var(--muted)}
 
-/* ---------- a real case: the site as it is today, and my draft for it ---------- */
-.fall{padding-bottom:clamp(96px,13vw,190px)}
-.fall-lead{max-width:35em;margin-top:18px;font-size:clamp(17px,1.5vw,20px)}
-.cmp{--x:50%;position:relative;margin-top:clamp(28px,4vw,56px);aspect-ratio:16/10;overflow:hidden;box-shadow:0 0 0 1px var(--line);background:#163a2b;cursor:ew-resize;touch-action:pan-y;-webkit-user-select:none;user-select:none}
-.cmp img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:top;pointer-events:none}
-.cmp .was{clip-path:inset(0 calc(100% - var(--x)) 0 0)}
-.cmp .chip{top:14px;transition:opacity .2s}
-.cmp .c-was{left:14px}
-.cmp .c-now{right:14px}
-.cmp.lo .c-was,.cmp.hi .c-now{opacity:0}
-.cmp-h{position:absolute;z-index:3;top:0;bottom:0;left:var(--x);width:2px;margin-left:-1px;background:var(--blue)}
-.cmp-h::after{content:"";position:absolute;top:50%;left:50%;width:46px;height:46px;margin:-23px;background:var(--blue) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23fff' stroke-width='1.8'%3E%3Cpath d='M9 6l-6 6 6 6M15 6l6 6-6 6'/%3E%3C/svg%3E") center/22px no-repeat}
-.cmp input{position:absolute;left:0;bottom:0;width:100%;height:1px;margin:0;opacity:0;pointer-events:none}
-.cmp:has(input:focus-visible) .cmp-h::after{outline:2px solid #fff;outline-offset:-6px}
-.fall-more{display:grid;grid-template-columns:auto minmax(0,1fr);align-items:start;gap:clamp(32px,6.5vw,104px);margin-top:clamp(40px,5.5vw,80px)}
-.phones{display:flex;gap:clamp(14px,2vw,28px)}
-.phones figure{margin:0;width:clamp(128px,15vw,204px)}
-.phones img{width:100%;height:auto;box-shadow:0 0 0 1px var(--line)}
-.phones figcaption{margin-top:10px;font-size:13px;color:var(--muted)}
-.pts{list-style:none;margin:0;padding:0}
-.pts li{padding:20px 0;border-top:1px solid var(--line)}
-.pts li:last-child{border-bottom:1px solid var(--line)}
-.pts b{display:block;font:300 clamp(23px,2.3vw,32px)/1.12 var(--serif);letter-spacing:-.025em;color:var(--ink)}
-.pts span{display:block;max-width:35em;margin-top:7px;font-size:15px;color:var(--muted)}
-.fall-note{margin-top:24px;font-size:14px;color:var(--muted)}
-.fall-note a{color:var(--blue);white-space:nowrap}
-
 /* ---------- the work: each page as a film of itself; the first one has chapters, laid out to scale along its time ---------- */
 .work{padding-bottom:clamp(96px,13vw,190px)}
+.lead{max-width:35em;margin-top:18px;font-size:clamp(17px,1.5vw,20px)}
 .case{margin-top:clamp(28px,4vw,56px)}
 .film{position:relative;z-index:3;display:block;aspect-ratio:16/10;overflow:hidden;background:#101114;box-shadow:0 0 0 1px var(--line)}      /* above the cloud shadows: they would smear the picture */
 .film video,.film img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
@@ -227,13 +201,11 @@ main{position:relative}
   .top .btn{padding:0 18px}
   .clock{right:10px;bottom:10px}
   .facts{grid-template-columns:1fr 1fr}
-  .fall-more{grid-template-columns:1fr}
   .case-text{grid-template-columns:1fr}
   .specs{grid-template-columns:1fr}
   .chapters button{height:20px;font-size:0;padding:0}
   .film-now{display:grid}
   .film-now:empty{display:none}
-  .phones figure{width:auto;flex:1 1 0;max-width:220px}
   .bau-pin{--gap:min(150px,17vh)}
   .world{left:6vw;right:auto;top:15%;width:88vw;transform:none}
   .explain{left:var(--gutter);right:var(--gutter);top:auto;bottom:20px;width:auto;transform:none}
@@ -250,11 +222,6 @@ main{position:relative}
   .explain p{display:none}
 }
 @media (max-width:620px){
-  .cmp{aspect-ratio:1}
-  .cmp img{object-position:left top}
-  .cmp .chip{top:10px;height:28px;padding:0 10px;font-size:12px}
-  .cmp .c-was{left:10px}
-  .cmp .c-now{right:10px}
   .intro{grid-template-columns:1fr;align-items:start}
   .me{width:min(46vw,200px)}
   .pair{grid-template-columns:1fr}
@@ -295,7 +262,6 @@ main{position:relative}
         <b>Efe Seyhan</b>
         <nav aria-label="Seite">
           <a href="#arbeiten">Arbeiten</a>
-          <a href="#fall">Vorher und nachher</a>
           <a href="#bau">Technik</a>
         </nav>
       </div>
@@ -326,7 +292,7 @@ main{position:relative}
 
   <section class="work wrap" id="arbeiten">
     <h2>Arbeiten</h2>
-    <p class="fall-lead">Drei Websites, jede von mir entworfen und gebaut. Die Filme zeigen die echten Seiten, aufgenommen im Browser.</p>
+    <p class="lead">Drei Websites, jede von mir entworfen und gebaut. Die Filme zeigen die echten Seiten, aufgenommen im Browser.</p>
 
     <article class="case">
       <div class="film" data-film>
@@ -373,33 +339,6 @@ main{position:relative}
         <h3>Aruaq</h3>
         <p class="about">Website für eine Eventreihe in Almaty. Kerzenlicht folgt dem Cursor. Prototyp, in zwei Tagen entworfen und gebaut.</p>
       </article>
-    </div>
-  </section>
-
-  <section class="fall wrap" id="fall">
-    <h2>Vorher und nachher</h2>
-    <p class="fall-lead">Die Buschenschank Knizak in Strebersdorf sperrt nur an einzelnen Tagen auf, je nach Jahreszeit an einem von drei Orten. Mein Entwurf beantwortet zuerst die Frage, mit der jeder Gast kommt: Wann und wo ist offen?</p>
-    <div class="cmp" id="cmp">
-      <img src="img/fall-nachher.webp" width="2400" height="1500" loading="lazy" alt="Entwurf: grüne Startseite mit dem nächsten Termin in großer Schrift, Ort, Uhrzeit und einem Foto des Innenhofs">
-      <img class="was" src="img/fall-vorher.webp" width="2400" height="1500" loading="lazy" alt="Bisherige Website: gelbe Seite aus Frames mit Linkliste, Begrüßungstext und Besucherzähler">
-      <span class="chip c-was">Bisherige Website</span>
-      <span class="chip c-now">Mein Entwurf</span>
-      <i class="cmp-h" aria-hidden="true"></i>
-      <input type="range" min="0" max="100" value="50" aria-label="Vergleich verschieben: links die bisherige Website, rechts der Entwurf">
-    </div>
-    <div class="fall-more">
-      <div class="phones">
-        <figure><img src="img/fall-vorher-handy.webp" width="780" height="1688" loading="lazy" alt="Die bisherige Website am Handy: die ganze Desktop-Ansicht verkleinert, die Schrift ist kaum lesbar"><figcaption>Bisher am Handy</figcaption></figure>
-        <figure><img src="img/fall-nachher-handy.webp" width="780" height="1688" loading="lazy" alt="Der Entwurf am Handy: Termin, Ort und zwei große Schaltflächen"><figcaption>Entwurf am Handy</figcaption></figure>
-      </div>
-      <div>
-        <ul class="pts">
-          <li><b>Der nächste Termin steht in der ersten Zeile</b><span>Bisher liegt er auf einer Unterseite. Jetzt sieht man ihn sofort, mit Uhrzeit, Ort und einer Schaltfläche für die Route.</span></li>
-          <li><b>Am Handy lesbar</b><span>Die bisherige Seite besteht aus Frames und erscheint am Handy als verkleinerte Desktop-Ansicht. Der Entwurf passt sich jedem Bildschirm an.</span></li>
-          <li><b>Drei Orte in einer Jahresleiste</b><span>Welcher Ort in welchem Monat offen hat, stand in drei getrennten Texten. Jetzt zeigt es ein Kalender mit zwölf Monaten.</span></li>
-        </ul>
-        <p class="fall-note">Entwurf in Eigeninitiative, kein Auftrag. Texte und Fotos stammen von der Website der Familie Knizak. <a href="fall/knizak/index.html">Entwurf öffnen</a> · <a href="http://www.buschenschank-knizak.at/" rel="noopener">Bisherige Website</a></p>
-      </div>
     </div>
   </section>
 
@@ -613,39 +552,6 @@ main{position:relative}
       if(!raf)raf=requestAnimationFrame(move);
     },{passive:true});
   }
-})();
-</script>
-<script>
-// before / after: drag the line, or use the arrow keys; it sweeps across once when it first comes into view
-(function(){
-  var c=document.getElementById('cmp');if(!c)return;
-  var input=c.querySelector('input'),used=false,drag=null;
-  function set(v){v=Math.max(0,Math.min(100,v));c.style.setProperty('--x',v.toFixed(2)+'%');input.value=Math.round(v);
-    c.classList.toggle('lo',v<16);c.classList.toggle('hi',v>84);}
-  function at(e){var r=c.getBoundingClientRect();set((e.clientX-r.left)/r.width*100);}
-  c.addEventListener('pointerdown',function(e){
-    drag={id:e.pointerId,x:e.clientX,on:e.pointerType!=='touch'};     // a finger may be starting to scroll the page: wait for a sideways move
-    if(drag.on){used=true;c.setPointerCapture(e.pointerId);at(e);}
-  });
-  c.addEventListener('pointermove',function(e){
-    if(!drag||drag.id!==e.pointerId)return;
-    if(!drag.on&&Math.abs(e.clientX-drag.x)>6){drag.on=true;used=true;c.setPointerCapture(e.pointerId);}
-    if(drag.on)at(e);
-  });
-  ['pointerup','pointercancel'].forEach(function(n){c.addEventListener(n,function(){drag=null;});});
-  input.addEventListener('input',function(){used=true;set(+input.value);});
-  if(matchMedia('(prefers-reduced-motion: reduce)').matches||!('IntersectionObserver' in window)){set(50);return;}
-  set(94);
-  var io=new IntersectionObserver(function(list){
-    if(!list[0].isIntersecting)return;io.disconnect();
-    var t0=performance.now();
-    requestAnimationFrame(function step(now){
-      if(used)return;
-      var k=Math.min(1,(now-t0)/1700);k=k<.5?4*k*k*k:1-Math.pow(-2*k+2,3)/2;
-      set(94+(36-94)*k);if(k<1)requestAnimationFrame(step);
-    });
-  },{threshold:.6});
-  io.observe(c);
 })();
 </script>
 <script>
