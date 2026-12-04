@@ -3,487 +3,883 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Efe Seyhan, Webdesigner in Wien</title>
+<title>Efe Seyhan — Portfolio, Wien</title>
+<meta name="robots" content="noindex">
 <meta name="description" content="Persönliches Portfolio von Efe Seyhan, Wien: Websites, die ich entworfen und selbst gebaut habe.">
+<meta name="theme-color" content="#EFEAE0">
+<link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="de_AT">
+<meta property="og:url" content="https://www.efe.works/">
+<meta property="og:title" content="Efe Seyhan — Portfolio, Wien">
+<meta property="og:description" content="Persönliches Portfolio von Efe Seyhan, Wien: Websites, die ich entworfen und selbst gebaut habe.">
+<meta property="og:image" content="https://www.efe.works/img/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<noscript><style>.film .go{z-index:3;display:block}</style></noscript>
 <link rel="alternate" hreflang="de" href="https://www.efe.works/">
 <link rel="alternate" hreflang="en" href="https://www.efe.works/en/">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,300;6..72,400&family=Schibsted+Grotesk:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="preload" as="font" type="font/woff2" href="fonts/newsreader-normal-300-500.woff2" crossorigin>
 <link rel="preload" as="image" href="img/gemalt-poster.jpg">
+<script>document.documentElement.classList.add('js')</script>
 <style>
+/* the two typefaces are served from this site (latin subset), so no visitor's address goes to a font service */
+@font-face{font-family:'Newsreader';font-style:italic;font-weight:300 500;font-display:swap;src:url(fonts/newsreader-italic-300-500.woff2) format('woff2');unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD}
+@font-face{font-family:'Newsreader';font-style:normal;font-weight:300 500;font-display:swap;src:url(fonts/newsreader-normal-300-500.woff2) format('woff2');unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD}
+@font-face{font-family:'Schibsted Grotesk';font-style:normal;font-weight:400 500;font-display:swap;src:url(fonts/schibsted-grotesk-400-500.woff2) format('woff2');unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD}
+/* One daylight painting: Bernardo Bellotto, "Wien, vom Belvedere aus gesehen" (1760).
+   The page starts high in its sky, goes down through the clouds into the warm canvas, past the work, and lands on the city. */
 :root{
-  --bar:0px;
-  --paper:#fff;
-  --ink:#000;
-  --text:#23262b;
-  --muted:#667080;
-  --line:#e3e6eb;
-  --blue:#1650e0;
-  --blue-deep:#0f3bb0;
-  --serif:"Newsreader", "Iowan Old Style", Georgia, serif;
-  --sans:"Schibsted Grotesk", "Helvetica Neue", Arial, sans-serif;
-  --wrap:1240px;
-  --gutter:clamp(16px, 3.4vw, 40px);
-  --edge:max(var(--gutter), calc((100vw - var(--wrap)) / 2 + var(--gutter)));   /* left edge of the text column */
+  --canvas:#EFEAE0;        /* the warm horizon of the painting: the ground of the whole middle */
+  --ink:#181613;
+  --stone:#6B645A;
+  --line:#D8D0C3;
+  --blue:#1F3F6E;          /* the one blue, from Bellotto's sky: links, focus, progress */
+  --ground:#24201C;        /* the dark foreground at the bottom edge of the painting */
+  --serif:"Newsreader","Iowan Old Style",Georgia,serif;
+  --sans:"Schibsted Grotesk","Helvetica Neue",Arial,sans-serif;
+  --wrap:1280px;
+  --gutter:clamp(20px,3.6vw,48px);
+  --cols:clamp(16px,2vw,28px);
+  --head:64px;
 }
-@supports (height:100svh){ :root{--bar:calc(100vh - 100svh)} }
 *{box-sizing:border-box}
-html{-webkit-text-size-adjust:100%;scrollbar-width:none}
+html{-webkit-text-size-adjust:100%;scrollbar-width:none;background:var(--canvas)}
 html::-webkit-scrollbar,body::-webkit-scrollbar{display:none}
 html,body{overflow-x:clip}
-body{margin:0;background:var(--paper);color:var(--text);font:400 16px/1.5 var(--sans);-webkit-font-smoothing:antialiased}
-img,canvas{display:block;max-width:100%}
+body{margin:0;background:var(--canvas);color:var(--ink);font:400 17px/1.55 var(--sans);-webkit-font-smoothing:antialiased}
+img,canvas,video{display:block;max-width:100%}
 a{color:inherit}
-h1,h2{font-family:var(--serif);font-weight:300;letter-spacing:-.035em;margin:0;font-optical-sizing:auto;text-wrap:balance}
-h2{color:var(--ink);font-size:clamp(34px,4.3vw,58px);line-height:1}
 p{margin:0}
+h1,h2,h3,h4{margin:0;font-family:var(--serif);font-weight:300;font-optical-sizing:auto;letter-spacing:-.03em;text-wrap:balance}
 :focus-visible{outline:2px solid var(--blue);outline-offset:3px}
 .wrap{max-width:var(--wrap);margin:0 auto;padding:0 var(--gutter)}
-.btn{display:inline-flex;align-items:center;justify-content:center;height:48px;padding:0 26px;border:0;background:var(--blue);color:#fff;font:500 15px/1 var(--sans);text-decoration:none;white-space:nowrap;cursor:pointer}
-.btn:hover{background:var(--blue-deep)}
+.grid{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:var(--cols)}
+.skip{position:fixed;left:12px;top:-60px;z-index:40;padding:10px 16px;background:var(--ink);color:var(--canvas);text-decoration:none;font-size:15px}
+.skip:focus{top:12px}
+.eyebrow{font-size:13px;letter-spacing:.06em;text-transform:uppercase;color:var(--stone)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:14px;height:52px;padding:0 26px;border:0;background:var(--blue);color:#FAF7F0;font:500 16px/1 var(--sans);text-decoration:none;white-space:nowrap;cursor:pointer;transition:background .2s}
+.btn:hover{background:var(--ink)}
+.btn::after{content:"";width:18px;height:1px;background:currentColor;transition:width .25s}
+.btn:hover::after{width:26px}
+.more{display:inline-block;margin-top:14px;font-size:15px;color:var(--blue);text-decoration:none;border-bottom:1px solid rgb(31 63 110 / .35);padding-bottom:2px;transition:border-color .2s}
+.more:hover{border-color:var(--blue)}
 #skysrc{position:fixed;left:0;top:0;width:2px;height:2px;opacity:0;pointer-events:none}
 
+/* ---------- the header: light letters over the sky, a pane of the canvas over everything else ---------- */
+.top{position:fixed;z-index:30;left:0;right:0;top:0;height:var(--head);color:#FBF9F4;transition:background-color .3s,box-shadow .3s,color .3s}
+.top::before{content:"";position:absolute;inset:0 0 -56px;background:linear-gradient(rgb(18 30 48 / .64),rgb(18 30 48 / .34) 48%,transparent);pointer-events:none;transition:opacity .3s}
+.top .wrap{position:relative;height:100%;display:flex;justify-content:space-between;align-items:center;gap:16px}
+.top a{text-decoration:none;color:inherit}
+.top:not(.solid):not(.onland) a{text-shadow:0 1px 3px rgb(14 24 40 / .56),0 2px 14px rgb(14 24 40 / .48)}
+.name{font:500 17px/1 var(--sans);letter-spacing:-.01em;padding:12px 0}
+.top nav{display:flex;gap:clamp(18px,2.2vw,32px);font-size:15px}
+.top nav a{padding:12px 0;background:linear-gradient(currentColor,currentColor) 0 calc(100% - 8px)/0 1px no-repeat;transition:background-size .25s}
+.top nav a:hover{background-size:100% 1px}
+.top nav .lang{min-width:44px;margin-right:-12px;text-align:center}
+.top.solid{background:rgb(239 234 224 / .97);-webkit-backdrop-filter:blur(14px) saturate(1.15);backdrop-filter:blur(14px) saturate(1.15);color:var(--ink)}
+.top.solid.past{box-shadow:0 1px 0 var(--line)}
+.top.solid::before,.top.onland::before{opacity:0}
+.top.onland{color:var(--ink);box-shadow:none;transition:color .3s}
+.top:not(.solid):not(.onland) a:focus-visible{outline-color:#FBF9F4}
+
 /* ---------- the sky ----------
-   One real video is drawn twice: as the picture (.pic) and as a mask of where its clouds are (.mask).
-   Whatever sits in .ink is white on black, gets multiplied by the mask and is then screened onto the picture:
-   it shows in open sky and disappears behind the clouds.
-   --d (0 midday .. 1 sunset) and --n (0 .. 1 night) colour the same footage for the time of day. */
+   One real video holds the repainted clouds and, in the same frame, a mask of where they are (white = open sky).
+   Text inside .ink is white on black, multiplied by the mask and screened onto the picture, so it disappears behind the clouds.
+   .fog is drawn by the script: the same clouds, turned into the colour of the canvas. */
 .sky{position:absolute;inset:0;isolation:isolate}
 .sky canvas{position:absolute;inset:0;width:100%;height:100%}
-.sky .pic{filter:grayscale(var(--g)) contrast(calc(1 + .5 * var(--g))) brightness(calc(1 - .1 * var(--g) - .45 * var(--n)))}
-.tod{position:absolute;inset:0;pointer-events:none}
-.tod.sm{mix-blend-mode:multiply;background:linear-gradient(#ffe2cf,#ffc7a1 55%,#ffd693);opacity:calc(var(--d) * (1 - var(--n)))}
-.tod.ss{mix-blend-mode:screen;background:linear-gradient(#1f2a6b,#5a3a86 34%,#b94f6e 62%,#ec8a4d 86%,#f6b468);opacity:calc(var(--d) * var(--d) * (1 - var(--n)))}
-.tod.nm{mix-blend-mode:multiply;background:#8d9bc4;opacity:var(--n)}
-.tod.ns{mix-blend-mode:screen;background:linear-gradient(#01040f,#050d28 55%,#0b1c48);opacity:var(--n)}
-.day .sky .pic,.bau .sky .pic{filter:none}
-.day .tod{display:none}
-.noink .ink{display:none}
-.ink{position:absolute;inset:0;background:#000;mix-blend-mode:screen}
+.ink{position:absolute;inset:0}
+.js .ink{background:#000;mix-blend-mode:screen}
+html:not(.js) .hero{background:linear-gradient(#3d6590,#7f9fbe 62%,#EFEAE0)}
+html:not(.js) .l-sky{background:linear-gradient(#3d6590,#8fa9c4)}
+html:not(.js) .varnish,html:not(.js) [data-calm],html:not(.js) .pp,html:not(.js) #bautoggle,html:not(.js) .scrub,html:not(.js) .chapters{display:none}
 .ink .mask{mix-blend-mode:multiply;pointer-events:none}
+.hero .ink .mask{opacity:.7}
+@media (max-width:760px){ .hero .ink .mask{opacity:.74} }            /* inside a cloud a letter keeps a fifth of its light, so a word is never wholly gone */
 .varnish{position:absolute;inset:0;background:url(img/firnis.webp) center/cover;mix-blend-mode:multiply;pointer-events:none}
-@supports not (mix-blend-mode:screen){ .ink{background:none} .ink .mask,.tod,.varnish{display:none} }
+.sky canvas.fog{inset:-6px;width:calc(100% + 12px);max-width:none;height:calc(100% + 12px);pointer-events:none;filter:blur(2px)}
+@supports not (mix-blend-mode:screen){ .js .ink{background:none} .ink .mask,.varnish{display:none} }
 
-/* ---------- first scene: the sky, then the camera tilts down to Vienna and the day goes by ----------
-   The script sets, from the scroll position: --t (how far the camera has tilted down), --ho (headline),
-   --u (clock in view), --d and --n (time of day). */
-.scene{position:relative;height:620vh}
-.anchor{position:absolute;left:0;top:132vh;width:1px;height:1px}
-.pin{position:sticky;top:0;height:100vh;overflow:hidden;background:#1d2016;--sk:0;--t:0;--th:0;--u:0;--ho:1;--px:0;--py:0;--d:0;--g:0;--n:0}
-.zoom{position:absolute;inset:0;transition:transform 3.2s cubic-bezier(.16,.8,.2,1)}
-.pin .sky{transform:translate3d(0,calc(var(--sk) * -1px),0)}
-.pin h1{position:absolute;inset:24% 0 auto;padding:0 var(--gutter);text-align:center;color:#fff;font-size:clamp(40px,8.4vw,150px);line-height:.94;
-  opacity:var(--ho);transform:translate3d(calc(var(--px) * -18px),calc(var(--py) * -10px - var(--th) * 14vh),0)}
-.city{position:absolute;left:0;bottom:0;width:100%;max-width:none;height:clamp(46vh,34.6vw,62vh);transform:translate3d(0,calc((1 - var(--t)) * 101%),0)}
-/* the city is lit by a shader that knows its depth (licht.js); without WebGL the plain picture stays and is tinted as a whole */
-img.city{object-fit:cover;object-position:51% 0;
-  filter:sepia(calc(var(--d) * .45)) saturate(calc(1 + var(--d) * .35)) brightness(calc(1.02 - var(--d) * .34 - var(--n) * .5)) contrast(calc(1 + var(--d) * .08))}
-.pin:not(.lit) canvas.city,.pin.lit img.city{visibility:hidden}
-.veil{position:absolute;inset:0;background:#fff;opacity:0;pointer-events:none;transition:opacity 2s ease .15s}
-/* one entrance: out of a white cloud into the open sky, then the headline */
-.scene:not(.ready) .zoom{transform:scale(1.22)}
-.scene:not(.ready) .veil{opacity:1}
-.scene:not(.ready) h1{visibility:hidden}
-.scene.ready h1{animation:come 1.8s .5s backwards}
+/* ---------- act 1: high in the sky ---------- */
+.hero{position:relative;height:91vh;height:91svh;min-height:520px;overflow:clip;background:#8fa9c4}
+.hero .sky{transform:translate3d(0,calc(var(--sy,0) * 1px),0)}
+.hero h1{position:absolute;left:0;right:0;top:23%;padding:0 var(--gutter);text-align:center;color:#fff;font-size:clamp(46px,7.6vw,136px);line-height:.95}
+.hero .veil{position:absolute;inset:0;background:var(--canvas);pointer-events:none;opacity:0;transition:opacity .9s ease .1s}
+.js .hero:not(.ready) .veil{opacity:1}
+.js .hero:not(.ready) h1{opacity:0}
+.hero.ready h1{animation:come .9s ease .1s backwards}
 @keyframes come{from{opacity:0}}
+.hero h1{opacity:calc(1 - var(--hf,0))}          /* the headline fades before it reaches the header */
+.hint{position:absolute;z-index:4;left:50%;bottom:22px;display:flex;flex-direction:column;align-items:center;gap:10px;padding:8px;transform:translateX(-50%);font-size:13px;letter-spacing:.06em;text-transform:uppercase;color:var(--stone);text-decoration:none;opacity:calc(1 - var(--g,0) * 4)}
+.hint::after{content:"";width:1px;height:34px;background:linear-gradient(var(--stone),transparent);transform-origin:0 0;animation:drip 2.4s cubic-bezier(.6,0,.3,1) infinite}
+.calm{position:absolute;z-index:4;right:max(var(--gutter),calc((100vw - var(--wrap)) / 2 + var(--gutter)));bottom:18px;width:44px;height:44px;padding:0;border:1px solid rgb(107 100 90 / .35);border-radius:50%;background:rgb(239 234 224 / .6);color:var(--stone);cursor:pointer;opacity:calc(1 - var(--g,0) * 3)}
+.calm::before,.calm::after{content:"";position:absolute;top:15px;width:3px;height:12px;background:currentColor}
+.calm::before{left:17px}.calm::after{left:23px}
+.calm.off::before{left:18px;width:0;height:0;border-style:solid;border-width:6px 0 6px 10px;border-color:transparent transparent transparent currentColor;background:none}
+.calm.off::after{display:none}
+.calm:hover{color:var(--ink);border-color:var(--ink)}
+.hint:focus-visible,.calm:focus-visible{opacity:1}
+.hero.calmed .hint::after{animation:none}
+@keyframes drip{0%{transform:scaleY(0)}55%{transform:scaleY(1);opacity:1}100%{transform:scaleY(1);opacity:0}}
 
-/* ---------- before and after, over the sky: the first picture of uslovie in six versions while the day goes by ----------
-   The six pictures are cut so that the sheet lies in the same place in each; a later version comes through the one before
-   (--r is how far). --w is how present the stage is. The picture itself is never tinted by the scene. */
-.gang{position:absolute;z-index:3;left:0;right:0;top:62px;height:calc(60vh - 62px);display:flex;justify-content:center;align-items:center;padding:0 var(--gutter);
-  --w:0;--fh:min(44vh,29vw);opacity:var(--w);transform:translate3d(0,calc((1 - var(--w)) * 26px),0)}
-.g-text{display:flex;flex-direction:column;flex:none;width:clamp(250px,22vw,330px);height:var(--fh);padding:clamp(18px,1.8vw,26px);
-  background:rgb(16 18 22 / .72);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);color:rgb(255 255 255 / .78)}
-.g-text h2{color:#fff;font-size:clamp(26px,2.4vw,36px)}
-.g-of{margin-top:10px;font-size:13px;color:rgb(255 255 255 / .6)}
-.g-copy{display:grid;margin-top:auto}
-.g-c{grid-area:1 / 1;align-self:end;font-size:15px;opacity:0;transition:opacity .35s}
-.g-c.on{opacity:1}
-.g-c b{display:block;margin-bottom:5px;font:300 clamp(22px,1.9vw,27px)/1.1 var(--serif);letter-spacing:-.025em;color:#fff}
-.g-steps{position:relative;display:flex;margin-top:16px;border-top:1px solid rgb(255 255 255 / .22)}
-.g-steps button{flex:1 1 0;height:38px;padding:0;border:0;background:none;color:rgb(255 255 255 / .55);font:500 13px/1 var(--sans);text-align:left;cursor:pointer}
-.g-steps button:last-of-type{flex:1.6 1 0;text-align:right}
-.g-steps button:hover,.g-steps button.on{color:#fff}
-.g-steps button:focus-visible{outline:2px solid #fff;outline-offset:-3px}
-.g-prog{position:absolute;left:0;top:-1px;width:100%;height:2px;background:var(--blue);transform-origin:0 0;transform:scaleX(var(--p,0));pointer-events:none}
-.g-frame{position:relative;flex:none;height:var(--fh);aspect-ratio:2400/1321;margin:0;overflow:hidden;background:#15171a;
-  box-shadow:0 0 0 1px rgb(255 255 255 / .16),0 28px 64px rgb(10 12 18 / .34)}
-.g-frame img{position:absolute;inset:0;width:100%;height:100%;max-width:none;object-fit:cover}
-.g-frame img+img{opacity:var(--r,0)}
+/* ---------- act 2: through the clouds, onto the canvas ---------- */
+.paper{position:relative;background:var(--canvas)}
+/* the canvas has the cracks of the painting's varnish, and the shadows of the same clouds drift over it, behind the text */
+.grain{position:absolute;inset:0;pointer-events:none;background:url(img/firnis-tile.webp) 0 0/1500px auto repeat;mix-blend-mode:multiply;opacity:.55;
+  -webkit-mask-image:linear-gradient(transparent,#000 60vh,#000 calc(100% - 50vh),transparent);mask-image:linear-gradient(transparent,#000 60vh,#000 calc(100% - 50vh),transparent)}
+.paper>section{position:relative;z-index:1}
 
-.top{position:absolute;inset:14px 14px auto 14px;display:flex;justify-content:space-between;align-items:flex-start;gap:12px;z-index:5}
-.mark{display:flex;align-items:center;gap:28px;height:48px;padding:0 22px;background:#fff;color:var(--ink);font-size:15px}
-.mark b{font:500 19px/1 var(--sans);letter-spacing:-.02em}
-.mark nav{display:flex;gap:22px}
-.mark nav a{text-decoration:none;color:var(--text)}
-.mark nav a:hover{color:var(--blue)}
-.top-r{display:flex;gap:8px}
-.top .btn{background:#fff;color:var(--ink)}
-.top .btn.lang{padding:0 16px}
-.top .btn:hover{background:#eaf1ff}
-.chip{position:absolute;z-index:4;height:34px;padding:0 14px;display:grid;place-items:center;background:#fff;color:var(--ink);font-size:13px;white-space:nowrap}
-.hint{left:50%;bottom:calc(18px + var(--bar));transform:translateX(-50%);opacity:calc(1 - var(--t) * 6);pointer-events:none}
-.clock{right:14px;bottom:calc(14px + var(--bar));opacity:var(--u)}
+/* a big heading with the same clouds drifting across it (the script adds the canvas); small text is never touched */
+.cloudy{position:relative;display:inline-block}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.cloudy .mist{position:absolute;left:-.5em;top:-.12em;width:calc(100% + 1em);height:calc(100% + .32em);pointer-events:none;
+  -webkit-mask-image:radial-gradient(closest-side,#000 55%,transparent);mask-image:radial-gradient(closest-side,#000 55%,transparent)}
+h2{font-size:clamp(48px,6.4vw,104px);line-height:.96;color:var(--ink)}
+h3{font-size:clamp(32px,3.2vw,46px);line-height:1.04;color:var(--ink);font-weight:350}
 
-/* ---------- the white part of the page, with the shadows of the same clouds drifting over it ---------- */
-main{position:relative}
-.rail{position:absolute;inset:0;z-index:2;pointer-events:none;overflow:clip}
-.shade{position:sticky;top:0;left:0;width:100%;height:100vh;mix-blend-mode:multiply;opacity:.05;filter:blur(16px)}
-.intro{display:grid;grid-template-columns:clamp(190px,23vw,310px) 1fr;align-items:end;gap:clamp(28px,6.5vw,104px);padding-block:clamp(64px,9vw,128px) clamp(48px,6vw,80px)}
-.me{margin:0}
-.me img{width:100%;height:auto;box-shadow:0 0 0 1px var(--line)}
-.who{display:flex;align-items:center;gap:18px;font-size:15px;color:var(--text)}
-.who::after{content:"";width:clamp(28px,6vw,72px);height:1px;background:var(--line)}
-.say{max-width:17em;margin:22px 0 0;font:300 clamp(26px,3.3vw,46px)/1.12 var(--serif);letter-spacing:-.03em;color:var(--ink)}
-.facts{display:grid;grid-template-columns:repeat(4,1fr);gap:28px 32px;list-style:none;margin:0 auto;padding:0 var(--gutter) clamp(88px,11vw,152px);max-width:var(--wrap)}
-.facts li{padding-left:16px;border-left:2px solid var(--blue)}
-.facts b{display:block;font-weight:500;color:var(--ink)}
-.facts span{display:block;font-size:14px;color:var(--muted)}
+.intro{align-items:start;padding-top:clamp(32px,4vw,72px);scroll-margin-top:var(--head)}
+#inhalt:focus{outline:none}
+.me{grid-column:1 / span 3;margin:0;padding-top:clamp(28px,2.4vw,40px)}
+.me img{width:100%;height:auto;aspect-ratio:4/5;object-fit:cover}
+.intro-text{grid-column:5 / span 8;padding-bottom:4px}
+.say{margin-top:20px;font:330 clamp(29px,3.1vw,48px)/1.12 var(--serif);letter-spacing:-.022em;text-wrap:pretty}
+.say em{font-style:italic}
+.status{max-width:31em;margin-top:24px;color:var(--stone)}
+.facts{display:grid;grid-template-columns:repeat(4,auto);justify-content:start;width:auto;margin:clamp(40px,4.5vw,64px) 0 0;padding:0;list-style:none;border-top:1px solid var(--line)}
+.facts li{padding:14px clamp(12px,1.2vw,18px) 14px 0;margin-right:clamp(12px,1.2vw,18px);border-right:1px solid var(--line)}
+.facts li:last-child{border-right:0;margin-right:0}
+.facts span{display:block;font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--stone)}
+.facts b{display:block;margin-top:3px;font-weight:400;font-size:16px}
 
-/* ---------- a picture compared with another: drag the line ---------- */
-.cmp{--x:50%;position:relative;z-index:3;margin-top:clamp(28px,4vw,56px);aspect-ratio:2400/1321;overflow:hidden;box-shadow:0 0 0 1px var(--line);background:#15171a;cursor:ew-resize;touch-action:pan-y;-webkit-user-select:none;user-select:none}
-.cmp img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:top;pointer-events:none}
-.cmp .was{clip-path:inset(0 calc(100% - var(--x)) 0 0)}
-.cmp .chip{top:14px;transition:opacity .2s}
-.cmp .c-was{left:14px}
-.cmp .c-now{right:14px}
-.cmp.lo .c-was,.cmp.hi .c-now{opacity:0}
-.cmp-h{position:absolute;z-index:3;top:0;bottom:0;left:var(--x);width:2px;margin-left:-1px;background:var(--blue)}
-.cmp-h::after{content:"";position:absolute;top:50%;left:50%;width:46px;height:46px;margin:-23px;background:var(--blue) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23fff' stroke-width='1.8'%3E%3Cpath d='M9 6l-6 6 6 6M15 6l6 6-6 6'/%3E%3C/svg%3E") center/22px no-repeat}
-.cmp input{position:absolute;left:0;bottom:0;width:100%;height:1px;margin:0;opacity:0;pointer-events:none}
-.cmp:has(input:focus-visible) .cmp-h::after{outline:2px solid #fff;outline-offset:-6px}
-/* ---------- the work: each page as a film of itself; the first one has chapters, laid out to scale along its time ---------- */
-.work{padding-bottom:clamp(96px,13vw,190px)}
-.lead{max-width:35em;margin-top:18px;font-size:clamp(17px,1.5vw,20px)}
-.case{margin-top:clamp(28px,4vw,56px)}
-.film{position:relative;z-index:3;display:block;aspect-ratio:16/10;overflow:hidden;background:#101114;box-shadow:0 0 0 1px var(--line)}      /* above the cloud shadows: they would smear the picture */
-.film video,.film img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-.film-now{display:none;left:10px;bottom:10px}      /* names the chapter where the bar below has no room for words */
-.chapters{position:relative;display:flex;border-bottom:1px solid var(--line)}
-.chapters button{flex:var(--f,1) 1 0;min-width:0;height:46px;padding:0 0 0 12px;border:0;border-left:1px solid var(--line);background:none;overflow:hidden;
-  font:400 13px/46px var(--sans);color:var(--muted);text-align:left;white-space:nowrap;cursor:pointer}
+.work{padding-top:clamp(120px,13vw,200px);scroll-margin-top:calc(36px - clamp(120px,13vw,200px))}
+.work-head{display:flex;justify-content:space-between;align-items:end;gap:24px 48px;flex-wrap:wrap}
+.lead{max-width:29em;color:var(--stone);padding-bottom:10px}
+.case{margin-top:clamp(40px,4.5vw,64px)}
+.case-head{align-items:start;row-gap:14px;margin-bottom:clamp(24px,2.6vw,36px)}
+.case-head>div:first-child{grid-column:1 / span 4}
+.case-head>div:last-child{grid-column:6 / span 7}
+.case-line{max-width:32em;font:330 clamp(21px,1.75vw,26px)/1.3 var(--serif);letter-spacing:-.012em}
+.case-head .links{display:flex;flex-wrap:wrap;gap:0 28px;margin-top:12px}
+.case-head .more{margin-top:0}
+.film{position:relative;z-index:2;aspect-ratio:16/10;overflow:hidden;background:var(--ink);box-shadow:0 0 0 1px rgb(24 22 19 / .1),0 34px 70px -40px rgb(40 30 15 / .5)}
+.film video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.film .go{position:absolute;inset:0;z-index:1}
+.film .go span{position:absolute;right:12px;top:12px;padding:7px 13px;border-radius:999px;background:rgb(24 22 19 / .72);color:#FBF9F4;font-size:13px;opacity:0;transition:opacity .2s}
+.film .go:hover span{opacity:1}
+.case .film{box-shadow:0 0 0 1px rgb(24 22 19 / .1)}
+@media (pointer:coarse){ .film .go{display:none} }
+.pp{position:absolute;z-index:2;left:12px;bottom:12px;width:44px;height:44px;padding:0;border:0;border-radius:50%;background:rgb(24 22 19 / .5);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);color:#FBF9F4;cursor:pointer;opacity:.78;transition:opacity .25s}
+.film:hover .pp,.pp:focus-visible,.pp.off{opacity:1}
+.pp::before,.pp::after{content:"";position:absolute;top:15px;width:4px;height:14px;background:currentColor}
+.pp::before{left:16px}.pp::after{left:24px}
+.pp.off::before{left:17px;width:0;height:0;border-style:solid;border-width:7px 0 7px 12px;border-color:transparent transparent transparent currentColor;background:none}
+.pp.off::after{display:none}
+.pp{box-shadow:inset 0 0 0 1px rgb(251 249 244 / .28)}
+.pp:focus-visible{outline-color:#FBF9F4;outline-offset:2px}
+.chapters{position:relative;z-index:3;display:flex;border-bottom:1px solid var(--line)}
+.chapters button{flex:var(--f,1) 1 0;min-width:0;height:48px;padding:0 0 0 12px;border:0;border-left:1px solid var(--line);background:none;overflow:hidden;
+  font:400 14px/48px var(--sans);color:var(--stone);text-align:left;white-space:nowrap;text-overflow:ellipsis;cursor:pointer;transition:color .2s}
 .chapters button:first-child{border-left:0;padding-left:0}
-.chapters button:hover{color:var(--blue)}
-.chapters button.on{color:var(--ink)}
+.chapters button:hover,.chapters button.on{color:var(--ink)}
 .chapters button:focus-visible{outline-offset:-2px}
-.chapters .prog{position:absolute;left:0;top:0;width:100%;height:2px;background:var(--blue);transform-origin:0 0;transform:scaleX(var(--p,0));pointer-events:none}
-.case-text{display:grid;grid-template-columns:clamp(190px,23vw,310px) 1fr;gap:20px clamp(28px,6.5vw,104px);margin-top:clamp(24px,3vw,40px)}
-.work h3{margin:0;font:300 clamp(30px,3.4vw,46px)/1.05 var(--serif);letter-spacing:-.03em;color:var(--ink)}
-.kind{margin-top:8px;font-size:14px;color:var(--muted)}
-.about{max-width:35em;font-size:clamp(16px,1.35vw,18px)}
-.specs{display:grid;grid-template-columns:repeat(3,1fr);gap:0 32px;margin:26px 0 0}
-.specs div{padding:13px 0;border-top:1px solid var(--line)}
-.specs dt{font-size:13px;color:var(--muted)}
-.specs dd{margin:3px 0 0;font-size:15px;color:var(--ink)}
-.pair{display:grid;grid-template-columns:1fr 1fr;gap:clamp(40px,5.5vw,80px) clamp(24px,4.5vw,64px);margin-top:clamp(64px,8vw,120px)}
-.pair article:nth-child(even){margin-top:clamp(40px,7vw,104px)}
-.pair h3{margin-top:18px;font-size:clamp(26px,2.6vw,36px)}
-.pair .about{margin-top:8px;font-size:15px;color:var(--muted)}
-.more{margin-top:8px;font-size:14px}
-.more a{color:var(--blue)}
+.chapters .prog{position:absolute;left:0;bottom:-1px;width:100%;height:2px;background:var(--blue);transform-origin:0 0;transform:scaleX(var(--p,0));pointer-events:none}
+.case-text{row-gap:24px;margin-top:clamp(28px,3vw,44px)}
+.case-text>.about{grid-column:1 / span 5}
+.case-text>.specs{grid-column:7 / span 6;margin:0}
+.kind{margin-top:8px;font-size:15px;color:var(--stone);text-wrap:balance}
+.about{max-width:34em}
+.specs{display:grid;grid-template-columns:repeat(3,1fr);gap:0 28px;margin:28px 0 0}
+.specs div{padding:14px 0 0;border-top:1px solid var(--line)}
+.specs dt{font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--stone)}
+.specs dd{margin:6px 0 0;font-size:15px}
 
-/* ---------- how it is built: the same sky, small, taken apart while you scroll (--e 0..1, --k labels) ---------- */
-.bau{position:relative;height:260vh}
-.bau-pin{position:sticky;top:0;height:100vh;overflow:hidden;--e:0;--k:0;--gap:min(200px,21vh);--d:0;--g:0;--n:0}
-.explain{position:absolute;left:var(--edge);top:50%;z-index:2;width:min(33vw,430px);transform:translateY(-50%)}
-.explain h3{margin:0;font:300 clamp(34px,4.3vw,58px)/1 var(--serif);letter-spacing:-.035em;color:var(--ink);text-wrap:balance}
-.explain p{margin-top:20px;font-size:17px}
+/* six versions of the first picture of uslovie: cut so that the sheet lies in the same place in each; drag through them */
+.takes{align-items:start;margin-top:clamp(64px,7vw,104px);padding-top:clamp(28px,3vw,40px);border-top:1px solid var(--line)}
+.takes-text{grid-column:1 / span 4;align-self:stretch;display:flex;flex-direction:column}
+.takes-text h4{margin-top:14px;font-size:clamp(30px,2.8vw,42px);line-height:1.04;color:var(--ink);font-weight:350}
+.takes-lead{margin-top:14px;color:var(--stone)}
+.takes-copy{display:grid;margin-top:auto;padding:28px 0 56px}
+.tk{grid-area:1 / 1;align-self:end;opacity:0;transform:translateY(6px);transition:opacity .35s,transform .35s;font-size:16px}
+.tk.on{opacity:1;transform:none}
+.tk b{display:block;margin-bottom:6px;font:330 clamp(26px,2.2vw,32px)/1.05 var(--serif);letter-spacing:-.022em}
+.takes-stage{grid-column:5 / span 8}
+.takes-frame{position:relative;margin:0;aspect-ratio:1600/881;overflow:hidden;background:#2a2826;cursor:ew-resize;touch-action:pan-y;-webkit-user-select:none;user-select:none;box-shadow:0 0 0 1px rgb(24 22 19 / .1),0 34px 70px -40px rgb(40 30 15 / .5)}
+.takes-frame img{position:absolute;inset:0;width:100%;height:100%;max-width:none;object-fit:cover;pointer-events:none}
+.takes-frame img+img{opacity:var(--o,0)}
+.scrub{position:relative;margin-top:4px;--v:0;--half:26px}
+.scrub-track{position:absolute;left:var(--half);right:var(--half);top:22px;height:1px;background:rgb(24 22 19 / .3);pointer-events:none}
+.scrub-track i{position:absolute;left:0;top:-.5px;width:100%;height:2px;background:var(--blue);transform-origin:0 0;transform:scaleX(calc(var(--v) / 5))}
+.scrub-track b{position:absolute;top:50%;left:calc(var(--v) / 5 * 100%);width:13px;height:13px;margin:-6.5px 0 0 -6.5px;border-radius:50%;background:var(--blue);box-shadow:0 0 0 5px var(--canvas)}
+.scrub input{position:absolute;top:0;left:calc(var(--half) - 10px);width:calc(100% - var(--half) * 2 + 20px);height:44px;margin:0;opacity:0;cursor:ew-resize}
+.scrub input:focus-visible~.scrub-track b{outline:2px solid var(--blue);outline-offset:4px}
+.steps{display:flex;justify-content:space-between;padding-top:38px}
+.steps button{width:52px;height:44px;padding:0;border:0;background:none;font:400 14px/44px var(--sans);color:var(--stone);cursor:pointer;transition:color .2s;font-variant-numeric:tabular-nums}
+.steps button:hover,.steps button.on{color:var(--ink)}
+.steps button.on{font-weight:500}
+
+.pair{display:grid;grid-template-columns:7fr 5fr;gap:clamp(48px,6vw,88px) clamp(28px,4vw,64px);margin-top:clamp(112px,12vw,176px);align-items:start}
+.pair article:nth-child(2){margin-top:clamp(64px,10vw,152px)}
+.pair h3{margin-top:24px;font-size:clamp(30px,2.8vw,42px)}
+.pair .kind{margin-top:4px}
+.pair .about{margin-top:12px;color:var(--stone)}
+
+/* ---------- act 3: how the headline disappears behind the clouds ----------
+   --e 0..1 takes the picture apart into its three layers, --k shows the numbers; it plays once in view and on the button */
+.bau{position:relative;align-items:center;padding-top:clamp(140px,15vw,230px);scroll-margin-top:calc(36px - clamp(140px,15vw,230px));padding-bottom:clamp(64px,7vw,110px)}
+.explain{grid-column:1 / span 5;position:relative;z-index:2}
+.explain h2{margin-top:14px;font-size:clamp(40px,4.4vw,68px);line-height:1}
+.explain>p{margin-top:22px;max-width:30em;color:var(--stone)}
 .legend{list-style:none;margin:26px 0 0;padding:0;border-top:1px solid var(--line)}
-.legend li{display:grid;grid-template-columns:26px 1fr;gap:2px 14px;padding:13px 0;border-bottom:1px solid var(--line)}
-.legend i{grid-row:1 / 3;width:26px;height:26px;border-radius:50%;display:grid;place-items:center;background:var(--blue);color:#fff;font:600 13px/1 var(--sans)}
-.legend b{font-weight:500;color:var(--ink);justify-self:start}
-.legend span{font-size:14px;color:var(--muted)}
-.explain .note{margin-top:16px;font-size:14px;color:var(--muted)}
-.world{position:absolute;right:max(var(--gutter),3vw);top:50%;width:min(49vw,800px);aspect-ratio:16/9;transform:translateY(-50%);perspective:2400px}
-.stack{position:absolute;inset:0;transform-style:preserve-3d;will-change:transform;
-  transform:rotateX(calc(58deg * var(--e))) rotateZ(calc(-33deg * var(--e))) scale(calc(1 - .22 * var(--e)))}
-.ly{position:absolute;inset:0;overflow:hidden}
-.ly::after{content:"";position:absolute;inset:0;border:2px solid var(--blue);opacity:calc(var(--e) * .6);pointer-events:none}
-.ly b{position:absolute;inset:23% 0 auto;text-align:center;font:300 clamp(18px,3.5vw,58px)/.94 var(--serif);letter-spacing:-.035em;color:#fff}
-.l-sky{transform:translateZ(calc(var(--gap) * -1 * var(--e)))}
+.legend li{position:relative;display:grid;grid-template-columns:28px 1fr;gap:2px 14px;padding:13px 0;border-bottom:1px solid var(--line)}
+.legend .pick::after{content:"";position:absolute;inset:0}
+.legend i,.tag b{display:grid;place-items:center;width:28px;height:28px;border-radius:50%;background:var(--blue);color:#FAF7F0;font:500 13px/1 var(--sans);font-style:normal}
+.legend i{grid-row:1 / 3}
+.legend .pick{justify-self:start;min-height:28px;padding:0;border:0;background:none;font:500 17px/1.4 var(--sans);color:var(--ink);cursor:pointer;text-decoration:underline;text-decoration-color:transparent;text-underline-offset:4px;transition:text-decoration-color .2s}
+.legend .pick:hover,.legend .pick[aria-pressed="true"]{text-decoration-color:currentColor}
+.legend li:hover i,.legend li.on i{background:var(--ink)}
+.legend span{font-size:15px;color:var(--stone)}
+.bau-ctl{display:flex;align-items:center;gap:18px;margin-top:20px;font-size:15px;color:var(--stone)}
+.bau-ctl button{height:44px;padding:0 18px;border:1px solid var(--line);background:none;font:500 15px/1 var(--sans);color:var(--ink);cursor:pointer;transition:border-color .2s}
+.bau-ctl button:hover{border-color:var(--ink)}
+.world{grid-column:6 / span 7;align-self:end;margin-bottom:clamp(40px,5vw,72px);position:relative;aspect-ratio:16/9;perspective:2400px;--e:0;--k:0;--gap:min(170px,19vh)}
+.stack{position:absolute;inset:0;transform-style:preserve-3d;transform:rotateX(calc(58deg * var(--e))) rotateZ(calc(-33deg * var(--e))) scale(calc(1 - .26 * var(--e)))}
+.ly{position:absolute;inset:0;overflow:hidden;transition:filter .3s}
+.ly::after{content:"";position:absolute;inset:0;box-shadow:inset 0 0 0 1px rgb(24 22 19 / calc(.08 + var(--e) * .25));pointer-events:none}
+.ly b{position:absolute;inset:27% 0 auto;text-align:center;font:300 clamp(18px,3.2vw,52px)/.94 var(--serif);letter-spacing:-.03em;color:#fff}
+.l-sky{transform:translateZ(calc(var(--gap) * -1 * var(--e)));box-shadow:0 40px 80px -40px rgb(40 30 15 / .5)}
 .l-sky .ink{opacity:calc(1 - var(--e) * 1.7)}
-.l-txt{background:#eef3ff;opacity:calc(var(--e) * 2.4)}
-.l-txt b{color:var(--blue-deep)}
-.l-msk{transform:translateZ(calc(var(--gap) * var(--e)));opacity:calc(var(--e) * 2.4);background:var(--blue);isolation:isolate}
-.l-msk canvas{position:absolute;inset:0;width:100%;height:100%;filter:invert(1);mix-blend-mode:screen}
-.axis{position:absolute;width:0;height:calc(var(--gap) * 2 * var(--e));border-left:2px dashed rgb(22 80 224 / .55);opacity:var(--k);
-  transform-origin:0 0;transform:translateZ(calc(var(--gap) * -1 * var(--e))) rotateX(90deg)}
+.l-txt{background:rgb(247 244 238 / .9);opacity:calc(var(--e) * 2.4)}
+.l-txt b{color:var(--ink)}
+.l-msk{transform:translateZ(calc(var(--gap) * var(--e)));opacity:calc(var(--e) * 2.4);background:#F4F0E8}
+.l-msk canvas{position:absolute;inset:0;width:100%;height:100%;mix-blend-mode:multiply}
+.l-msk::after{content:"";position:absolute;inset:0;background:#948C80;mix-blend-mode:lighten;pointer-events:none}
+.stack[data-focus] .ly{filter:opacity(.22)}
+.stack[data-focus="1"] .l-msk,.stack[data-focus="2"] .l-txt,.stack[data-focus="3"] .l-sky{filter:none}
+.axis{position:absolute;width:0;height:calc(var(--gap) * 2 * var(--e));border-left:1px dashed rgb(31 63 110 / .5);opacity:var(--k);transform-origin:0 0;transform:translateZ(calc(var(--gap) * -1 * var(--e))) rotateX(90deg)}
 .axis:nth-of-type(1){left:0;top:0}.axis:nth-of-type(2){left:100%;top:0}.axis:nth-of-type(3){left:0;top:100%}.axis:nth-of-type(4){left:100%;top:100%}
-.tag{position:absolute;left:0;top:0;width:0;height:0;opacity:var(--k);
-  transform:translateZ(calc(var(--z) * var(--gap) * var(--e))) rotateZ(calc(33deg * var(--e))) rotateX(calc(-58deg * var(--e))) scale(calc(1 / (1 - .22 * var(--e)))) translateZ(60px)}
-.tag b{position:absolute;left:-13px;top:-13px;width:26px;height:26px;border-radius:50%;display:grid;place-items:center;background:var(--blue);color:#fff;font:600 13px/1 var(--sans)}
-.lines{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;overflow:visible}
-.lines path{fill:none;stroke:var(--blue);stroke-width:1;stroke-dasharray:1;stroke-dashoffset:calc(1 - var(--k))}
+.tag{position:absolute;left:0;top:0;width:0;height:0;opacity:var(--k);transform:translateZ(calc(var(--z) * var(--gap) * var(--e))) rotateZ(calc(33deg * var(--e))) rotateX(calc(-58deg * var(--e))) scale(calc(1 / (1 - .26 * var(--e)))) translateZ(60px)}
+.tag b{position:absolute;left:-14px;top:-14px}
+.lines{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;overflow:visible;z-index:1}
+.lines path{fill:none;stroke:var(--blue);stroke-width:1;stroke-dasharray:1;stroke-dashoffset:calc(1 - var(--k,0))}
 
-/* ---------- how the page is built, in one place: the idea, the sky (photograph against repainted frame, cracks), the city (depth), then the text behind the clouds ---------- */
-.werk{padding-bottom:clamp(40px,6vw,88px)}
-.cmp.sky{aspect-ratio:16/9;background:#3f69a0}
-.werk-list{display:grid;grid-template-columns:repeat(6,1fr);gap:clamp(36px,4.5vw,64px) clamp(24px,3vw,40px);list-style:none;margin:clamp(32px,4.5vw,64px) 0 0;padding:0}
-.werk-list li{grid-column:span 3}
-.werk-list img{width:100%;height:auto;aspect-ratio:16/10;object-fit:cover;margin-bottom:18px;box-shadow:0 0 0 1px var(--line)}
-.werk-list b{display:block;font:300 clamp(23px,2.3vw,32px)/1.12 var(--serif);letter-spacing:-.025em;color:var(--ink)}
-.werk-list span{display:block;max-width:35em;margin-top:7px;font-size:15px;color:var(--muted)}
+/* ---------- act 4: the clouds open and the city lies below ---------- */
+.land{position:relative;display:flex;flex-direction:column;min-height:calc(100vh - var(--foot,0px));min-height:calc(100svh - var(--foot,0px));overflow:clip;background:#b9c8d3}
+.land .haze{position:absolute;inset:0;background:linear-gradient(rgb(239 234 224 / .5),rgb(239 234 224 / .44) 45%,rgb(239 234 224 / .12) 78%,rgb(239 234 224 / .04));pointer-events:none}
+.land-in{position:relative;z-index:3;flex:1 0 auto;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding-top:clamp(88px,13vh,190px);padding-bottom:clamp(28px,4vh,56px)}
+.land h2{font-size:clamp(46px,6vw,96px)}
+.land-in p{max-width:27em;margin-top:20px}
+.reach{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:12px 24px;margin-top:28px}
+.copy{height:52px;padding:0 4px;border:0;background:none;font:400 16px/1 var(--sans);color:var(--ink);cursor:pointer}
+.copy span{padding-bottom:3px;border-bottom:1px solid rgb(24 22 19 / .32)}
+.copy:hover span{border-color:var(--ink)}
+.copy .ok{display:none;color:var(--blue)}
+.copy.done .addr{display:none}
+.copy.done .ok{display:inline}
+.copy.done{-webkit-user-select:all;user-select:all}
+.city-box{position:relative;z-index:2;flex:none;--ch:min(30vw,40vh,560px);height:var(--ch);margin-top:calc(var(--ch) * -.12);transform:translate3d(0,calc((1 - var(--q,1)) * 28px),0)}
+.city-box img,.city-box canvas{position:absolute;inset:0;width:100%;height:100%;max-width:none;object-fit:cover;object-position:51% 0}
+/* the shadows of the same clouds drift over the land, and only over the land */
+.city-box canvas{mix-blend-mode:multiply;filter:invert(1) blur(6px);opacity:.26;
+  -webkit-mask:url(img/wien-alpha.webp) 51% 0/cover no-repeat;mask:url(img/wien-alpha.webp) 51% 0/cover no-repeat}
+.city-box::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:64px;background:linear-gradient(transparent,var(--ground))}
+.foot{position:relative;z-index:3;margin-top:-1px;padding:clamp(16px,2vw,22px) 0 calc(clamp(18px,2.2vw,26px) + env(safe-area-inset-bottom));background:var(--ground);color:#B9AF9F;font-size:14px}
+.foot .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px 48px}
+.foot a{color:#EFEAE0;text-decoration:none;border-bottom:1px solid rgb(239 234 224 / .3)}
+.foot a:hover{border-color:#EFEAE0}
+.foot a:focus-visible{outline-color:#EFEAE0}
+.foot .credit{max-width:46em;font-size:13px;color:#958B7C}
+[data-calm][hidden]{display:none}
+.calm-text{display:flex;align-items:center;min-height:44px;margin-bottom:8px;padding:0;border:0;background:none;font:inherit;font-size:14px;color:#EFEAE0;cursor:pointer;text-decoration:underline;text-decoration-color:rgb(239 234 224 / .3);text-underline-offset:4px}
+.calm-text:hover{text-decoration-color:#EFEAE0}
+.calm-text:focus-visible{outline-color:#EFEAE0}
 
-/* ---------- the end of the day: the same sky from sunset to night (--n 0..1), stars come out behind the clouds ---------- */
-.dusk{position:relative;height:130vh;color:#fff;background:#23397f}
-.dusk-pin{position:sticky;top:0;height:100vh;overflow:hidden}
-.dusk .sky{--d:1;--g:1;--n:.5}
-.stars{position:absolute;inset:0;background:url(img/night.webp) center top/1200px auto;opacity:calc((var(--n) - .5) * (var(--n) - .5) * 4)}
-.dusk-in{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;text-align:center;padding:clamp(84px,15vh,170px) var(--gutter) 0}
-.dusk h2{color:#fff;font-size:clamp(38px,6.8vw,112px);line-height:.96;max-width:9.5em}
-.dusk-in.over{z-index:3;pointer-events:none}
-.dusk-in.over h2{visibility:hidden}
-.dusk-in.over p{max-width:26em;margin-top:26px;font-size:17px;color:rgb(255 255 255 / .92)}
-.dusk-in.over .btn{margin-top:26px;background:#fff;color:var(--ink);pointer-events:auto;box-shadow:0 14px 34px -14px rgb(20 10 40 / .5)}
-.dusk-in.over .btn:hover{background:#eaf1ff}
-.dusk .clock{opacity:1}
-.foot{padding:22px 0 26px;font-size:13px;color:rgb(255 255 255 / .72);background:#040919}
-.foot .wrap{display:grid;grid-template-columns:auto 1fr;gap:10px 48px}
-.foot a{color:#fff}
-.foot p{max-width:62em}
-
-/* ---------- small screens ---------- */
-@media (max-width:860px){
-  .pin h1{inset:27% 0 auto;font-size:clamp(40px,12.4vw,84px)}
-  .city{height:clamp(42vh,34.6vw,62vh)}
-  .top{inset:10px 10px auto 10px}
-  .mark nav{display:none}
-  .gang{top:64px;height:calc(67vh - 64px);flex-direction:column;justify-content:center;align-items:stretch;--fh:auto}
-  .g-frame{order:-1;width:100%;height:auto}
-  .g-text{width:auto;height:auto;padding:14px 16px 6px}
-  .g-text h2{font-size:22px}
-  .g-of{margin-top:4px}
-  .g-copy{margin-top:12px}
-  .g-c{font-size:14px;min-height:5.6em}
-  .g-c b{font-size:20px}
-  .g-steps{margin-top:8px}
-  .mark,.top .btn{height:44px}
-  .mark{padding:0 16px}
-  .top .btn{padding:0 18px}
-  .top .btn.lang{padding:0 13px}
-  .clock{right:10px;bottom:calc(10px + var(--bar))}
-  .facts{grid-template-columns:1fr 1fr}
-  .case-text{grid-template-columns:1fr}
-  .werk-list{grid-template-columns:1fr}
-  .werk-list li{grid-column:auto}
-  .specs{grid-template-columns:1fr}
-  .chapters button{height:20px;font-size:0;padding:0}
-  .film-now{display:grid}
-  .film-now:empty{display:none}
-  .bau-pin{--gap:min(150px,17vh)}
-  .world{left:6vw;right:auto;top:15%;width:88vw;transform:none}
-  .explain{left:var(--gutter);right:var(--gutter);top:auto;bottom:calc(20px + var(--bar));width:auto;transform:none}
-  .explain h3{font-size:clamp(26px,7.4vw,34px)}
-  .explain p,.explain .note{display:none}
-  .legend{margin-top:16px}
-  .legend li{padding:9px 0}
+/* ---------- smaller screens ---------- */
+@media (max-width:960px){
+  .chapters{display:grid;grid-template-columns:1fr 1fr;border-bottom:0}
+  .chapters button{height:44px;line-height:44px;padding-left:0;border-left:0;border-bottom:1px solid var(--line)}
+  .chapters button:nth-child(even){padding-left:14px;border-left:1px solid var(--line)}
+  .chapters .prog{display:none}
+  .chapters button[aria-current]::before{content:"";display:inline-block;width:6px;height:6px;margin-right:8px;border-radius:50%;background:var(--blue);vertical-align:2px}
+}
+@media (max-width:360px){ .top nav .opt{display:none} }
+@media (max-width:760px){
+  .more{padding-top:18px}
+  .case-head .more{padding-top:12px}
+}
+@media (max-width:1160px){
+  .facts{grid-template-columns:1fr 1fr;justify-content:stretch;width:auto}
+  .facts li{margin-right:0;padding-right:16px}
+  .facts li:nth-child(2n){border-right:0;padding-left:16px}
+  .facts li:nth-child(n+3){border-top:1px solid var(--line)}
+}
+@media (max-width:1000px){
+  .intro{align-items:start}
+  .me{grid-column:1 / span 4}
+  .intro-text{grid-column:6 / span 7;padding-bottom:0}
+  .takes-text{grid-column:1 / -1;display:block}
+  .takes-stage{grid-column:1 / -1;margin-top:24px}
+  .takes-copy{min-height:6.6em;padding:20px 0 0}
+  .case-head>div:first-child,.case-head>div:last-child{grid-column:1 / -1}
+  .case-text>.about,.case-text>.specs{grid-column:1 / -1}
+  .explain{grid-column:1 / -1}
+  .world{grid-column:1 / -1;width:min(100%,640px);margin:clamp(70px,14vw,120px) auto clamp(40px,8vw,80px)}
   .lines{display:none}
-  .foot .wrap{grid-template-columns:1fr}
-  .dusk-in{padding-top:44vh;padding-top:44svh}
 }
-@media (min-width:861px) and (max-height:800px){
-  .city{height:clamp(46vh,34.6vw,57vh)}
-  .explain h3{font-size:clamp(28px,3.3vw,42px)}
-  .explain p{display:none}
-}
-@media (max-width:620px){
-  .intro{grid-template-columns:1fr;align-items:start}
-  .me{width:min(46vw,200px)}
-  .cmp .chip{top:10px;height:28px;padding:0 10px;font-size:12px}
-  .cmp .c-was{left:10px}
-  .cmp .c-now{right:10px}
+@media (max-width:760px){
+  :root{--head:56px}
+  .name{font-size:16px}
+  .top nav{gap:12px;font-size:14px}
+  .top nav .lang{margin-right:-14px}
+  .hero h1{top:24%;font-size:clamp(44px,12.4vw,84px)}
+  .intro{display:block;padding-top:40px}
+  .me{width:clamp(120px,38vw,168px);margin-bottom:22px;padding-top:0}
+  .say{margin-top:18px}
+  .facts{margin-top:28px}
+  .work{padding-top:88px;scroll-margin-top:-52px}
+  .work-head{display:block}
+  .work-head .lead{margin-top:16px}
+  .specs{grid-template-columns:1fr}
+  .specs div{padding:12px 0}
+  .pp{opacity:1;left:8px;bottom:8px}
   .pair{grid-template-columns:1fr}
-  .pair article:nth-child(even){margin-top:0}
+  .chapters{display:flex;overflow-x:auto;scrollbar-width:none;scroll-snap-type:x proximity;border-bottom:1px solid var(--line);
+    -webkit-mask-image:linear-gradient(90deg,#000 84%,transparent);mask-image:linear-gradient(90deg,#000 84%,transparent)}
+  .chapters::-webkit-scrollbar{display:none}
+  .chapters button,.chapters button:nth-child(even){flex:none;min-width:auto;padding:0 16px 0 0;margin-right:16px;border:0;border-right:1px solid var(--line);white-space:nowrap;scroll-snap-align:start}
+  .chapters button:last-child{margin-right:48px;border-right:0}
+  .takes{display:flex;flex-direction:column;align-items:stretch}
+  .takes-text{display:contents}
+  .takes-stage{order:1}
+  .takes-copy{order:2;margin-top:0;padding-top:16px}
+  .pair article:nth-child(2){margin-top:0}
+  .ly b{inset:27% 6% auto}
+  .world{--gap:min(104px,13vh);width:calc(100% - 16px);margin:clamp(112px,28vw,140px) 0 clamp(44px,10vw,72px) 16px}
+  .land-in{padding-top:clamp(64px,9vh,100px);padding-bottom:24px}
+  .land-in p{margin-top:14px}
+  .land h2{font-size:clamp(44px,12vw,64px)}
+  .reach{gap:12px 18px;margin-top:18px}
+  .reach .btn{padding:0 20px}
+  .foot .credit{font-size:12px}
+  .city-box{--ch:clamp(200px,58vw,300px);margin-top:-40px}
+  .foot .wrap{display:block}
+  .foot a{display:inline-block;padding:12px 0 2px}
+  .calm-text{padding:12px 0 4px}
+  .foot .credit{margin-top:12px}
+}
+@media (min-width:761px) and (max-height:820px){
+  .land-in{padding-top:80px;padding-bottom:24px}
+  .land h2{font-size:clamp(40px,5vw,72px)}
+  .land-in p{max-width:36em;margin-top:14px}
+  .reach{margin-top:20px}
+  .city-box{--ch:min(30vw,34vh,560px)}
+}
+
+/* ================= proto-4 =================
+   index.html with the paintings only as the frame (sky above, Vienna below), and the room they left given to the work:
+   uslovie with its chapters and discarded directions, Pitchside with the app itself, Aruaq in the one dark room. */
+:root{--night:#100D0C}
+#inhalt,#fassungen,#kontakt,.work,.bau,.case{scroll-margin-top:calc(var(--head) + 20px)}
+#kontakt{scroll-margin-top:0}      /* the jump lands with the sky at the top edge (the landing's own padding keeps the heading clear), no strip of paper under the header */
+#arbeiten{scroll-margin-top:var(--head)}      /* its own top padding and hairline sit right under the header */
+
+/* intro: the first screen ends on the availability line; portrait and text start below the fold */
+.intro{align-items:start;padding-top:0}
+.avail{grid-column:1 / -1;display:flex;align-items:center;gap:10px;min-height:9vh;min-height:9svh;margin:0;padding:10px 0;border-bottom:1px solid var(--line);font-size:16px;line-height:1.35;color:var(--ink)}
+.avail i{flex:none;width:7px;height:7px;border-radius:50%;background:var(--blue)}
+.me{grid-column:1 / span 3;max-width:196px;padding-top:0}
+.me,.intro-text{margin-top:clamp(28px,2.6vw,40px)}
+.intro-text{grid-column:5 / span 8}      /* the same column-5 line as the Arbeiten lead and the project texts */
+.say{margin-top:10px;font-size:clamp(26px,2.25vw,36px);line-height:1.14;max-width:26em}
+.status{margin-top:12px;max-width:44em}
+.facts{margin-top:20px}
+.facts li{padding-top:10px;padding-bottom:10px}
+
+/* Arbeiten: a label on a hairline, the line next to it; then straight into the first project */
+.work{padding-top:clamp(28px,2.6vw,40px)}
+.work-head{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:var(--cols);align-items:baseline;padding-top:14px;border-top:1px solid var(--line)}
+.work-head h2{grid-column:1 / span 4;font:500 13px/1.4 var(--sans);letter-spacing:.06em;text-transform:uppercase;color:var(--stone)}
+.work-head .lead{grid-column:5 / span 8;max-width:none;padding:0;font-size:15px}
+.case{margin-top:clamp(18px,1.6vw,24px)}
+.case-head{margin-bottom:clamp(16px,1.6vw,24px)}
+.case-head>div:first-child{grid-column:1 / span 4}
+.case-head>div:last-child{grid-column:5 / span 8}
+.case-head .case-line{max-width:40em}
+#uslovie-h,#pitchside-h{font-size:clamp(38px,3.8vw,56px);line-height:1}
+
+/* uslovie: a one-line note under the chapters that follows the film; the playhead is a plain width */
+.chapters .prog{transform:none;width:calc(var(--p,0) * 100%);max-width:100%}
+.chap-say{min-height:3.2em;max-width:52em;margin-top:12px;font-size:15px;line-height:1.5;color:var(--stone);text-wrap:pretty}
+.chap-say b{font-weight:500;color:var(--ink)}
+.case-text{margin-top:clamp(20px,2.2vw,32px);row-gap:0;align-items:end}
+.case-text>.about{grid-column:1 / span 6}
+.case-text>.note{grid-column:8 / span 5;margin:0;font-size:15px;line-height:1.5;color:var(--stone)}
+.dirs{grid-column:1 / -1;margin:clamp(28px,2.8vw,40px) 0 0}
+.dirs-row{display:grid;grid-template-columns:repeat(3,1fr);gap:var(--cols)}
+.dirs-row figure{margin:0}
+.dirs-row img{width:100%;height:auto;aspect-ratio:3/2;object-fit:cover;object-position:50% 0;box-shadow:0 0 0 1px rgb(24 22 19 / .12);filter:saturate(.85)}
+.dirs-row figcaption{margin-top:8px;font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--stone)}
+.dirs>figcaption{margin-top:10px;font-size:15px;color:var(--ink)}
+.takes{margin-top:clamp(48px,5vw,72px)}
+.takes-text{grid-column:1 / span 5}
+.takes-stage{grid-column:6 / span 7}
+.takes-copy{margin-top:0;padding:26px 0 0}
+.takes-text{align-self:center}      /* the words sit at the middle of the picture, no empty paper under them */
+/* captions: the outgoing one is gone before the next one comes in, so two never overlap */
+.tk{transition:opacity .14s,transform .14s}
+.tk.on{transition:opacity .3s .12s,transform .3s .12s}
+
+/* Pitchside: the website's film next to the app itself, same size */
+.ps{margin-top:clamp(56px,5.2vw,76px);padding-top:clamp(28px,3vw,40px);
+  background:linear-gradient(var(--line),var(--line)) var(--gutter) 0 / calc(100% - var(--gutter) * 2) 1px no-repeat}
+.ps-duo{display:grid;grid-template-columns:1fr 1fr;gap:var(--cols);align-items:start}
+.ps-duo>figure{margin:0}
+.ps-duo figcaption,.cap{margin-top:10px;font-size:14px;line-height:1.45;color:var(--stone);text-wrap:pretty}
+.ps-duo figcaption b,.cap b{font-weight:500;color:var(--ink)}
+.app{position:relative;aspect-ratio:16/10;overflow:hidden;background:#0b0b0c;box-shadow:0 0 0 1px rgb(24 22 19 / .14),0 34px 70px -40px rgb(40 30 15 / .5)}
+.app img,.app video{position:absolute;inset:0;width:100%;height:100%;max-width:none;object-fit:contain}
+.app video{background:#0b0b0c}
+.app .demo{position:absolute;z-index:2;left:12px;bottom:12px;display:inline-flex;align-items:center;gap:10px;height:44px;padding:0 16px 0 14px;border:0;border-radius:999px;
+  background:rgb(24 22 19 / .78);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);box-shadow:inset 0 0 0 1px rgb(251 249 244 / .28);color:#FBF9F4;font:500 14px/1 var(--sans);cursor:pointer;transition:background .2s;font-variant-numeric:tabular-nums}
+.app .demo::before{content:"";width:0;height:0;border-style:solid;border-width:6px 0 6px 10px;border-color:transparent transparent transparent currentColor}
+.app .demo:hover{background:rgb(24 22 19 / .92)}
+.app .demo:focus-visible{outline-color:#FBF9F4}
+.app.playing .demo,.app.playing>img{display:none}
+.app:not(.playing)>video{display:none}      /* closed: the current window again, never the last video frame over it */
+/* the demo opens to the full width, with the page's own controls under the picture (the subtitles stay free) */
+.ps-duo.wide>figure:first-child{display:none}
+.ps-duo.wide>figure:last-child{grid-column:1 / -1;justify-self:center;width:min(100%,calc((100vh - var(--head) - 84px) * 1440 / 900));width:min(100%,calc((100svh - var(--head) - 84px) * 1440 / 900))}      /* as wide as the column, as long as picture and controls fit on the screen */
+.app.playing{aspect-ratio:1440/900}
+.demo-bar{display:flex;align-items:center;gap:16px;height:48px;margin-top:8px}
+.demo-bar[hidden]{display:none}
+.demo-bar .dp{position:relative;flex:none;width:44px;height:44px;padding:0;border:1px solid var(--line);border-radius:50%;background:none;color:var(--ink);cursor:pointer;transition:border-color .2s}
+.demo-bar .dp:hover{border-color:var(--ink)}
+.demo-bar .dp::before,.demo-bar .dp::after{content:"";position:absolute;top:15px;width:3px;height:12px;background:currentColor}
+.demo-bar .dp::before{left:16px}.demo-bar .dp::after{left:23px}
+.demo-bar .dp.off::before{left:17px;width:0;height:0;border-style:solid;border-width:6px 0 6px 10px;border-color:transparent transparent transparent currentColor;background:none}
+.demo-bar .dp.off::after{display:none}
+.dtrack{position:relative;flex:1;min-width:60px;height:44px}
+.dtrack::before{content:"";position:absolute;left:0;right:0;top:22px;height:1px;background:rgb(24 22 19 / .3)}
+.dtrack i{position:absolute;left:0;top:21.5px;height:2px;width:calc(var(--d,0) * 100%);background:var(--blue)}
+.dtrack input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer}
+.dtrack input:focus-visible+i{outline:2px solid var(--blue);outline-offset:6px}
+.dtime{flex:none;font-size:13px;color:var(--stone);font-variant-numeric:tabular-nums}
+.dclose{flex:none;height:44px;padding:0;border:0;background:none;font:400 15px/1 var(--sans);color:var(--blue);cursor:pointer;text-decoration:underline;text-decoration-color:rgb(31 63 110 / .35);text-underline-offset:5px}
+.dclose:hover{text-decoration-color:var(--blue)}
+.ps-text{margin-top:clamp(24px,2.6vw,36px);row-gap:28px;align-items:start}
+.ps-text .about{grid-column:1 / span 5;align-self:center;color:var(--ink)}
+.specline{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px;padding:0;list-style:none;font-size:12px;line-height:1;letter-spacing:.06em;text-transform:uppercase;color:var(--stone)}
+.specline li{white-space:nowrap;padding:7px 10px 6px;border:1px solid var(--line)}
+.zeilen{grid-column:7 / span 6;margin:0}
+.zeilen-row{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;background:none}
+.zeilen-row figure{margin:0}
+.zeilen-row .z{aspect-ratio:1;background:#070708;overflow:hidden;box-shadow:0 0 0 1px rgb(24 22 19 / .14)}
+.zeilen-row img{width:100%;height:100%;object-fit:contain;padding:6%}
+.zeilen-row figcaption{margin-top:6px;font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--stone)}
+
+/* Aruaq: the one dark room. The paper goes into the night through a few hairlines, and comes back the same way */
+.raster{display:flex;flex-direction:column;margin-top:clamp(56px,5.2vw,76px)}
+.raster i{display:block;height:4px;background:linear-gradient(var(--night),var(--night)) 0 100%/100% calc(var(--t) * 1px) no-repeat}
+.raster.out{margin-top:0}
+.raster.out i{background-position:0 0}
+.room-dark{--ink:#EFEAE0;--stone:#B9AF9F;--line:rgb(239 234 224 / .2);--blue:#A9C4E4;position:relative;background:var(--night);color:var(--ink);
+  padding:clamp(24px,2.6vw,40px) 0 clamp(44px,4.4vw,64px);scroll-margin-top:var(--head)}
+.room-dark .more{border-bottom-color:rgb(169 196 228 / .4)}
+.room-dark .more:hover{border-color:var(--blue)}
+.room-dark .film{box-shadow:0 0 0 1px rgb(239 234 224 / .14)}
+.room-dark .title{font-size:clamp(52px,6.2vw,88px);line-height:.95;font-weight:300;color:var(--ink)}
+.aq-head{align-items:end;row-gap:14px}
+.aq-head>div:first-child{grid-column:1 / span 4}
+.aq-head>div:last-child{grid-column:5 / span 8;padding-bottom:6px}
+.aq-head .kind{margin-top:10px}
+.aq-main{margin-top:clamp(24px,2.6vw,36px);align-items:stretch;row-gap:24px}
+.aq-main>.film{grid-column:5 / span 8;grid-row:1}
+.aq-text{grid-column:1 / span 4;grid-row:1;display:flex;flex-direction:column;gap:14px;font-size:16px}
+.aq-text .about{color:var(--stone);max-width:none}
+.stand{padding-top:12px;border-top:1px solid var(--line);font-size:14px;color:var(--stone)}
+.stand b{display:block;margin-bottom:4px;font-size:12px;font-weight:400;letter-spacing:.06em;text-transform:uppercase;color:var(--ink)}
+.aq-text .links{display:flex;flex-direction:column;align-items:flex-start;gap:2px}
+.aq-text .more{margin-top:4px}
+.aq-how{margin-top:auto;padding-top:18px;font:330 clamp(19px,1.5vw,22px)/1.35 var(--serif);letter-spacing:-.01em;color:var(--ink);text-wrap:pretty}
+.steps3{margin:clamp(28px,3vw,44px) 0 0}
+.steps3-row{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--cols)}
+.steps3-row figure{margin:0}
+.steps3-row img{width:100%;height:auto;aspect-ratio:16/10;object-fit:cover;box-shadow:0 0 0 1px rgb(239 234 224 / .1)}
+.steps3-row figcaption{display:flex;gap:10px;align-items:baseline;margin-top:10px;font-size:13px;letter-spacing:.06em;text-transform:uppercase;color:var(--stone)}
+.steps3-row figcaption i{font-style:normal;color:var(--blue)}
+
+/* the header is a pane of the night while it lies over the dark room */
+.top.solid.dark{background:rgb(16 13 12 / .97);color:#EFEAE0;box-shadow:0 1px 0 rgb(239 234 224 / .12)}
+.top.solid.dark a:focus-visible{outline-color:#EFEAE0}
+
+/* Diese Seite: the page's own trick, compressed; it opens once on the still frame, the clouds move only when asked */
+.bau{padding-top:clamp(56px,5.6vw,84px);padding-bottom:clamp(112px,10vw,156px)}      /* room for the lowest corner of the taken-apart stack and its shadow */
+/* nothing on the paper ever paints over the sky of the landing */
+.paper{overflow:clip}
+.land{z-index:2;min-height:calc(100vh - var(--foot,0px) + 4px);min-height:calc(100svh - var(--foot,0px) + 4px)}      /* 4 px over: no line of paper above the sky at the very end */
+.explain{grid-column:1 / span 6}
+.world{grid-column:7 / span 6}
+.explain h2{font-size:clamp(34px,3.3vw,50px);line-height:1.02}
+.explain>p{margin-top:14px}
+.legend{margin-top:18px}
+.legend li{grid-template-columns:28px auto 1fr;align-items:center;gap:0 12px;padding:8px 0}
+.legend i{grid-row:auto}
+.legend span{width:fit-content;justify-self:start;font-size:14px;line-height:1.35}
+.bau-ctl{margin-top:16px}
+.world{margin-bottom:0;align-self:center}
+
+/* the landing: the top of the fog is plain paper until the clouds open, so no grey ghosts stand beside the heading */
+.land{--lm:1}
+.land::before{content:"";position:absolute;z-index:1;left:0;right:0;top:0;height:440px;pointer-events:none;opacity:var(--lm);
+  background:linear-gradient(var(--canvas) 0,var(--canvas) 190px,rgb(239 234 224 / .86) 240px,rgb(239 234 224 / .6) 300px,rgb(239 234 224 / .3) 360px,rgb(239 234 224 / .1) 410px,rgb(239 234 224 / 0))}      /* a long, soft edge: no line across the paragraph while it opens */
+.copy{font-size:15px}
+
+@media (max-width:1160px){
+  .facts li:last-child:nth-child(odd){grid-column:1 / -1;border-right:0}      /* three facts in two columns: the last one takes the whole row */
+}
+@media (max-width:1000px){
+  .me{grid-column:1 / span 3}
+  .intro-text{grid-column:5 / span 8}
+  .case-text>.about,.case-text>.note{grid-column:1 / -1}
+  .case-text>.note{margin-top:12px}
+  .ps-text .about,.zeilen{grid-column:1 / -1}
+  .aq-head>div:first-child,.aq-head>div:last-child{grid-column:1 / -1}
+  .aq-main>.film{grid-column:1 / -1;grid-row:1}
+  .aq-text{grid-column:1 / -1;grid-row:2}
+  .aq-how{margin-top:6px;padding-top:0}
+  .world{margin:clamp(40px,8vw,72px) auto 0}
+  .explain,.world,.takes-text,.takes-stage{grid-column:1 / -1}
+  .case-head>div:first-child,.case-head>div:last-child{grid-column:1 / -1}
+  .work-head h2,.work-head .lead{grid-column:1 / -1}
+  .work-head .lead{margin-top:6px}
+  .bau{padding-bottom:180px}      /* the stack sits under the text here: its corner and shadow need more room below */
+}
+@media (max-width:760px){
+  .hero{height:72vh;height:72svh;min-height:420px}
+  .varnish{background-image:url(img/p4/firnis-1600.webp)}      /* the craquelure at phone size: 140 KB instead of 488 KB */
+  .hero h1 br{display:none}
+  /* portrait beside the eyebrow and the availability line, the sentence below */
+  /* the strip under the sky ends on the fold (hero 72 + strip 28), on a hairline; the sentence starts below it */
+  .intro{display:grid;grid-template-columns:96px 1fr;grid-template-rows:repeat(2,minmax(calc(14vh - 1px),auto));grid-template-rows:repeat(2,minmax(calc(14svh - 1px),auto));column-gap:16px;padding-top:0;
+    background:linear-gradient(var(--line),var(--line)) var(--gutter) calc(28svh - 1px) / calc(100% - var(--gutter) * 2) 1px no-repeat}
+  .intro-text{display:contents}
+  .me{grid-column:1;grid-row:1 / span 2;width:96px;margin:0;align-self:center}
+  .intro-text>.eyebrow{grid-column:2;grid-row:1;align-self:end;margin:0;font-size:12px;line-height:1.35}
+  .avail{grid-column:2;grid-row:2;align-self:start;display:block;min-height:0;margin-top:6px;padding:0;border:0;font-size:15px;line-height:1.4}
+  .avail i{display:inline-block;margin:0 8px 0 0;vertical-align:2px}
+  .say,.status,.facts{grid-column:1 / -1}
+  .say{margin-top:22px;font-size:clamp(24px,6.6vw,30px)}
+  .work{padding-top:48px}
+  /* each project: title, then its film, then the words */
+  .case,.room-dark>.wrap{display:flex;flex-direction:column}
+  .case-head,.aq-head,.aq-main,.ps-duo{display:contents}
+  .case>*,.room-dark>.wrap>*{order:6}
+  .case-head>div:first-child,.aq-head>div:first-child{order:0;margin-bottom:14px}
+  .case>.film,.ps-duo>figure:first-child,.aq-main>.film{order:1}
+  .case>.chapters{order:2}
+  .case>.chap-say{order:3}
+  .case-head>div:last-child,.aq-head>div:last-child{order:4;margin-top:18px;padding-bottom:0}
+  .ps-duo>figure:last-child,.aq-text{order:5;margin-top:24px}
+  .ps-duo.wide>figure:last-child{order:1;margin-top:0}
+  .demo-bar{flex-wrap:wrap;height:auto;row-gap:0}
+  .dclose{order:4;width:100%;text-align:left}
+  /* the eight chapters wrap onto three short rows: all in reach, nothing scrolls away */
+  .chapters{display:flex;flex-wrap:wrap;overflow:visible;gap:0 18px;padding:2px 0 4px;-webkit-mask-image:none;mask-image:none}
+  .chapters button,.chapters button:nth-child(even),.chapters button:last-child{flex:none;height:40px;line-height:40px;padding:0;margin:0;border:0;scroll-snap-align:none}
+  .chap-say{min-height:4.5em}
+  .dirs-row,.zeilen-row{grid-auto-flow:column;grid-template-columns:none;grid-auto-columns:72%;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;
+    margin:0 calc(var(--gutter) * -1);padding:0 var(--gutter);scroll-padding:0 var(--gutter)}
+  .dirs-row::-webkit-scrollbar,.zeilen-row::-webkit-scrollbar{display:none}
+  .dirs-row>figure,.zeilen-row>figure{scroll-snap-align:start}
+  .zeilen-row{grid-auto-columns:56%}
+  .steps3-row{gap:8px}
+  .steps3-row figcaption{display:block;margin-top:6px;font-size:11px;line-height:1.3;letter-spacing:.04em}
+  .steps3-row figcaption i{margin-right:4px}
+  .raster{margin-top:72px}
+  .room-dark .title{font-size:clamp(52px,15vw,72px)}
+  .app .demo{left:8px;bottom:8px}
+  .explain h2{font-size:clamp(32px,8.6vw,40px)}
+  .legend li{grid-template-columns:28px 1fr}
+  .legend span{grid-column:2}
+  /* after the 1000 px rule, so the tilted stack keeps its room above and below */
+  .world{--gap:min(104px,13vh);width:calc(100% - 16px);margin:clamp(112px,28vw,140px) 0 clamp(44px,10vw,72px) 16px}
+  .bau{padding-bottom:clamp(72px,18vw,88px)}
 }
 @media (max-width:420px){
-  .facts{grid-template-columns:1fr}
+  .top nav .opt{display:none}
+  .reach{flex-direction:column;gap:4px;margin-top:18px}
+  .reach .btn{width:min(100%,264px);height:48px}
+  .copy{height:40px}
+}
+/* a short phone: heading, words, button and the city all above the footer */
+@media (max-width:760px) and (max-height:740px){
+  .land-in{padding-top:calc(var(--head) + 14px);padding-bottom:10px}
+  .land h2{font-size:clamp(36px,10.6vw,44px)}
+  .land-in p{margin-top:10px;font-size:15px;line-height:1.45}
+  .reach{margin-top:14px}
+  .city-box{--ch:clamp(140px,40vw,180px);margin-top:-20px}
+  .foot{padding:12px 0 calc(12px + env(safe-area-inset-bottom));font-size:13px;line-height:1.45}
+  .foot a{padding:6px 0 2px}
+  .calm-text{min-height:36px;margin:0;padding:6px 0 2px}
+  .foot .credit{margin-top:4px;font-size:11px;line-height:1.4}
 }
 @media (prefers-reduced-motion:reduce){
-  .zoom,.veil{transition:none}
-  .scene.ready h1{animation:none}
+  .moving{display:none}
+  .hero .veil,.tk,.btn,.btn::after,.ly{transition:none}
+  .hero.ready h1{animation:none}
+  .cloudy .mist{display:none}
+  .hero .ink .mask{opacity:.4}
+  .hint::after{animation:none}
+  .city-box{transform:none}
 }
+@media (forced-colors:active){ .mist,.grain{display:none} }
 </style>
 </head>
 <body>
-
+<a class="skip" href="#inhalt">Zum Inhalt</a>
 <video id="skysrc" muted loop playsinline preload="auto" aria-hidden="true"></video>
 
-<section class="scene" id="scene" data-scene>
-  <i class="anchor" id="fall"></i>
-  <div class="pin day" id="pin">
-    <div class="zoom">
-      <div class="sky">
-        <canvas class="pic" data-sky="pic"></canvas>
-        <i class="tod sm"></i><i class="tod ss"></i><i class="tod nm"></i><i class="tod ns"></i>
-        <div class="ink">
-          <h1>Webdesign und Umsetzung<br>aus einer Hand</h1>
-          <canvas class="mask" data-sky="mask"></canvas>
-        </div>
-        <i class="varnish"></i>
-      </div>
-    </div>
-    <canvas class="city" id="licht" aria-hidden="true"></canvas>
-    <img class="city" id="cityimg" src="img/wien-1920.webp" srcset="img/wien-1920.webp 1920w, img/wien-3840.webp 3840w" sizes="100vw" width="3840" height="1329" alt="Wien um 1760, vom Belvedere aus gesehen: links die Karlskirche, in der Mitte der Stephansdom, rechts die Salesianerinnenkirche. Gemälde von Bernardo Bellotto.">
-    <div class="veil"></div>
-
-    <header class="top">
-      <div class="mark">
-        <b>Efe Seyhan</b>
-        <nav aria-label="Seite">
-          <a href="#arbeiten">Arbeiten</a>
-          <a href="#fall">Vorher und nachher</a>
-          <a href="#technik">Technik</a>
-        </nav>
-      </div>
-      <div class="top-r"><a class="btn lang" href="en/" lang="en" hreflang="en" aria-label="English version">EN</a><a class="btn" href="#kontakt">Kontakt</a></div>
-    </header>
-
-    <div class="gang" id="gang">
-      <div class="g-text">
-        <h2>Vorher und nachher</h2>
-        <p class="g-of">Das erste Bild meines Projekts uslovie in sechs Fassungen</p>
-        <div class="g-copy">
-          <p class="g-c"><b>Fassung 1</b>Flach in CSS gezeichnet. Auf dem Blatt läuft noch ein Timer.</p>
-          <p class="g-c"><b>Fassung 2</b>Der erste Render aus Blender. Sauber, aber steril: Das Licht kommt gerade von oben.</p>
-          <p class="g-c"><b>Fassung 3</b>Die Kamera geht in die Schräge. Licht von der Seite, Kratzer im Holz.</p>
-          <p class="g-c"><b>Fassung 4</b>Der Raum wird dunkler, das Blatt liegt mit einer Welle auf dem Tisch.</p>
-          <p class="g-c"><b>Fassung 5</b>Der Stift bekommt eine blaue Kappe, das Blatt ein Karomuster.</p>
-          <p class="g-c"><b>Heute</b>Das Blatt ist voll beschrieben. Die Kamera fährt hinein, und das Blatt wird zur Seite.</p>
-        </div>
-        <div class="g-steps" role="group" aria-label="Fassungen">
-          <button type="button">1</button><button type="button">2</button><button type="button">3</button><button type="button">4</button><button type="button">5</button><button type="button">Heute</button>
-          <i class="g-prog"></i>
-        </div>
-      </div>
-      <figure class="g-frame">
-        <img src="img/tag-1.webp" width="2400" height="1321" alt="Fassung 1: ein flach gezeichnetes Blatt mit Stift auf einem Tisch aus einem dunklen Verlauf">
-        <img src="img/tag-2.webp" width="2400" height="1321" alt="Fassung 2: Blatt und Stift von oben auf einem hellen Holztisch, gleichmäßig ausgeleuchtet">
-        <img src="img/tag-3.webp" width="2400" height="1321" alt="Fassung 3: schräger Blick auf den Tisch, Licht von der Seite, Kratzer im Holz">
-        <img src="img/tag-4.webp" width="2400" height="1321" alt="Fassung 4: dunklerer Raum, das Blatt liegt mit einer leichten Welle auf dem Tisch">
-        <img src="img/tag-5.webp" width="2400" height="1321" alt="Fassung 5: Stift mit blauer Kappe, blasses Karomuster auf dem Blatt, dunkle Bildränder">
-        <img src="img/tag-6.webp" width="2400" height="1321" alt="Heute: ein voll beschriebenes Aufgabenblatt und ein blauer Kugelschreiber auf einem dunklen Prüfungstisch">
-      </figure>
-    </div>
-    <p class="chip hint" aria-hidden="true">Scrollen</p>
-    <p class="chip clock" id="clock1" aria-hidden="true">Wien, 12:10 Uhr</p>
+<header class="top" id="top">
+  <div class="wrap">
+    <a class="name" href="#hero">Efe Seyhan</a>
+    <nav aria-label="Seite">
+      <a href="#arbeiten">Arbeiten</a>
+      <a class="opt" href="#technik">Diese Seite</a>
+      <a href="#kontakt">Kontakt</a>
+      <a class="lang" href="en/" lang="en" hreflang="en" aria-label="EN, English version">EN</a>
+    </nav>
   </div>
+</header>
+
+<main>
+<section class="hero" id="hero" data-scene>
+  <div class="sky" id="herosky">
+    <canvas class="pic" data-sky="pic" data-axp=".28"></canvas>
+    <div class="ink">
+      <h1>Ich entwerfe Websites <br>und baue sie selbst.</h1>
+      <canvas class="mask" data-sky="mask" data-axp=".28"></canvas>
+    </div>
+    <i class="varnish"></i>
+    <canvas class="fog" id="fog1" aria-hidden="true"></canvas>
+  </div>
+  <div class="veil" aria-hidden="true"></div>
+  <a class="hint" href="#arbeiten">Arbeiten ansehen</a>
+  <button class="calm" id="calm" type="button" aria-label="Wolken anhalten" data-calm></button>
 </section>
 
-<main data-scene>
-  <div class="rail" aria-hidden="true"><canvas class="shade" data-sky="mask" data-fixed="96" data-ay="0"></canvas></div>
+<div class="paper" id="paper" data-scene>
+  <i class="grain" aria-hidden="true"></i>
 
-  <section class="intro wrap">
-    <figure class="me"><img src="img/efe.webp" width="880" height="1100" loading="lazy" alt="Porträt von Efe Seyhan"></figure>
-    <div>
-      <p class="who">Efe Seyhan, Webdesigner und Creative Developer in Wien</p>
-      <p class="say">Ich entwerfe Websites und baue sie selbst. Das ist mein persönliches Portfolio mit Arbeitsproben.</p>
+  <section class="intro wrap grid" id="inhalt" tabindex="-1" aria-label="Über mich">
+    <p class="avail"><i aria-hidden="true"></i>Student in Wien · offen für eine Teilzeitstelle im Studio (bis 20&nbsp;Std./Woche)</p>
+    <figure class="me">
+      <img src="img/efe.webp" srcset="img/p4/efe-440.webp 440w, img/efe.webp 880w" sizes="(max-width:760px) 96px, (max-width:1000px) 25vw, 196px" width="880" height="1100" fetchpriority="low" decoding="async" alt="Porträt von Efe Seyhan vor einer hölzernen Tür">
+    </figure>
+    <div class="intro-text">
+      <p class="eyebrow">Webdesign und Creative Development</p>
+      <p class="status">Das ist mein persönliches Portfolio mit Arbeitsproben. Ich freue mich auch über den Austausch mit Studios.</p>
+      <ul class="facts">
+        <li><span>Ort</span><b>Wien</b></li>
+        <li><span>Sprachen</span><b>DE · EN · RU</b></li>
+        <li><span>Werkzeuge</span><b>JS · WebGL · Blender · Rust</b></li>
+      </ul>
     </div>
   </section>
-  <ul class="facts">
-    <li><b>Entwurf und Code</b><span>Beides kommt von mir, ohne Übergabe dazwischen.</span></li>
-    <li><b>Animation und 3D</b><span>Blender, WebGL und Canvas, von Hand gebaut.</span></li>
-    <li><b>Student in Wien</b><span>Offen für eine Teilzeit-Anstellung bis 20 Stunden pro Woche.</span></li>
-    <li><b>Deutsch, Englisch, Russisch</b><span>In diesen Sprachen arbeite ich.</span></li>
-  </ul>
 
-  <section class="work wrap" id="arbeiten">
-    <h2>Arbeiten</h2>
-    <p class="lead">Drei Websites, jede von mir entworfen und gebaut. Die Filme zeigen die echten Seiten, aufgenommen im Browser.</p>
-
-    <article class="case">
-      <div class="film" data-film>
-        <video muted loop playsinline preload="none" poster="img/film-uslovie.jpg" data-src="img/film-uslovie-1920.mp4" data-small="img/film-uslovie-1280.mp4" aria-label="Film der Website uslovie: vom dunklen Prüfungstisch über das Aufgabenblatt bis zum Tisch auf einem Hügel über den Wolken"></video>
-        <span class="chip film-now" aria-hidden="true"></span>
+  <section class="work" id="arbeiten" aria-labelledby="arbeiten-h">
+    <div class="wrap">
+      <div class="work-head">
+        <h2 id="arbeiten-h">Arbeiten</h2>
+        <p class="lead">Drei Websites, entworfen und gebaut von mir. Die Filme zeigen die echten Seiten, aufgenommen im Browser.</p>
       </div>
-      <div class="chapters" role="group" aria-label="Kapitel des Films" data-d="42.96">
-        <button type="button" data-t="0">Prüfungstisch</button>
-        <button type="button" data-t="5.15">Aufgabe</button>
-        <button type="button" data-t="8.08">Wortfalle</button>
-        <button type="button" data-t="16.25">Diagnose</button>
-        <button type="button" data-t="20.34">Lernplan</button>
-        <button type="button" data-t="26.46">Preis</button>
-        <button type="button" data-t="29.41">Bestanden</button>
-        <button type="button" data-t="35.05">Hügel</button>
+    </div>
+
+    <article class="case wrap" id="uslovie" aria-labelledby="uslovie-h">
+      <div class="case-head grid">
+        <div>
+          <h3 id="uslovie-h">uslovie</h3>
+          <p class="kind">Für einen Freund, 2026 · Idee, Design, 3D und Code</p>
+        </div>
+        <div>
+          <p class="case-line">Eine Landingpage für die Vorbereitungskurse eines befreundeten Nachhilfelehrers: Mathematik für die Prüfung am Vorstudienlehrgang in Wien.</p>
+          <p class="links"><a class="more" href="https://uslovie.efe.works">uslovie.efe.works</a><a class="more" href="#fassungen">Sechs Fassungen des ersten Bildes</a></p>
+        </div>
+      </div>
+      <div class="film" data-film>
+        <video muted loop playsinline preload="none" poster="img/film-uslovie-poster.webp" data-src="img/p4/film-uslovie-1600.mp4" data-small="img/p4/film-uslovie-960.mp4" aria-label="Film der Website uslovie: vom dunklen Prüfungstisch über das Aufgabenblatt bis zum Tisch auf einem Hügel über den Wolken"></video>
+        <a class="go" href="https://uslovie.efe.works" tabindex="-1" aria-hidden="true"><span>Seite öffnen ↗</span></a>
+        <button class="pp" type="button" data-name="uslovie" aria-label="Film uslovie anhalten"></button>
+      </div>
+      <div class="chapters" role="group" aria-label="Kapitel des Films" data-d="44">
+        <button type="button" data-t="0" data-say="Beim Scrollen fährt die Kamera auf das Aufgabenblatt zu, bis das Blatt selbst zur Seite wird.">Prüfungstisch</button>
+        <button type="button" data-t="4.9" data-say="Eine echte EPM-Aufgabe auf Deutsch, mit Timer und drei Stufen Hilfe, von der Markierung bis zur ganzen Übersetzung ins Russische.">Aufgabe</button>
+        <button type="button" data-t="9.7" data-seek="11.9" data-say="Ein Wort ändert die Antwort: Aus „höchstens“ wird „mehr als“, das ≤ wird durchgestrichen und durch > ersetzt, und aus 200 Minuten werden 201.">Wortfalle</button>
+        <button type="button" data-t="18.4" data-say="Ein Musterbogen mit acht Themen, Häkchen und Notizen von Hand zeigt, wo in der Prüfung die Punkte verloren gehen.">Diagnose</button>
+        <button type="button" data-t="21.6" data-say="Vom ersten Tag bis zur Prüfung: Die Hilfe verschwindet in vier Schritten, bis nur der deutsche Text bleibt.">Lernplan</button>
+        <button type="button" data-t="28.1" data-say="Das blaue Band öffnet sich zu einem Himmel mit ziehenden Wolken, darin der Preis, die Bedingungen und die Geld-zurück-Garantie.">Preis</button>
+        <button type="button" data-t="32.0" data-say="Das Prüfungsblatt kommt korrigiert zurück, und der Stift setzt nacheinander Lösung, sechs von sechs Punkten und „Bestanden“.">Bestanden</button>
+        <button type="button" data-t="36.7" data-say="Das Blatt fliegt in den Himmel und landet auf demselben Tisch, jetzt auf einem Hügel über den Wolken.">Hügel</button>
         <i class="prog"></i>
       </div>
-      <div class="case-text">
-        <div>
-          <h3>uslovie</h3>
-          <p class="kind">Eigenes Produkt, 2026</p>
-          <p class="more"><a href="https://uslovie.efe.works">uslovie.efe.works</a></p>
-        </div>
-        <div>
-          <p class="about">Ein Trainer für die Mathematikprüfung am Vorstudienlehrgang in Wien: Aufgaben auf Deutsch, Hinweise auf Russisch. Die Seite ist ein kurzer Film. Sie beginnt am dunklen Prüfungstisch, wird zum Aufgabenblatt und endet mit demselben Tisch auf einem Hügel über den Wolken.</p>
-          <dl class="specs">
-            <div><dt>Meine Rolle</dt><dd>Konzept, Design, 3D und Code</dd></div>
-            <div><dt>Technik</dt><dd>Blender, WebGL, reines JavaScript</dd></div>
-            <div><dt>Zugänglich</dt><dd>Läuft mit Tastatur und ohne JavaScript</dd></div>
-          </dl>
-        </div>
+      <p class="chap-say" id="chap-say" aria-live="polite"><b>Prüfungstisch.</b> Beim Scrollen fährt die Kamera auf das Aufgabenblatt zu, bis das Blatt selbst zur Seite wird.</p>
+      <div class="case-text grid">
+        <p class="about">Meine Idee: den Weg zur bestandenen Prüfung als kurzen Film erzählen, vom dunklen Prüfungstisch über das Aufgabenblatt bis zu demselben Tisch auf einem Hügel über den Wolken. Gewünscht war nur eine schöne Seite. Die Aufgaben sind auf Deutsch, die Hinweise auf Russisch.</p>
+        <p class="note">Die Szene ist ein Blender-Skript: Tisch, Gras und Wolkenmeer entstehen aus Code. Die Löwenzahnrosetten im Gras sind ein Modell von Poly Haven. Der Inhalt bleibt auch ohne JavaScript lesbar.</p>
+        <figure class="dirs">
+          <div class="dirs-row">
+            <figure><img src="img/p4/dir-cyanotypie-720.webp" width="720" height="480" loading="lazy" decoding="async" alt="Verworfener Entwurf: die Seite als Blaupause, weiße Linien und Schrift auf Preußischblau"><figcaption>Blaupause</figcaption></figure>
+            <figure><img src="img/p4/dir-zeichnung-720.webp" width="720" height="480" loading="lazy" decoding="async" alt="Verworfener Entwurf: die Seite als technische Zeichnung mit Schriftfeld und Bemaßungslinien"><figcaption>Zeichnung</figcaption></figure>
+            <figure><img src="img/p4/dir-lampe-720.webp" width="720" height="480" loading="lazy" decoding="async" alt="Verworfener Entwurf: dunkle Seite, nur ein Lichtkegel unter dem Finger macht die Aufgabe lesbar"><figcaption>Taschenlampe</figcaption></figure>
+          </div>
+          <figcaption>Drei Richtungen, die es nicht geworden sind.</figcaption>
+        </figure>
       </div>
+
+      <section class="takes grid" id="fassungen" aria-labelledby="takes-h">
+        <div class="takes-text">
+          <p class="eyebrow">uslovie · Werkstatt</p>
+          <h4 id="takes-h">Sechs Fassungen, bis das Licht stimmt</h4>
+          <p class="takes-lead">Das erste Bild der Seite, vom flachen CSS bis zum Render von heute. Jede Fassung liegt genau über der vorigen.</p>
+          <div class="takes-copy">
+            <p class="sr" role="status" id="takes-say"></p>
+            <p class="tk on"><b>Fassung 1</b> Flach in CSS gezeichnet. Auf dem Blatt läuft noch ein Timer.</p>
+            <p class="tk"><b>Fassung 2</b> Der erste Render aus Blender. Sauber, aber steril: Das Licht kommt gerade von oben.</p>
+            <p class="tk"><b>Fassung 3</b> Die Kamera geht in die Schräge. Licht von der Seite, Kratzer im Holz.</p>
+            <p class="tk"><b>Fassung 4</b> Der Raum wird dunkler, das Blatt liegt mit einer Welle auf dem Tisch.</p>
+            <p class="tk"><b>Fassung 5</b> Der Stift bekommt eine blaue Kappe, das Blatt ein Karomuster.</p>
+            <p class="tk"><b>Heute</b> Das Blatt ist voll beschrieben. Die Kamera fährt hinein, und das Blatt wird zur Seite.</p>
+          </div>
+        </div>
+        <div class="takes-stage">
+          <figure class="takes-frame" id="takes">
+            <img src="img/tag-1-1600.webp" srcset="img/p4/tag-1-960.webp 960w, img/tag-1-1600.webp 1600w" sizes="(max-width:1000px) 100vw, 680px" width="1600" height="881" loading="lazy" decoding="async" alt="Fassung 1: ein flach gezeichnetes Blatt mit Stift auf einem Tisch aus einem dunklen Verlauf">
+            <img src="img/tag-2-1600.webp" srcset="img/p4/tag-2-960.webp 960w, img/tag-2-1600.webp 1600w" sizes="(max-width:1000px) 100vw, 680px" width="1600" height="881" loading="lazy" decoding="async" alt="Fassung 2: Blatt und Stift von oben auf einem hellen Holztisch, gleichmäßig ausgeleuchtet">
+            <img src="img/tag-3-1600.webp" srcset="img/p4/tag-3-960.webp 960w, img/tag-3-1600.webp 1600w" sizes="(max-width:1000px) 100vw, 680px" width="1600" height="881" loading="lazy" decoding="async" alt="Fassung 3: schräger Blick auf den Tisch, Licht von der Seite, Kratzer im Holz">
+            <img src="img/tag-4-1600.webp" srcset="img/p4/tag-4-960.webp 960w, img/tag-4-1600.webp 1600w" sizes="(max-width:1000px) 100vw, 680px" width="1600" height="881" loading="lazy" decoding="async" alt="Fassung 4: dunklerer Raum, das Blatt liegt mit einer leichten Welle auf dem Tisch">
+            <img src="img/tag-5-1600.webp" srcset="img/p4/tag-5-960.webp 960w, img/tag-5-1600.webp 1600w" sizes="(max-width:1000px) 100vw, 680px" width="1600" height="881" loading="lazy" decoding="async" alt="Fassung 5: Stift mit blauer Kappe, blasses Karomuster auf dem Blatt, dunkle Bildränder">
+            <img src="img/tag-6-1600.webp" srcset="img/p4/tag-6-960.webp 960w, img/tag-6-1600.webp 1600w" sizes="(max-width:1000px) 100vw, 680px" width="1600" height="881" loading="lazy" decoding="async" alt="Heute: ein voll beschriebenes Aufgabenblatt und ein blauer Kugelschreiber auf einem dunklen Prüfungstisch">
+          </figure>
+          <div class="scrub" id="scrub">
+            <input type="range" min="0" max="5" step="1" value="0" aria-label="Fassung" aria-valuetext="Fassung 1">
+            <div class="scrub-track"><i></i><b></b></div>
+            <div class="steps" role="group" aria-label="Fassungen">
+              <button type="button" tabindex="-1" aria-label="Fassung 1">1</button><button type="button" tabindex="-1" aria-label="Fassung 2">2</button><button type="button" tabindex="-1" aria-label="Fassung 3">3</button><button type="button" tabindex="-1" aria-label="Fassung 4">4</button><button type="button" tabindex="-1" aria-label="Fassung 5">5</button><button type="button" tabindex="-1">Heute</button>
+            </div>
+          </div>
+        </div>
+      </section>
     </article>
 
-    <div class="pair">
-      <article>
-        <a class="film" href="https://pitchside.efe.works" data-film><video muted loop playsinline preload="none" poster="img/film-pitchside.jpg" data-src="img/film-pitchside.mp4" data-small="img/film-pitchside.mp4" aria-label="Film der Website Pitchside: ein Fußball aus Linien auf dunklem Grund, dann die Seite von oben nach unten"></video></a>
-        <h3>Pitchside</h3>
-        <p class="about">Website für ein Terminal für Live-Fußballmärkte. In zwei Tagen entworfen und gebaut.</p>
-        <p class="more"><a href="https://pitchside.efe.works">pitchside.efe.works</a></p>
-      </article>
-      <article>
-        <a class="film" href="https://aruaq.efe.works" data-film><video muted loop playsinline preload="none" poster="img/film-aruaq.jpg" data-src="img/film-aruaq.mp4" data-small="img/film-aruaq.mp4" aria-label="Film der Website Aruaq: ein Marmorengel aus hellen Punkten, den das Licht des Cursors abtastet, dann die Nächte, die Masken der Künstler und ein rotes Herz"></video></a>
-        <h3>Aruaq</h3>
-        <p class="about">Website für eine Eventreihe in Almaty. Kerzenlicht folgt dem Cursor. Prototyp, in zwei Tagen entworfen und gebaut.</p>
-        <p class="more"><a href="https://aruaq.efe.works">aruaq.efe.works</a></p>
-      </article>
-    </div>
+    <article class="case wrap ps" id="pitchside" aria-labelledby="pitchside-h">
+      <div class="case-head grid">
+        <div>
+          <h3 id="pitchside-h">Pitchside</h3>
+          <p class="kind">Eigenes Projekt · App und Website</p>
+        </div>
+        <div>
+          <p class="case-line">Eine Desktop-App in Rust für den Handel auf den Live-Fußballmärkten von Polymarket, mit Orderbuch, Aufzeichnung und Wiederholung, und die Website dazu. Die Orderausführung ist bisher nur gegen eine lokale Test-Börse erprobt.</p>
+          <p class="links"><a class="more" href="https://pitchside.efe.works">pitchside.efe.works</a></p>
+        </div>
+      </div>
+      <div class="ps-duo" id="ps-duo">
+        <figure>
+          <div class="film" data-film>
+            <video muted loop playsinline preload="none" data-poster="img/p4/fresh/poster-pitchside-paper.webp" data-src="img/p4/fresh/film-pitchside-paper-1120.mp4" data-small="img/p4/fresh/film-pitchside-paper-640.mp4" aria-label="Film der Website Pitchside: eine helle Titelseite wie aus der Zeitung, ein Tornetz in Tusche kippt beim Tor zur Zeitlinie des Kurscharts, dann die Seite von oben nach unten"></video>
+            <a class="go" href="https://pitchside.efe.works" tabindex="-1" aria-hidden="true"><span>Seite öffnen ↗</span></a>
+            <button class="pp" type="button" data-name="Pitchside" aria-label="Film Pitchside anhalten"></button>
+          </div>
+          <figcaption><b>Die Website.</b> Eine Titelseite wie aus der Zeitung: Beim Tor kippt ein Tornetz in Tusche zur Zeitlinie des Kurscharts, und weiter unten spielt man eine aufgezeichnete Partie im Terminal selbst durch.</figcaption>
+        </figure>
+        <figure>
+          <div class="app" id="app">
+            <img src="img/p4/pitchside-app-current-960.webp" srcset="img/p4/pitchside-app-current-960.webp 960w, img/p4/pitchside-app-current.webp 1440w" sizes="(max-width:760px) 100vw, 600px" width="1440" height="900" loading="lazy" decoding="async" alt="Das Fenster der App Pitchside: links die Spiele, in der Mitte Spielstand, Kurse, Kursverlauf mit dem Tor und das Orderbuch, rechts Risikolimits und Automatiken">
+            <button class="demo" type="button" id="demo" aria-describedby="demo-cap">Demo abspielen · 0:15</button>
+          </div>
+          <div class="demo-bar" id="demo-bar" hidden>
+            <button class="dp" type="button" aria-label="Demo anhalten"></button>
+            <div class="dtrack"><input type="range" min="0" max="15.0" step="0.1" value="0" aria-label="Stelle im Demo-Video"><i></i></div>
+            <span class="dtime" aria-hidden="true">0:00 / 0:15</span>
+            <button class="dclose" type="button">Demo schließen</button>
+          </div>
+          <figcaption id="demo-cap"><b>Die App.</b> Das aktuelle Fenster bei der Wiederholung der Demo-Partie: Elfmeter, drei Limits unter dem Torpreis, Füllung beim 1:0.</figcaption>
+        </figure>
+      </div>
+      <div class="ps-text grid">
+        <div class="about">
+          <p>Ein natives Fenster in Rust und egui, eine Datei, ohne Electron. Jeder Start beginnt im Papiermodus, echtes Geld erst nach Limits und dem getippten Wort LIVE.</p>
+          <ul class="specline" aria-label="Kurz"><li>Rust</li><li>egui</li><li>Eine Datei</li><li>Papiermodus zuerst</li></ul>
+        </div>
+        <figure class="zeilen">
+          <div class="zeilen-row">
+            <figure><div class="z"><img src="img/p4/zeilen-hero.webp" width="680" height="720" loading="lazy" decoding="async" alt="Ein Fußball, gezeichnet aus waagrechten hellen Zeilen"></div><figcaption>Ball</figcaption></figure>
+            <figure><div class="z"><img src="img/p4/zeilen-goal.webp" width="720" height="604" loading="lazy" decoding="async" alt="Das Orderbuch als Relief aus Zeilen, beim Tor schießen die Ausschläge hoch"></div><figcaption>Orderbuch</figcaption></figure>
+            <figure><div class="z"><img src="img/p4/zeilen-replay.webp" width="720" height="623" loading="lazy" decoding="async" alt="Ein Tornetz aus Zeilen, in das der Ball eine Delle drückt"></div><figcaption>Tornetz</figcaption></figure>
+          </div>
+          <figcaption class="cap">Aus der ersten, dunklen Fassung der Website: Ball, Orderbuch und Tornetz bestehen aus denselben Zeilen.</figcaption>
+        </figure>
+      </div>
+    </article>
+    <div class="raster in" aria-hidden="true"><i style="--t:0.5"></i><i style="--t:0.8"></i><i style="--t:1.1"></i><i style="--t:1.5"></i><i style="--t:1.9"></i><i style="--t:2.3"></i><i style="--t:2.7"></i><i style="--t:3.1"></i><i style="--t:3.5"></i><i style="--t:4"></i></div>
+    <article class="room-dark" id="aruaq" aria-labelledby="aruaq-h">
+      <div class="wrap">
+        <div class="grid aq-head">
+          <div>
+            <h3 class="title" id="aruaq-h">Aruaq</h3>
+            <p class="kind">Für einen Freund, 2026 · Design und Code</p>
+          </div>
+          <div>
+            <p class="case-line">Ein Freund wollte in Almaty eigene Partys veranstalten und bat um eine Underground-Seite, die trotzdem gut aussieht. Daraus wurde ein Marmorengel aus hellen Punkten, über den der Cursor wie Kerzenlicht wandert.</p>
+          </div>
+        </div>
+        <div class="grid aq-main">
+          <div class="film" data-film>
+            <video muted loop playsinline preload="none" data-poster="img/p4/poster-aruaq.webp" data-src="img/p4/film-aruaq-960.mp4" data-small="img/p4/film-aruaq-640.mp4" aria-label="Film der Website Aruaq: ein Marmorengel aus hellen Punkten, den das Licht des Cursors abtastet, dann die Nächte, die Masken der Künstler und ein rotes Herz"></video>
+            <a class="go" href="https://aruaq.efe.works" tabindex="-1" aria-hidden="true"><span>Seite öffnen ↗</span></a>
+            <button class="pp" type="button" data-name="Aruaq" aria-label="Film Aruaq anhalten"></button>
+          </div>
+          <div class="aq-text">
+            <p class="about">Die Seite ist fast schwarz. Erst das Licht unter dem Cursor zeigt, was auf ihr steht.</p>
+            <p class="stand"><b>Arbeitsstand</b>Gestaltung und Technik sind fertig, Namen und Tickets noch Platzhalter. Die Bilder wurden für das Projekt generiert.</p>
+            <p class="links"><a class="more" href="https://aruaq.efe.works">aruaq.efe.works</a><a class="more" href="https://aruaq.efe.works/case">Fallstudie: wie der Engel entsteht</a></p>
+            <p class="aq-how" id="aq-how">Nichts im Bild bewegt sich. Nur das Licht wird neu berechnet: Tiefe, Flächenneigung, Schatten, dann ein Bit pro Punkt.</p>
+          </div>
+        </div>
+        <figure class="steps3" aria-describedby="aq-how">
+          <div class="steps3-row">
+            <figure><img src="img/p4/aruaq-foto.webp" width="800" height="500" loading="lazy" decoding="async" alt="Das generierte Ausgangsbild: ein steinerner Engel mit gesenktem Kopf und Flügeln"><figcaption><i>1</i> Generiertes Ausgangsbild</figcaption></figure>
+            <figure><img src="img/p4/aruaq-tiefe.webp" width="800" height="500" loading="lazy" decoding="async" alt="Dieselbe Figur als Tiefenkarte: nahe Flächen hell, ferne dunkel"><figcaption><i>2</i> Tiefenkarte</figcaption></figure>
+            <figure><img src="img/p4/aruaq-punkte.webp" width="800" height="500" loading="lazy" decoding="async" alt="Der Engel auf der fertigen Seite, nur aus hellen Punkten auf Schwarz, darüber der Schriftzug Aruaq"><figcaption><i>3</i> Punkte</figcaption></figure>
+          </div>
+        </figure>
+      </div>
+    </article>
+    <div class="raster out" aria-hidden="true"><i style="--t:4"></i><i style="--t:3.5"></i><i style="--t:3.1"></i><i style="--t:2.7"></i><i style="--t:2.3"></i><i style="--t:1.9"></i><i style="--t:1.5"></i><i style="--t:1.1"></i><i style="--t:0.8"></i><i style="--t:0.5"></i></div>
   </section>
 
-</main>
-
-<div id="technik">
-<section class="werk wrap">
-  <h2>Ein Gemälde, das sich bewegt</h2>
-  <p class="lead">Die Seite ist ein Tag in Wien. Der Himmel ist ein echter Zeitraffer, neu gemalt in den Farben von Bernardo Bellottos Blick vom Belvedere. Die Überschrift steht hinter den Wolken, und beim Scrollen vergeht der Tag über der Stadt. So ist es gebaut, vom Himmel über die Stadt bis zur Schrift.</p>
-  <div class="cmp sky">
-    <img src="img/bau-gemalt.webp" width="2560" height="1440" loading="lazy" alt="Dasselbe Bild neu gemalt: gedämpftes Blau, warmer Horizont, die Wolken in cremigen Flächen wie mit dem Pinsel gesetzt">
-    <img class="was" src="img/bau-foto.webp" width="2560" height="1440" loading="lazy" alt="Ein Bild aus dem Zeitraffer: weiße Haufenwolken vor kräftig blauem Himmel, fotografiert">
-    <span class="chip c-was">Zeitraffer</span>
-    <span class="chip c-now">Neu gemalt</span>
-    <i class="cmp-h" aria-hidden="true"></i>
-    <input type="range" min="0" max="100" value="50" aria-label="Vergleich verschieben: links das Foto aus dem Zeitraffer, rechts dasselbe Bild neu gemalt">
-  </div>
-  <ul class="werk-list">
-    <li><b>Echte Wolken</b><span>Ein Zeitraffer von Wolken über Hof an der Saale, aufgenommen mit 9504 × 6336 Pixeln. Die Seite zeigt einen Ausschnitt davon: 660 Bilder in einer Schleife.</span></li>
-    <li><b>Neu gemalt</b><span>Jedes der 660 Bilder wird neu eingefärbt: die Wolken nach ihrer Helligkeit, der Himmel nach der Höhe, beides abgestimmt auf Bellottos Horizont. Danach zieht ein Kuwahara-Filter die Flächen zu Pinselstrichen zusammen.</span></li>
-    <li><img src="img/bau-risse.webp" width="1120" height="700" loading="lazy" alt="Ausschnitt des gemalten Himmels in Originalgröße: ein feines Netz aus Rissen liegt über Blau und Wolke"><b>Risse</b><span>Die feinen Risse sind nicht gezeichnet. Sie stammen aus dem Scan von Bellottos Himmel und liegen als eigene Schicht über dem Video.</span></li>
-    <li><img src="img/bau-tiefe.webp" width="1064" height="664" loading="lazy" alt="Oben ein Ausschnitt des Gemäldes mit dem Stephansdom, unten dieselbe Stelle als Tiefenkarte in Grautönen: nah ist hell, fern ist dunkel"><b>Tiefe</b><span>Die Stadt ist aus dem Gemälde ausgeschnitten. Eine Tiefenkarte sagt für jeden Punkt, wie weit er entfernt ist. Daraus rechnet ein Shader das Licht für jede Uhrzeit, zündet in der Dämmerung die Fenster an und legt die Schatten derselben Wolken auf das Land.</span></li>
-  </ul>
-</section>
-
-<section class="bau" id="bau" data-scene>
-  <div class="bau-pin" id="baupin">
+  <section class="bau wrap grid" id="technik" aria-labelledby="bau-h">
     <div class="explain">
-      <h3>So verschwindet die Schrift hinter den Wolken</h3>
+      <p class="eyebrow">Diese Seite</p>
+      <h2 id="bau-h">So verschwindet die Schrift hinter den Wolken</h2>
       <p>Ein Video, zweimal benutzt: einmal als Bild und einmal als Maske, die für jedes Pixel weiß, ob dort gerade eine Wolke ist.</p>
       <ol class="legend">
-        <li><i>1</i><b>Maske</b><span>Dasselbe Video, nur noch Wolke oder Himmel, über die Nachbarbilder gemittelt, damit nichts flackert. Wo Wolke ist, blendet sie die Schrift aus.</span></li>
-        <li><i>2</i><b>Text</b><span>Echte Schrift. Man kann sie markieren, und Google liest sie.</span></li>
-        <li><i>3</i><b>Himmel</b><span>Die neu gemalten Wolken. Bild und Maske stecken im selben Video, damit beide immer zum selben Moment gehören.</span></li>
+        <li data-l="1"><i>1</i><button class="pick" type="button" aria-pressed="false" aria-describedby="pick-say">Maske</button><span>Dasselbe Video, nur noch Wolke oder Himmel.</span></li>
+        <li data-l="2"><i>2</i><button class="pick" type="button" aria-pressed="false" aria-describedby="pick-say">Text</button><span>Echte Schrift, man kann sie markieren.</span></li>
+        <li data-l="3"><i>3</i><button class="pick" type="button" aria-pressed="false" aria-describedby="pick-say">Himmel</button><span>Die neu gemalten Wolken, im selben Bild wie die Maske.</span></li>
       </ol>
-      <p class="note">Dieser Effekt braucht kein WebGL und keine Bibliothek.</p>
+      <p class="sr" id="pick-say">Hebt die Ebene im Bild hervor.</p>
+      <div class="bau-ctl"><button type="button" id="bautoggle">Zerlegen</button><span>Kein WebGL, keine Bibliothek.</span></div>
     </div>
-    <div class="world" aria-hidden="true">
-      <div class="stack">
+    <div class="world" id="world" aria-hidden="true">
+      <div class="stack" id="stack">
         <div class="ly l-sky">
           <div class="sky">
             <canvas class="pic" data-sky="pic"></canvas>
-            <div class="ink"><b>Webdesign und Umsetzung<br>aus einer Hand</b><canvas class="mask" data-sky="mask"></canvas></div>
+            <div class="ink"><b>Ich entwerfe Websites <br>und baue sie selbst.</b><canvas class="mask" data-sky="mask"></canvas></div>
             <i class="varnish"></i>
           </div>
         </div>
-        <div class="ly l-txt"><b>Webdesign und Umsetzung<br>aus einer Hand</b></div>
+        <div class="ly l-txt"><b>Ich entwerfe Websites <br>und baue sie selbst.</b></div>
         <div class="ly l-msk"><canvas data-sky="mask"></canvas></div>
         <i class="axis"></i><i class="axis"></i><i class="axis"></i><i class="axis"></i>
         <i class="tag" style="--z:1"><b>1</b></i>
@@ -491,299 +887,527 @@ main{position:relative}
         <i class="tag" style="--z:-1"><b>3</b></i>
       </div>
     </div>
-    <svg class="lines" aria-hidden="true"><path pathLength="1"/><path pathLength="1"/><path pathLength="1"/></svg>
-  </div>
-</section>
+    <svg class="lines" id="lines" aria-hidden="true"><path pathLength="1"/><path pathLength="1"/><path pathLength="1"/></svg>
+  </section>
 </div>
 
-<section class="dusk" id="kontakt" data-scene>
-  <div class="dusk-pin">
-    <div class="sky" id="dusksky">
-      <canvas class="pic" data-sky="pic"></canvas>
-      <i class="tod sm"></i><i class="tod ss"></i><i class="tod nm"></i><i class="tod ns"></i>
-      <div class="ink">
-        <i class="stars"></i>
-        <div class="dusk-in"><h2>Schreiben Sie mir</h2></div>
-        <canvas class="mask" data-sky="mask"></canvas>
-      </div>
-      <i class="varnish"></i>
-    </div>
-    <div class="dusk-in over">
-      <h2 aria-hidden="true">Schreiben Sie mir</h2>
-      <p>Ich bin Student in Wien und offen für eine Teilzeit-Anstellung bis 20 Stunden pro Woche und für den Austausch mit Studios.</p>
+<div class="land" id="landing" data-scene>
+  <div class="sky" id="landsky">
+    <canvas class="pic" data-sky="pic" data-ay=".3"></canvas>
+    <i class="varnish"></i>
+    <i class="haze"></i>
+    <canvas class="fog" id="fog2" aria-hidden="true"></canvas>
+  </div>
+  <section class="land-in wrap" id="kontakt" aria-labelledby="kontakt-h">
+    <h2 id="kontakt-h">Schreiben Sie mir</h2>
+    <p>Für eine Teilzeitstelle, eine Frage zu einer Arbeit oder einen Kaffee in Wien. Ich antworte auf Deutsch, Englisch oder Russisch.</p>
+    <div class="reach">
       <a class="btn" href="mailto:hallo@efe.works">E-Mail schreiben</a>
+      <button class="copy" type="button" id="copy" aria-label="Adresse hallo@efe.works kopieren"><span class="addr">Adresse kopieren</span><span class="ok">Kopiert: hallo@efe.works</span></button>
     </div>
-    <p class="chip clock" id="clock2" aria-hidden="true">Wien, 21:10 Uhr</p>
+    <p class="sr" role="status" id="copy-say"></p>
+  </section>
+  <div class="city-box" id="city">
+    <img src="img/wien-1920.webp" srcset="img/wien-1920.webp 1920w, img/wien-2560.webp 2560w" sizes="(max-width:760px) 190vw, 100vw" width="2560" height="886" loading="lazy" alt="Wien um 1760, vom Belvedere aus gesehen: in der Mitte der Stephansdom, vorne der Garten des Belvedere. Gemälde von Bernardo Bellotto.">
+    <canvas data-sky="mask" aria-hidden="true"></canvas>
   </div>
-</section>
+</div>
+</main>
 
-<footer class="foot">
-  <div class="wrap">
-    <p>Efe Seyhan, Wien<br>Persönliches Portfolio und Arbeitsproben<br><a href="mailto:hallo@efe.works">hallo@efe.works</a><br><a href="impressum.html">Impressum</a></p>
-    <p>Bildnachweis: Wolkenvideo „Wolken über Hof (Saale)“ von PantheraLeo1359531, Wikimedia Commons, CC BY 4.0, bearbeitet: zugeschnitten und in den Farben des Gemäldes neu gemalt. Bernardo Bellotto, Wien, vom Belvedere aus gesehen, Kunsthistorisches Museum Wien, gemeinfrei. Sterne: Wikimedia Commons, CC0.</p>
-  </div>
+<footer class="foot" id="foot">
+    <div class="wrap">
+      <p>Efe Seyhan, Wien · Persönliches Portfolio und Arbeitsproben<br><a href="mailto:hallo@efe.works">hallo@efe.works</a> · <a href="impressum.html">Impressum</a></p>
+      <p class="credit"><button class="calm-text" type="button" data-calm>Wolken anhalten</button> Bildnachweis: Bernardo Bellotto, Wien, vom Belvedere aus gesehen, um 1760, KHM Wien, gemeinfrei. Wolken: „Wolken über Hof (Saale)“ von PantheraLeo1359531, Wikimedia Commons, CC BY 4.0, neu gemalt.</p>
+    </div>
 </footer>
 
-<script src="licht.js"></script>
 <script>
 (function(){
   var still=matchMedia('(prefers-reduced-motion: reduce)').matches;
-  var clamp=function(v){return v<0?0:v>1?1:v;};
-  var ease=function(v){v=clamp(v);return v*v*(3-2*v);};
+  var clamp=function(v,a,b){a=a||0;b=b===undefined?1:b;return v<a?a:v>b?b:v;};
+  var smooth=function(a,b,v){v=clamp((v-a)/(b-a));return v*v*(3-2*v);};
   var $=function(id){return document.getElementById(id);};
 
-  /* ----- the sky: every canvas marked data-sky shows the picture or the mask part of the same video frame -----
-     The file is "packed": the picture fills the top two thirds, the mask sits in the left half of the bottom third. */
-  var video=$('skysrc'),poster=new Image(),source=null,ticks=0,licht=null;
+  /* ----- the sky source: a "packed" video; the picture fills the top two thirds of each frame,
+     the mask (white = open sky, black = cloud) the left half of the bottom third ----- */
+  var video=$('skysrc'),poster=new Image(),source=null;
+  function region(mask){
+    var W=source.videoWidth||source.naturalWidth,H=source.videoHeight||source.naturalHeight;
+    return mask?[0,H*2/3+1,W/2,H/3-1]:[0,0,W,H*2/3-1];
+  }
+  // canvases marked data-sky show the picture or the mask part of the current frame, cropped like object-fit: cover
   var targets=[].map.call(document.querySelectorAll('canvas[data-sky]'),function(c){
-    return {c:c,ctx:c.getContext('2d'),mask:c.dataset.sky==='mask',ax:c.dataset.ax?+c.dataset.ax:.5,ay:c.dataset.ay?+c.dataset.ay:1,
-            fixed:+c.dataset.fixed||0,host:c.closest('[data-scene]'),on:false};
+    return {c:c,ctx:c.getContext('2d'),mask:c.dataset.sky==='mask',ax:.5,axp:c.dataset.axp?+c.dataset.axp:.5,ay:c.dataset.ay?+c.dataset.ay:1,
+            host:c.closest('[data-scene],.bau'),on:true};
   });
   function fit(t){
-    var r={width:t.c.offsetWidth,height:t.c.offsetHeight};      // the layout size: a tilted or zoomed parent must not change the canvas
-    if(!r.width||!r.height)return;
-    var w=t.fixed||Math.round(Math.min(r.width*Math.min(devicePixelRatio||1,2),2560)*(t.mask?.5:1));
-    var h=Math.max(2,Math.round(w*r.height/r.width));
-    if(t.c.width!==w||t.c.height!==h){t.c.width=w;t.c.height=h;}
+    var w0=t.c.offsetWidth,h0=t.c.offsetHeight;      // layout size: a tilted parent must not change it
+    if(!w0||!h0)return;
+    var w=Math.round(Math.min(w0*Math.min(devicePixelRatio||1,2),2560)*(t.mask?.5:1)),h=Math.max(2,Math.round(w*h0/w0));
+    if(t.c.width!==w||t.c.height!==h){t.c.width=w;t.c.height=h;if(source)paint(t);}      // a resized canvas is blank until drawn again
   }
   function paint(t){
-    var W=source.videoWidth||source.naturalWidth,H=source.videoHeight||source.naturalHeight;
-    if(!W||!t.c.width)return;
-    var rx=0,ry=t.mask?H*2/3+1:0,rw=t.mask?W/2:W,rh=(t.mask?H/3:H*2/3)-1;        // which part of the frame
-    var ca=t.c.width/t.c.height,sw=rw,sh=rh;                                    // cropped like object-fit: cover
-    if(ca>rw/rh)sh=rw/ca;else sw=rh*ca;
-    t.ctx.drawImage(source,rx+(rw-sw)*t.ax,ry+(rh-sh)*t.ay,sw,sh,0,0,t.c.width,t.c.height);
+    if(!source||!t.c.width)return;
+    var r=region(t.mask);if(!r[2])return;
+    var ca=t.c.width/t.c.height,sw=r[2],sh=r[3];
+    if(ca>sw/sh)sh=sw/ca;else sw=sh*ca;
+    t.ctx.drawImage(source,r[0]+(r[2]-sw)*t.ax,r[1]+(r[3]-sh)*t.ay,sw,sh,0,0,t.c.width,t.c.height);
   }
-  function frame(){
+
+  /* ----- one small copy of the mask and of the picture per frame, read once, shared by everything the script draws itself ----- */
+  var MW=384,MH=216,mbuf=document.createElement('canvas'),mctx,mdat=null,pdat=null,prgb=null;
+  mbuf.width=MW;mbuf.height=MH*2;mctx=mbuf.getContext('2d',{willReadFrequently:true});
+  var gbuf=document.createElement('canvas'),gctx;gbuf.width=MW;gbuf.height=MH*2;gctx=gbuf.getContext('2d');      // the scale-down stays on the GPU
+  function grab(){
+    if(!source)return false;
+    var rm=region(true),rp=region(false);if(!rm[2])return false;
+    gctx.drawImage(source,rm[0],rm[1],rm[2],rm[3],0,0,MW,MH);
+    gctx.drawImage(source,rp[0],rp[1],rp[2],rp[3],0,MH,MW,MH);
+    mctx.drawImage(gbuf,0,0);
+    var d=mctx.getImageData(0,0,MW,MH*2).data,n=MW*MH,i,j;
+    if(!mdat){mdat=new Float32Array(n);pdat=new Float32Array(n);prgb=new Uint8ClampedArray(n*3);}
+    for(i=0,j=0;i<n;i++,j+=4)mdat[i]=1-d[j]/255;                                   // cloud: 1 where cloud, 0 in open sky
+    for(i=0;i<n;i++,j+=4){prgb[i*3]=d[j];prgb[i*3+1]=d[j+1];prgb[i*3+2]=d[j+2];pdat[i]=(d[j]*.3+d[j+1]*.55+d[j+2]*.15)/255;}   // the picture, and its brightness
+    return true;
+  }
+  function sample(a,u,v){            // bilinear, u and v in 0..1 over the frame
+    var x=clamp(u)*(MW-1),y=clamp(v)*(MH-1),x0=x|0,y0=y|0,x1=x0<MW-1?x0+1:x0,y1=y0<MH-1?y0+1:y0,fx=x-x0,fy=y-y0;
+    var a0=a[y0*MW+x0],a1=a[y0*MW+x1],b0=a[y1*MW+x0],b1=a[y1*MW+x1];
+    return (a0+(a1-a0)*fx)*(1-fy)+(b0+(b1-b0)*fx)*fy;
+  }
+  function crop(aspect,ax,ay){      // the part of the frame a box of this aspect shows, as in paint(): [u0, v0, du, dv]
+    var ra=16/9,du=1,dv=1;
+    if(aspect>ra)dv=ra/aspect;else du=aspect/ra;
+    return [(1-du)*ax,(1-dv)*ay,du,dv];
+  }
+
+  /* ----- fog: the clouds of the picture thicken into the colour of the canvas -----
+     dir 1 rises from the bottom (the hero; T falls as you scroll down through it), dir -1 hangs from the top (the landing).
+     At its edge the fog keeps the painted colour of the cloud it grows from and catches the light; deeper in it is the canvas. */
+  var CANVAS=[239,234,224],LIT=[250,247,241];
+  function Fog(c,dir,ax,ay){
+    var ctx=c.getContext('2d'),img=null,w=0,h=0,T=.86,B=1;      // B: the lowest row still on screen (the hero clips the slower sky)
+    function size(){
+      var cw=c.offsetWidth,ch=c.offsetHeight;if(!cw||!ch)return;
+      w=Math.round(Math.sqrt(80000*cw/ch));h=Math.round(w*ch/cw);
+      if(c.width!==w||c.height!==h){c.width=w;c.height=h;img=ctx.createImageData(w,h);}
+    }
+    function draw(){
+      if(!mdat||!img)return;
+      var cr=crop(w/h,ax,ay),d=img.data,k=0,amp=dir>0?.36:.5;
+      if(T>1.2){if(c.dataset.empty!=='1'){ctx.clearRect(0,0,w,h);c.dataset.empty='1';}return;}
+      c.dataset.empty='';
+      for(var y=0;y<h;y++){
+        var v=y/(h-1),vv=dir>0?v:1-v,edge=dir>0?1-smooth(B-.18,B,vv):1-smooth(.94,1,vv);    // at the far edge the fog is always whole
+        for(var x=0;x<w;x++,k+=4){
+          var u=cr[0]+cr[2]*x/(w-1),vy=cr[1]+cr[3]*v,cl=sample(mdat,u,vy);
+          var s=vv+(cl-.35)*amp*edge,a=smooth(T-.09,T+.09,s);
+          if(a<=0){d[k+3]=0;continue;}
+          var deep=smooth(T,T+.3,s),lit=(1-smooth(T-.04,T+.16,s))*cl*.55;       // 0 at the edge, 1 inside; cloud tops near the edge catch the light
+          var pi=(((vy*(MH-1)+.5)|0)*MW+((u*(MW-1)+.5)|0))*3,keep=Math.max((1-deep)*.5,.14*cl)*edge;   // how much of the painted cloud stays
+          for(var ch=0;ch<3;ch++){var base=CANVAS[ch]+(LIT[ch]-CANVAS[ch])*lit;d[k+ch]=base+(prgb[pi+ch]-base)*keep;}
+          d[k+3]=a*255;
+        }
+      }
+      ctx.putImageData(img,0,0);
+    }
+    return {size:size,draw:draw,set:function(t,b){T=t;B=b||1;},ax:function(v){ax=v;}};
+  }
+
+  /* ----- mist: the same clouds drift across a big dark heading; painted from the picture, kept in a warm ivory range ----- */
+  var mists=[].map.call(document.querySelectorAll('.cloudy'),function(h,i){
+    var c=document.createElement('canvas');c.className='mist';c.setAttribute('aria-hidden','true');h.appendChild(c);
+    return {h:h,c:c,ctx:c.getContext('2d'),img:null,w:0,h0:0,mx:+h.dataset.mx||.4,my:+h.dataset.my||.4,ph:i*1.7,on:false,top:0};
+  });
+  function mistSize(m){
+    var cw=m.c.offsetWidth,ch=m.c.offsetHeight;if(!cw||!ch)return;
+    var w=Math.round(cw/5),h=Math.max(8,Math.round(ch/5));
+    if(m.c.width!==w||m.c.height!==h){m.c.width=w;m.c.height=h;m.img=m.ctx.createImageData(w,h);m.w=w;m.h0=h;}
+  }
+  function mistDraw(m,now){
+    if(!mdat||!m.img)return;
+    var w=m.w,h=m.h0,d=m.img.data,k=0,asp=w/h*9/16;
+    var du=.42,dv=Math.min(.9,du/asp);
+    // a slow wind on top of the clouds' own movement, and a little drift with the scroll, so a hidden letter comes back
+    var drift=.06*Math.sin(now/52000+m.ph)+(scrollY-m.top)*.00011;
+    var u0=clamp(m.mx-du/2+drift,0,1-du),v0=clamp(m.my-dv/2,0,1-dv);
+    for(var y=0;y<h;y++)for(var x=0;x<w;x++,k+=4){
+      var u=u0+du*x/(w-1),v=v0+dv*y/(h-1),cl=sample(mdat,u,v),a=smooth(.32,.85,cl)*.58;
+      if(a<=0){d[k+3]=0;continue;}
+      var g=clamp((sample(pdat,u,v)-.55)/.4);                                       // the painted shading, kept within a step of the canvas
+      d[k]=239+5*g;d[k+1]=234+6*g;d[k+2]=224+8*g;d[k+3]=a*255;
+    }
+    m.ctx.putImageData(m.img,0,0);
+  }
+
+  var fog1=Fog($('fog1'),1,.5,1),fog2=Fog($('fog2'),-1,.5,.3);
+  var hero=$('hero'),herosky=$('herosky'),land=$('landing'),main=$('paper'),top=$('top'),city=$('city'),room=$('aruaq'),kontakt=$('kontakt'),tall=false;
+  var seen={hero:true,main:false,land:false};
+
+  var tick=0;
+  function frame(now){
     if(!source)return;
-    ticks++;
-    if(licht&&licht.tick&&seen[0]!==false&&source===video)licht.tick();      // shadows of the same clouds on the land
-    targets.forEach(function(t){if(t.on&&!(t.fixed&&ticks%3))paint(t);});
+    now=now||performance.now();
+    targets.forEach(function(t){if(t.on)paint(t);});
+    var misty=!still&&mists.some(function(m){return m.on;});
+    if(!seen.hero&&!seen.land&&!misty)return;                  // nothing below needs the small copy of the frame
+    // the clouds are slow: the small copy is read on every third video frame, the fog is drawn on every one
+    if((!mdat||source!==video||tick++%3===0)&&!grab())return;
+    if(seen.hero)fog1.draw();
+    if(seen.land)fog2.draw();
+    if(misty)mists.forEach(function(m){if(m.on)mistDraw(m,now);});
   }
+  var looping=false;
   function loop(){
-    frame();
+    if(video.paused){looping=false;return;}                     // starts again on 'playing'
+    looping=true;frame();
     if(video.requestVideoFrameCallback)video.requestVideoFrameCallback(loop);else requestAnimationFrame(loop);
   }
-  function refit(){targets.forEach(fit);if(source)targets.forEach(paint);}
+  function refit(){
+    // on a screen taller than wide the sky is cropped where it stays open behind the headline (measured over the whole loop)
+    tall=innerWidth<innerHeight;
+    targets.forEach(function(t){t.ax=tall?t.axp:.5;});fog1.ax(tall?.28:.5);
+    targets.forEach(fit);fog1.size();fog2.size();
+    mists.forEach(function(m){mistSize(m);m.top=m.h.getBoundingClientRect().top+scrollY-innerHeight/2;});
+    frame();
+  }
 
   poster.onload=function(){
-    source=poster;refit();
-    requestAnimationFrame(function(){$('scene').classList.add('ready');});
-    if(still)return;
-    var lite=navigator.connection&&navigator.connection.saveData;      // the small file only for small screens or data saving
-    video.src=!lite&&Math.max(innerWidth,innerHeight)*(devicePixelRatio||1)>1300?'img/gemalt-2560.mp4':'img/gemalt-1280.mp4';
-    // the loop starts where the poster was taken: the headline stands in open sky, a few seconds before a cloud drifts across it
-    video.addEventListener('loadedmetadata',function(){video.currentTime=16;},{once:true});
-    video.addEventListener('playing',function(){if(source!==video){source=video;loop();}});
+    source=poster;refit();onScroll();
+    requestAnimationFrame(function(){hero.classList.add('ready');});
     watch();
+    // with reduced motion or data saving the sky stays the still picture; otherwise the video loads once the page has
+    if(still||(navigator.connection&&navigator.connection.saveData)){calms.forEach(function(b){b.hidden=true;});return;}
+    var start=function(){
+      video.src=innerWidth>=1920?'img/gemalt-2560.mp4':innerWidth<=760?'img/p4/gemalt-960.mp4':'img/gemalt-1280.mp4';      // phones take the 960 one (same packing), very wide windows the 2560 one
+      // the loop starts where the poster was taken: the headline stands in open sky, a few seconds before a cloud drifts across it
+      video.addEventListener('loadedmetadata',function(){video.currentTime=16;},{once:true});
+      video.addEventListener('playing',function(){source=video;if(!looping)loop();});
+      sky();
+    };
+    var later=function(){(window.requestIdleCallback||setTimeout)(start,{timeout:1500});};
+    if(document.readyState==='complete')later();else addEventListener('load',later,{once:true});
   };
-  poster.onerror=function(){$('scene').classList.add('ready');};
-  setTimeout(function(){$('scene').classList.add('ready');},2500);
+  poster.onerror=function(){hero.classList.add('ready');calms.forEach(function(b){b.hidden=true;});};
+  setTimeout(function(){hero.classList.add('ready');},2500);
   poster.src='img/gemalt-poster.jpg';
 
-  var hosts=[].slice.call(document.querySelectorAll('[data-scene]')),seen=[];
+  // only what is on screen is drawn; the video plays only while some sky is in view
   function watch(){
     var io=new IntersectionObserver(function(list){
       list.forEach(function(en){
-        var i=hosts.indexOf(en.target);seen[i]=en.isIntersecting;
-        targets.forEach(function(t){if(t.host===en.target)t.on=en.isIntersecting;});
+        var el=en.target;
+        if(el===hero)seen.hero=en.isIntersecting;
+        else if(el===land)seen.land=en.isIntersecting;
+        else if(el===main)seen.main=en.isIntersecting;
+        else if(el.id==='technik')seen.bau=en.isIntersecting;
+        targets.forEach(function(t){if(t.host===el)t.on=en.isIntersecting;});
+        mists.forEach(function(m){if(m.h===el)m.on=en.isIntersecting;});
       });
-      if(seen.some(Boolean))video.play().catch(function(){});else video.pause();
+      if(source!==video||video.paused)frame();                    // the still poster or a paused sky: draw what just came into view
+      sky();
     },{rootMargin:'120px'});
-    hosts.forEach(function(h){io.observe(h);});
+    [hero,land,main,$('technik')].concat(mists.map(function(m){return m.h;})).forEach(function(h){io.observe(h);});
   }
-  targets.forEach(function(t){t.on=true;});      // until the observer reports, everything may draw (the poster)
 
-  /* ----- scroll: the page is one day ----- */
-  var scene=$('scene'),pin=$('pin'),bau=$('bau'),baupin=$('baupin'),dusk=$('kontakt'),dusksky=$('dusksky');
-  var tags=[].slice.call(baupin.querySelectorAll('.tag')),names=[].slice.call(baupin.querySelectorAll('.legend b')),paths=[].slice.call(baupin.querySelectorAll('.lines path'));
-  var cityImg=$('cityimg'),cityCanvas=$('licht'),gang=$('gang'),liftTo=.6,cityH=0,SKY_IN_CITY=.27;
-  var useL=!/[?&](nomod|nolicht)/.test(location.search);      // switch for testing
-  // the first scene, as shares of its scroll range: tilt down to Vienna, hold, the six versions come in, they leave, the camera settles again
-  var T_TILT=.13,T_HOLD=.17,T_IN=.22,T_OUT=.84,T_BACK=.9;
+  // the clouds move only while some sky is in view, and not at all when the visitor stops them
+  // (one button in the hero, one in the footer; both are the same switch)
+  var calms=[].slice.call(document.querySelectorAll('[data-calm]')),stopped=false;
+  function sky(){
+    if(still||!video.getAttribute('src'))return;
+    var live=seen.hero||seen.land||(seen.bau&&window.p4bau)||mists.some(function(m){return m.on;});      // Diese Seite moves only once someone takes it apart
+    if(!stopped&&live&&!document.hidden)video.play().catch(function(){});else video.pause();
+  }
+  document.addEventListener('visibilitychange',sky);
+  window.p4sky=sky;
+  calms.forEach(function(b){b.addEventListener('click',function(){
+    stopped=!stopped;
+    calms.forEach(function(c){var say=stopped?'Wolken bewegen':'Wolken anhalten';c.classList.toggle('off',stopped);if(c.id==='calm')c.setAttribute('aria-label',say);else c.textContent=say;});
+    hero.classList.toggle('calmed',stopped);sky();
+  });});
 
-  // the window's height with a phone's address bar shown (100svh): it stays put while the bar hides and shows, innerHeight does not
-  var small=document.createElement('div');
-  small.style.cssText='position:absolute;left:0;top:0;width:0;height:100vh;height:100svh;visibility:hidden;pointer-events:none';
-  document.body.appendChild(small);
-  function measure(){        // while the versions play the camera lifts again until the skyline keeps the bottom 40 % (a third on phones)
-    var vs=small.offsetHeight||innerHeight;
-    var h=cityImg.getBoundingClientRect().height||vs*.6,keep=vs*(innerWidth<=860?.33:.4);cityH=h;
-    liftTo=clamp(1-(1-Math.min(1,keep/h))/1.01);
-  }
-  // before and after: sv 0..1 is the whole day. Each version stands for most of its share of the scroll,
-  // then the next one comes through it, scrubbed by the scroll.
-  var gImgs=gang?[].slice.call(gang.querySelectorAll('.g-frame img')):[],gBtns=gang?[].slice.call(gang.querySelectorAll('.g-steps button')):[];
-  var gCopy=gang?[].slice.call(gang.querySelectorAll('.g-c')):[],gProg=gang&&gang.querySelector('.g-prog');
-  var G_N=6,G_END=.75,G_FADE=.22,gCur=-1;
-  function gangSet(sv){
-    var v=Math.min(G_N-1,clamp(sv)*(G_N-1+G_END)),k=Math.min(G_N-2,Math.floor(v)),x=ease((v-k-(1-G_FADE))/G_FADE),cur=x>.5?k+1:k;
-    gImgs.forEach(function(im,i){if(i)im.style.setProperty('--r',i<=k?1:i===k+1?x.toFixed(4):0);});
-    gProg.style.setProperty('--p',(v/(G_N-1)).toFixed(4));
-    if(cur!==gCur){gCur=cur;gBtns.forEach(function(b,i){b.classList.toggle('on',i===cur);b.setAttribute('aria-pressed',i===cur);});
-      gCopy.forEach(function(c,i){c.classList.toggle('on',i===cur);});}
-  }
-  function clock(el,min){
-    var h=Math.floor(min/60),m=Math.floor(min%60);
-    el.textContent='Wien, '+h+':'+(m<10?'0':'')+m+' Uhr';
-  }
-  var explain=baupin.querySelector('.explain');
-  function leaders(){
-    var base=baupin.getBoundingClientRect(),ex=explain.getBoundingClientRect().right+26-base.left;
-    tags.forEach(function(t,i){
-      var a=names[i].getBoundingClientRect(),b=t.getBoundingClientRect();
-      var x1=a.right+12-base.left,y1=a.top+a.height/2-base.top,x2=b.left-base.left,y2=b.top-base.top;
-      paths[i].setAttribute('d','M'+x1.toFixed(1)+' '+y1.toFixed(1)+' H'+Math.min(ex,x2-10).toFixed(1)+' L'+x2.toFixed(1)+' '+y2.toFixed(1));
-    });
-  }
+  /* ----- scroll: down through the clouds, then the clouds open over the city ----- */
   function onScroll(){
-    var vh=innerHeight,ph=pin.offsetHeight||vh;      // ph: the pinned scene's own height (taller than the window while a phone shows its address bar)
-    // first scene: tilt down to Vienna, then the six versions over the sky while the day passes into dusk
-    var r=scene.getBoundingClientRect();
-    if(r.bottom>-vh){
-      var p=clamp(-r.top/(r.height-ph)),reveal=ease(p/T_TILT);
-      var lift=ease((p-T_HOLD)/(T_IN-T_HOLD))*(1-ease((p-T_OUT)/(T_BACK-T_OUT)));
-      var t=reveal*(1-(1-liftTo)*lift),sv=clamp((p-T_IN)/(T_OUT-T_IN));
-      var tau=p<T_TILT?0:p<T_OUT?.8*(p-T_TILT)/(T_OUT-T_TILT):p<T_BACK?.8+.06*(p-T_OUT)/(T_BACK-T_OUT):.86+.14*ease((p-T_BACK)/(.985-T_BACK));
-      var d=clamp(tau/.82),n=.5*ease((tau-.82)/.18),st=pin.style;
-      // the sky goes up as the camera tilts down, but never further than the lowest point of the skyline has risen:
-      // the cut-out's own sky (up to a quarter of its height, SKY_IN_CITY) would show the dark ground behind it otherwise
-      var ch=cityH||ph*.5,sk=Math.min(.3*ph*t,Math.max(0,ch*(1.01*t-.01-SKY_IN_CITY)));
-      st.setProperty('--sk',sk.toFixed(1));
-      st.setProperty('--t',t.toFixed(4));st.setProperty('--th',reveal.toFixed(4));st.setProperty('--u',clamp((reveal-.78)/.22).toFixed(3));
-      st.setProperty('--ho',clamp(1.25-reveal*1.9).toFixed(3));
-      st.setProperty('--d',d.toFixed(4));st.setProperty('--g',d.toFixed(4));st.setProperty('--n',n.toFixed(4));
-      pin.classList.toggle('day',d<.002);pin.classList.toggle('noink',reveal>.66);
-      if(licht)licht.set(tau);
-      var gw=ease((p-T_HOLD)/(T_IN-T_HOLD))*(1-ease((p-T_OUT)/((T_BACK-T_OUT)*.4)));      // the stage leaves faster than the camera settles
-      if(gang){gang.style.setProperty('--w',gw.toFixed(4));gang.inert=gw<.02;gangSet(sv);}
-      clock($('clock1'),12*60+10+tau*540);
+    var vh=innerHeight,hh=hero.offsetHeight,g=clamp(scrollY/hh),T=.86-(tall?.72:.6)*g;
+    // the header turns into a pane of the canvas when the fog reaches it (the sky lags behind the page by a third);
+    // over the landing it lets the pale sky through and takes ink letters
+    var th=top.offsetHeight,onland=land.getBoundingClientRect().top<=th+16;
+    // on a short or narrow screen the contact text scrolls up under the header: then it is a solid pane again
+    var kr=kontakt.getBoundingClientRect(),kt=kontakt.firstElementChild.getBoundingClientRect().top,under=onland&&kt<th+8&&kr.bottom>0;
+    var rr=room.getBoundingClientRect(),dark=rr.top<=th+4&&rr.bottom>th;      // night the moment the room meets the header's lower edge
+    top.classList.toggle('onland',onland&&!under);
+    top.classList.toggle('solid',under||!onland&&(g>=1||.68*g+th/hh>T+.19));top.classList.toggle('past',g>=1);
+    top.classList.toggle('dark',dark);
+    // the hero: the sky moves slower than the page, its clouds close into the canvas
+    if(g<1){
+      if(!still)herosky.style.setProperty('--sy',(g*hh*.32).toFixed(1));
+      hero.style.setProperty('--g',g.toFixed(3));hero.style.setProperty('--hf',(tall?smooth(.05,.2,g):smooth(.14,.34,g)).toFixed(3));
+      fog1.set(T,still?1:1-.32*g);
+      if(source!==video||video.paused)fog1.draw();
     }
-    // how it is built
-    r=bau.getBoundingClientRect();
-    if(r.top<vh&&r.bottom>0){
-      var e=ease((clamp(-r.top/(r.height-baupin.offsetHeight))-.1)/.55);
-      baupin.style.setProperty('--e',e.toFixed(4));baupin.style.setProperty('--k',clamp((e-.72)/.28).toFixed(4));
-      if(e>.6)leaders();
-    }
-    // the evening
-    r=dusk.getBoundingClientRect();
+    // the landing: the closer the city comes, the further the clouds open
+    var r=land.getBoundingClientRect();
     if(r.top<vh){
-      var q=clamp(-r.top/(r.height-dusksky.offsetHeight));    // from dusk, where the first scene ended, into the night
-      dusksky.style.setProperty('--n',(.5+.5*q).toFixed(4));
-      clock($('clock2'),21*60+10+q*150);
+      var q=clamp((vh-r.top)/(vh*.9));
+      fog2.set(-.3+1.45*smooth(0,1,q));
+      land.style.setProperty('--lm',(1-smooth(.5,.9,q)).toFixed(3));
+      if(source!==video||video.paused)fog2.draw();
+      if(!still)city.style.setProperty('--q',q.toFixed(3));
     }
   }
-  addEventListener('scroll',onScroll,{passive:true});
-  // a phone's address bar hiding or showing fires resize with only the height changed: nothing is re-measured or redrawn then
-  var lastW=innerWidth,lastS=small.offsetHeight,coarse=matchMedia('(pointer:coarse)').matches;
+  function layout(){land.style.setProperty('--foot',$('foot').offsetHeight+'px');}
+  var queued=0;
+  addEventListener('scroll',function(){if(!queued)queued=requestAnimationFrame(function(){queued=0;onScroll();});},{passive:true});
+  // a phone's address bar hiding or showing fires resize with only the height changed: nothing is re-measured then
+  var lastW=innerWidth,coarse=matchMedia('(pointer:coarse)').matches;
   addEventListener('resize',function(){
-    if(!coarse||innerWidth!==lastW||small.offsetHeight!==lastS){lastW=innerWidth;lastS=small.offsetHeight;refit();measure();if(licht)licht.resize();}
+    if(!coarse||innerWidth!==lastW){lastW=innerWidth;layout();refit();}
     onScroll();
   });
-  measure();onScroll();
+  layout();onScroll();
+  if(document.fonts&&document.fonts.ready)document.fonts.ready.then(function(){layout();refit();onScroll();});
 
-  // the steps are deep links into the scene: each one to the moment its version stands complete
-  gBtns.forEach(function(b,i){b.addEventListener('click',function(){
-    var sv=(i+(i<G_N-1?.3:.4))/(G_N-1+G_END);                       // the middle of the stretch where version i stands alone
-    var top=scene.getBoundingClientRect().top+scrollY,range=scene.offsetHeight-pin.offsetHeight;
-    scrollTo({top:top+(T_IN+(T_OUT-T_IN)*sv)*range,behavior:still?'auto':'smooth'});
-  });});
-  // the light on the city
-  if(useL&&window.Licht&&cityCanvas){
-    Licht.mount(cityCanvas,{albedo:'img/wien-3840.webp',albedoSmall:'img/wien-1920.webp',maps:'img/licht',anchor:[.51,0],clouds:video}).then(function(c){
-      if(!c)return;
-      licht=c;pin.classList.add('lit');c.resize();onScroll();
-    }).catch(function(){});
+  // the address can be copied for those who do not use a mail program
+  var cp=$('copy'),say=$('copy-say'),ADDR='hallo@efe.works';
+  function told(ok){
+    say.textContent=ok?'Adresse kopiert: '+ADDR:'Kopieren nicht möglich. Die Adresse ist '+ADDR;
+    if(ok){cp.classList.add('done');clearTimeout(cp.t);cp.t=setTimeout(function(){cp.classList.remove('done');say.textContent='';},2600);}
   }
-
-  // the headline shifts a little against the pointer, so its letters slide behind the clouds
-  if(!still&&matchMedia('(hover:hover) and (pointer:fine)').matches){
-    var tx=0,ty=0,cx=0,cy=0,raf=0;
-    var move=function(){
-      cx+=(tx-cx)*.08;cy+=(ty-cy)*.08;
-      pin.style.setProperty('--px',cx.toFixed(4));pin.style.setProperty('--py',cy.toFixed(4));
-      raf=Math.abs(tx-cx)+Math.abs(ty-cy)>.002?requestAnimationFrame(move):0;
-    };
-    pin.addEventListener('pointermove',function(e){
-      tx=e.clientX/innerWidth*2-1;ty=e.clientY/innerHeight*2-1;
-      if(!raf)raf=requestAnimationFrame(move);
-    },{passive:true});
+  function fallback(){                     // older browsers and pages without clipboard permission
+    var t=document.createElement('textarea');t.value=ADDR;t.setAttribute('readonly','');t.style.cssText='position:fixed;left:-99px;top:0;opacity:0';
+    document.body.appendChild(t);t.select();var ok=false;try{ok=document.execCommand('copy');}catch(e){}
+    t.remove();cp.focus();told(ok);
   }
+  cp.addEventListener('click',function(){
+    if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(ADDR).then(function(){told(true);},fallback);else fallback();
+  });
 })();
 </script>
 <script>
-// before / after: drag the line, or use the arrow keys; it sweeps across once when it first comes into view
-[].forEach.call(document.querySelectorAll('.cmp'),function(c){
-  var input=c.querySelector('input'),used=false,drag=null;
-  function set(v){v=Math.max(0,Math.min(100,v));c.style.setProperty('--x',v.toFixed(2)+'%');input.value=Math.round(v);
-    c.classList.toggle('lo',v<16);c.classList.toggle('hi',v>84);}
-  function at(e){var r=c.getBoundingClientRect();set((e.clientX-r.left)/r.width*100);}
-  c.addEventListener('pointerdown',function(e){
-    drag={id:e.pointerId,x:e.clientX,on:e.pointerType!=='touch'};     // a finger may be starting to scroll the page: wait for a sideways move
-    if(drag.on){used=true;c.setPointerCapture(e.pointerId);at(e);}
-  });
-  c.addEventListener('pointermove',function(e){
-    if(!drag||drag.id!==e.pointerId)return;
-    if(!drag.on&&Math.abs(e.clientX-drag.x)>6){drag.on=true;used=true;c.setPointerCapture(e.pointerId);}
-    if(drag.on)at(e);
-  });
-  ['pointerup','pointercancel'].forEach(function(n){c.addEventListener(n,function(){drag=null;});});
-  input.addEventListener('input',function(){used=true;set(+input.value);});
-  if(matchMedia('(prefers-reduced-motion: reduce)').matches||!('IntersectionObserver' in window)){set(50);return;}
-  set(94);
-  var io=new IntersectionObserver(function(list){
-    if(!list[0].isIntersecting)return;io.disconnect();
-    var t0=performance.now();
-    requestAnimationFrame(function step(now){
-      if(used)return;
-      var k=Math.min(1,(now-t0)/1700);k=k<.5?4*k*k*k:1-Math.pow(-2*k+2,3)/2;
-      set(94+(36-94)*k);if(k<1)requestAnimationFrame(step);
+// how it is built: the picture comes apart into mask, text and sky once it is in view; the button puts it together again
+(function(){
+  var bau=document.getElementById('technik'),world=document.getElementById('world'),stack=document.getElementById('stack'),btn=document.getElementById('bautoggle');
+  if(!bau)return;
+  var still=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var tags=[].slice.call(world.querySelectorAll('.tag')),items=[].slice.call(bau.querySelectorAll('.legend li')),names=items.map(function(li){return li.querySelector('.pick');});
+  var paths=[].slice.call(document.querySelectorAll('#lines path')),explain=bau.querySelector('.explain'),e=0,anim=0;
+  function leaders(){
+    if(getComputedStyle(document.getElementById('lines')).display==='none')return;
+    var base=bau.getBoundingClientRect(),ex=explain.getBoundingClientRect().right+26-base.left;
+    tags.forEach(function(t,i){
+      var a=names[i].getBoundingClientRect(),b=t.getBoundingClientRect();
+      var x1=Math.max(a.right,items[i].querySelector('span').getBoundingClientRect().right)+12-base.left,y1=a.top+a.height/2-base.top,x2=b.left-base.left,y2=b.top-base.top;
+      var bend=Math.min(ex+(2-i)*18,x2-14);                     // the top line bends last, so it runs outside the other two
+      paths[i].setAttribute('d','M'+x1.toFixed(1)+' '+y1.toFixed(1)+' H'+bend.toFixed(1)+' L'+x2.toFixed(1)+' '+y2.toFixed(1));
     });
-  },{threshold:.6});
-  io.observe(c);
-});
+  }
+  function set(v){
+    e=v;var k=Math.max(0,Math.min(1,(e-.72)/.28));
+    world.style.setProperty('--e',e.toFixed(4));world.style.setProperty('--k',k.toFixed(4));bau.style.setProperty('--k',k.toFixed(4));
+    if(k>0)leaders();
+    btn.textContent=e>.5?'Zusammensetzen':'Zerlegen';
+    show();
+  }
+  function go(to,ms){
+    cancelAnimationFrame(anim);
+    if(still){set(to);return;}
+    var from=e,t0=performance.now();
+    anim=requestAnimationFrame(function step(t){
+      var k=Math.min(1,(t-t0)/ms);k=k<.5?4*k*k*k:1-Math.pow(-2*k+2,3)/2;
+      set(from+(to-from)*k);if(k<1)anim=requestAnimationFrame(step);
+    });
+  }
+  btn.addEventListener('click',function(){
+    if(e>.5){pinned='';items.forEach(function(x){x.querySelector('.pick').setAttribute('aria-pressed','false');});lift('');}
+    go(e>.5?0:1,1300);
+  });
+  // a legend entry lifts its layer out of the stack: on hover, on keyboard focus, and pinned by a click or a tap
+  // the wanted layer is kept, so a pick made while the stack is still closed shows once it opens
+  var pinned='',want='';
+  function lift(l){want=l||'';show();}
+  function show(){if(want&&e>.2)stack.dataset.focus=want;else delete stack.dataset.focus;items.forEach(function(li){li.classList.toggle('on',li.dataset.l===want);});}
+  items.forEach(function(li){
+    var b=li.querySelector('.pick'),l=li.dataset.l;
+    li.addEventListener('mouseenter',function(){lift(l);});li.addEventListener('mouseleave',function(){lift(pinned);});
+    b.addEventListener('focus',function(){lift(l);});b.addEventListener('blur',function(){lift(pinned);});
+    b.addEventListener('click',function(){
+      pinned=pinned===l?'':l;
+      items.forEach(function(x){x.querySelector('.pick').setAttribute('aria-pressed',x.dataset.l===pinned);});
+      lift(pinned);if(e<.5)go(1,1100);
+    });
+  });
+  addEventListener('resize',function(){if(e>.72)leaders();});
+  if(document.fonts&&document.fonts.ready)document.fonts.ready.then(function(){if(e>.72)leaders();});
+  set(0);
+  // it comes apart once in view, on the frame the sky stopped at (no video plays for it);
+  // the clouds move only when someone takes it apart or puts it together
+  function wake(){if(!window.p4bau){window.p4bau=true;if(window.p4sky)window.p4sky();}}
+  btn.addEventListener('click',wake);names.forEach(function(b){b.addEventListener('click',wake);});
+  if(still||!('IntersectionObserver' in window)){set(1);return;}
+  var io=new IntersectionObserver(function(l){if(l[l.length-1].isIntersecting){io.disconnect();go(1,1100);}},{threshold:.35});
+  io.observe(world);
+})();
 </script>
 <script>
-// the films of the pages: loaded shortly before they come into view, playing only while they are on screen;
+// six versions: drag across the picture or along the line, use the arrow keys or pick a number;
+// the next version comes through the one before it
+(function(){
+  var fig=document.getElementById('takes'),scrub=document.getElementById('scrub');if(!fig||!scrub)return;
+  var still=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var imgs=[].slice.call(fig.querySelectorAll('img')),input=scrub.querySelector('input');
+  var btns=[].slice.call(scrub.querySelectorAll('.steps button')),copy=[].slice.call(document.querySelectorAll('.takes .tk'));
+  var N=imgs.length,v=0,cur=-1,anim=0,used=false,aim=-1,say=document.getElementById('takes-say');
+  function name(n){return n===N-1?'Heute':'Fassung '+(n+1);}
+  function set(x){
+    v=Math.max(0,Math.min(N-1,x));
+    var k=Math.floor(v),f=v-k;
+    imgs.forEach(function(im,i){if(i)im.style.setProperty('--o',i<=k?1:i===k+1?f.toFixed(3):0);});
+    scrub.style.setProperty('--v',v.toFixed(3));
+    var n=aim>=0?aim:Math.round(v);
+    if(n!==cur){cur=n;input.value=n;
+      btns.forEach(function(b,i){b.classList.toggle('on',i===n);b.setAttribute('aria-pressed',i===n);});
+      copy.forEach(function(c,i){c.classList.toggle('on',i===n);c.setAttribute('aria-hidden',i!==n);});
+      imgs.forEach(function(im,i){im.setAttribute('aria-hidden',i!==n);});
+      input.setAttribute('aria-valuetext',name(n));
+    }
+  }
+  function announce(n){if(used)say.textContent=name(n)+'. '+copy[n].textContent.replace(/^(Fassung \d|Heute)/,'');}
+  function go(to,ms){
+    cancelAnimationFrame(anim);
+    aim=-1;
+    if(still||!ms){set(to);return;}
+    var from=v,t0=performance.now();aim=Math.round(to);
+    anim=requestAnimationFrame(function step(t){
+      var k=Math.min(1,(t-t0)/ms);k=k<.5?4*k*k*k:1-Math.pow(-2*k+2,3)/2;
+      if(k>=1)aim=-1;
+      set(from+(to-from)*k);if(k<1)anim=requestAnimationFrame(step);
+    });
+  }
+  function stop(){used=true;aim=-1;cancelAnimationFrame(anim);}
+  // the slider has six steps (arrow keys, Home, End); the picture fades between them
+  input.addEventListener('input',function(){stop();var n=+input.value;go(n,Math.abs(n-v)*200+220);announce(n);});
+  btns.forEach(function(b,i){b.addEventListener('click',function(){stop();go(i,Math.abs(i-v)*240+260);announce(i);});});
+  // the picture itself: drag sideways across it (a finger may be scrolling the page, so wait for a sideways move)
+  var drag=null;
+  function at(e){var r=fig.getBoundingClientRect();set((e.clientX-r.left)/r.width*(N-1));}
+  fig.addEventListener('pointerdown',function(e){drag={id:e.pointerId,x:e.clientX,on:e.pointerType!=='touch'};if(drag.on){stop();fig.setPointerCapture(e.pointerId);at(e);}});
+  fig.addEventListener('pointermove',function(e){
+    if(!drag||drag.id!==e.pointerId)return;
+    if(!drag.on&&Math.abs(e.clientX-drag.x)>8){drag.on=true;stop();fig.setPointerCapture(e.pointerId);}
+    if(drag.on)at(e);
+  });
+  ['pointerup','pointercancel'].forEach(function(n){fig.addEventListener(n,function(){if(drag&&drag.on){go(Math.round(v),260);announce(Math.round(v));}drag=null;});});
+  set(still?N-1:0);
+  if(still||!('IntersectionObserver' in window))return;
+  // once, when it comes into view: the six versions in a row, ending at today's
+  var io=new IntersectionObserver(function(list){
+    if(!list[0].isIntersecting)return;io.disconnect();
+    var i=0;
+    (function next(){ if(used||i>=N-1)return; setTimeout(function(){ if(used)return; i++; go(i,700); setTimeout(next,700); },i===0?900:1900); })();
+  },{threshold:.6});
+  io.observe(fig);
+})();
+</script>
+<script>
+// the films of the pages: loaded shortly before they come into view, playing only while they are on screen (and not paused);
 // the chapters are laid out to scale along the film's time, the blue line is the playhead
+// only one project film plays at a time: starting one pauses the one before
+function solo(v){var c=solo.cur;if(c&&c!==v&&!c.paused)c.pause();solo.cur=v;}
 (function(){
   var still=matchMedia('(prefers-reduced-motion: reduce)').matches;
   [].forEach.call(document.querySelectorAll('[data-film]'),function(box){
-    var v=box.querySelector('video'),now=box.querySelector('.film-now'),bar=box.parentNode.querySelector('.chapters');
-    var marks=bar?[].slice.call(bar.querySelectorAll('button')):[],prog=bar&&bar.querySelector('.prog'),cur=-1,seen=false;
+    var v=box.querySelector('video'),pp=box.querySelector('.pp'),bar=box.parentNode.querySelector('.chapters');
+    var marks=bar?[].slice.call(bar.querySelectorAll('button')):[],prog=bar&&bar.querySelector('.prog'),cur=-1,seen=false,held=still;
+    var note=bar&&document.getElementById('chap-say'),seekSeq=0,pendingSeek=null;
     var times=marks.map(function(b){return +b.dataset.t;});
+    // the posters further down load about a screen ahead, not with the page
+    if(v.dataset.poster){var setp=function(){v.poster=v.dataset.poster;};
+      if('IntersectionObserver' in window){var po=new IntersectionObserver(function(l){if(l[l.length-1].isIntersecting){po.disconnect();setp();}},{rootMargin:'1200px 0px'});po.observe(box);}else setp();}
     function load(){
-      if(v.src)return;
+      if(v.getAttribute('src'))return;
       var lite=navigator.connection&&navigator.connection.saveData;
-      v.src=!lite&&box.clientWidth*(devicePixelRatio||1)>1300?v.dataset.src:v.dataset.small;
+      v.src=!lite&&box.clientWidth*Math.min(devicePixelRatio||1,2)>1100?v.dataset.src:v.dataset.small;
     }
-    function scale(){                                   // each chapter as wide as it is long
-      var d=v.duration||(bar&&+bar.dataset.d);if(!d)return;
-      marks.forEach(function(b,i){b.style.setProperty('--f',(((times[i+1]||d)-times[i])/d).toFixed(4));});
+    function show(){var off=v.paused;pp.classList.toggle('off',off);pp.setAttribute('aria-label','Film '+pp.dataset.name+(off?' abspielen':' anhalten'));}
+    function run(){if(seen&&!held){load();solo(v);v.play().catch(function(){});}else v.pause();}
+    function scale(){
+      var d=v.duration||(bar&&+bar.dataset.d);if(!d||!bar)return;
+      if(matchMedia('(max-width:960px)').matches){marks.forEach(function(b){b.style.removeProperty('--f');});return;}
+      marks.forEach(function(b,i){b.style.setProperty('--f',Math.max(.085,((times[i+1]||d)-times[i])/d).toFixed(4));});
     }
+    var ticking=false;
     function tick(){
       var d=v.duration||1,t=v.currentTime,i=0;
       if(prog)prog.style.setProperty('--p',(t/d).toFixed(4));
       while(i<times.length-1&&t>=times[i+1]-.05)i++;
-      if(i!==cur&&marks.length){cur=i;marks.forEach(function(b,k){b.classList.toggle('on',k===i);b.setAttribute('aria-pressed',k===i);});if(now)now.textContent=marks[i].textContent;}
-      if(seen&&!v.paused)requestAnimationFrame(tick);
+      if(i!==cur&&marks.length){cur=i;marks.forEach(function(b,k){b.classList.toggle('on',k===i);if(k===i)b.setAttribute('aria-current','true');else b.removeAttribute('aria-current');});
+        if(note){note.innerHTML='';var nb=document.createElement('b');nb.textContent=marks[i].textContent+'.';note.appendChild(nb);note.appendChild(document.createTextNode(' '+marks[i].dataset.say));}
+        if(bar.scrollWidth>bar.clientWidth+1)bar.scrollTo({left:Math.max(0,marks[i].offsetLeft-24),behavior:still?'auto':'smooth'});}
+      if(seen&&!v.paused)requestAnimationFrame(tick);else ticking=false;
     }
-    scale();tick();
+    function startTick(){if(!ticking){ticking=true;requestAnimationFrame(tick);}}
+    scale();tick();show();
+    addEventListener('resize',scale);
     v.addEventListener('loadedmetadata',scale);
-    v.addEventListener('playing',function(){requestAnimationFrame(tick);});
-    v.addEventListener('seeked',tick);
+    v.addEventListener('playing',startTick);
+    v.addEventListener('seeked',function(){if(ticking)return;ticking=true;tick();});
+    v.addEventListener('play',show);v.addEventListener('pause',show);       // the button shows what the film is actually doing
+    pp.addEventListener('click',function(){if(v.paused){held=false;seen=true;load();solo(v);v.play().catch(function(){});}else{held=true;v.pause();}});
+    // a chapter is an explicit request: it plays even with reduced motion. play() starts inside the click,
+    // the seek follows as soon as the film knows its length
     marks.forEach(function(b,i){b.addEventListener('click',function(){
-      load();
-      var go=function(){v.currentTime=times[i]+.02;if(!still)v.play().catch(function(){});};
-      if(v.readyState>0)go();else v.addEventListener('loadedmetadata',go,{once:true});
+      load();held=false;seen=true;
+      var to=(b.dataset.seek?+b.dataset.seek:times[i])+.02;
+      if(prog)prog.style.setProperty('--p',(to/(v.duration||+bar.dataset.d)).toFixed(4));      // the playhead jumps with the click, not a frame later
+      var seq=++seekSeq;
+      function seek(){if(seq!==seekSeq)return;pendingSeek=null;v.currentTime=to;}
+      if(v.readyState>0)seek();else{v.preload='auto';if(pendingSeek)v.removeEventListener('loadedmetadata',pendingSeek);pendingSeek=seek;v.addEventListener('loadedmetadata',seek,{once:true});}
+      solo(v);v.play().catch(function(){});
     });});
     if(!('IntersectionObserver' in window)){load();return;}
-    new IntersectionObserver(function(l){if(l[0].isIntersecting)load();},{rootMargin:'100% 0px'}).observe(box);
-    new IntersectionObserver(function(l){
-      seen=l[0].isIntersecting;
-      if(seen&&!still){load();v.play().catch(function(){});}else v.pause();
-    },{threshold:.35}).observe(box);
+    new IntersectionObserver(function(l){if(l[l.length-1].isIntersecting)load();},{rootMargin:'200px 0px'}).observe(box);
+    new IntersectionObserver(function(l){seen=l[l.length-1].isIntersecting;run();},{threshold:.35}).observe(box);
+  });
+})();
+</script>
+<script>
+// Pitchside: the app's demo (1.5 MB) is fetched only when asked for. It opens to the full width with the page's own controls
+// under the picture, so nothing covers the subtitles, and stops when it leaves the screen
+(function(){
+  var app=document.getElementById('app'),btn=document.getElementById('demo'),duo=document.getElementById('ps-duo'),bar=document.getElementById('demo-bar');
+  if(!app||!btn||!duo||!bar)return;
+  var pp=bar.querySelector('.dp'),track=bar.querySelector('.dtrack'),range=track.querySelector('input'),time=bar.querySelector('.dtime'),close=bar.querySelector('.dclose');
+  var v=null,D=15.0;
+  function mmss(t){t=Math.max(0,Math.floor(t));return Math.floor(t/60)+':'+('0'+t%60).slice(-2);}
+  function upd(){
+    var d=v.duration||D,t=v.currentTime;
+    track.style.setProperty('--d',(t/d).toFixed(4));range.value=t.toFixed(1);range.max=d.toFixed(1);
+    range.setAttribute('aria-valuetext',mmss(t)+' von '+mmss(d));time.textContent=mmss(t)+' / '+mmss(d);
+  }
+  function show(){var off=v.paused;pp.classList.toggle('off',off);pp.setAttribute('aria-label','Demo '+(off?'abspielen':'anhalten'));}
+  btn.addEventListener('click',function(){
+    if(!v){
+      v=document.createElement('video');
+      v.muted=true;v.loop=true;v.playsInline=true;v.preload='auto';
+      v.setAttribute('aria-label','Demo der App Pitchside: Elfmeter, drei Limits unter dem Torpreis und Füllung beim 1:0 im aktuellen Fenster');
+      v.src='img/p4/pitchside-demo-current.mp4';
+      app.appendChild(v);
+      v.addEventListener('timeupdate',upd);v.addEventListener('loadedmetadata',upd);
+      v.addEventListener('play',show);v.addEventListener('pause',show);
+      v.addEventListener('click',function(){if(v.paused){solo(v);v.play().catch(function(){});}else v.pause();});
+      if('IntersectionObserver' in window)new IntersectionObserver(function(l){if(!l[l.length-1].isIntersecting&&!v.paused)v.pause();},{threshold:.2}).observe(app);
+    }
+    duo.classList.add('wide');app.classList.add('playing');bar.hidden=false;
+    solo(v);v.play().catch(function(){});show();upd();pp.focus({preventScroll:true});
+    var r=app.getBoundingClientRect(),bb=bar.getBoundingClientRect(),head=document.getElementById('top').offsetHeight;
+    if(r.top<head+8||bb.bottom>innerHeight)scrollTo({top:scrollY+r.top-head-12,behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});
+  });
+  pp.addEventListener('click',function(){if(v.paused){solo(v);v.play().catch(function(){});}else v.pause();});
+  range.addEventListener('input',function(){v.currentTime=+range.value;upd();});
+  close.addEventListener('click',function(){
+    v.pause();duo.classList.remove('wide');app.classList.remove('playing');bar.hidden=true;btn.focus({preventScroll:true});
+    var r=duo.getBoundingClientRect(),head=document.getElementById('top').offsetHeight;
+    if(r.top<head)scrollTo({top:scrollY+r.top-head-20});
   });
 })();
 </script>
