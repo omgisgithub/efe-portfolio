@@ -461,8 +461,15 @@ h3{font-size:clamp(32px,3.2vw,46px);line-height:1.04;color:var(--ink);font-weigh
 .app>video{opacity:0;transition:opacity .35s}      /* the still stays until the film has a frame, then the film fades in over it */
 .app.live>video{opacity:1}
 /* the demo opens to the full width, with the page's own controls under the picture (the subtitles stay free) */
-.ps-duo.wide>figure:first-child{display:none}
-.ps-duo.wide>figure:last-child{grid-column:1 / -1;justify-self:center;width:min(100%,calc((100vh - var(--head) - 84px) * 1440 / 900));width:min(100%,calc((100svh - var(--head) - 84px) * 1440 / 900))}      /* as wide as the column, as long as picture and controls fit on the screen */
+/* either window of the pair can be opened: the same corner button on both, the same controls under the open one */
+.grow{position:absolute;z-index:2;right:12px;bottom:12px;display:grid;place-items:center;width:44px;height:44px;padding:0;border:0;border-radius:50%;background:rgb(24 22 19 / .5);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);box-shadow:inset 0 0 0 1px rgb(251 249 244 / .28);color:#FBF9F4;cursor:pointer;opacity:.78;transition:opacity .25s,background-color .2s}
+.film:hover .grow,.app:hover .grow,.grow:focus-visible{opacity:1}
+.grow:hover{background:rgb(24 22 19 / .8)}
+.grow:focus-visible{outline-color:#FBF9F4;outline-offset:2px}
+.grow svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+html:not(.js) .grow,.ps-duo .big .grow,.ps-duo .big .film .pp,.ps-duo .big .film .go{display:none}
+.ps-duo.wide>figure:not(.big){display:none}
+.ps-duo.wide>figure.big{grid-column:1 / -1;justify-self:center;width:min(100%,calc((100vh - var(--head) - 84px) * 1440 / 900));width:min(100%,calc((100svh - var(--head) - 84px) * 1440 / 900))}      /* as wide as the column, as long as picture and controls fit on the screen */
 .app.playing{aspect-ratio:1440/900}
 .demo-bar{display:flex;align-items:center;gap:16px;height:48px;margin-top:8px}
 .demo-bar[hidden]{display:none}
@@ -594,7 +601,8 @@ h3{font-size:clamp(32px,3.2vw,46px);line-height:1.04;color:var(--ink);font-weigh
   .case>.chap-say{order:3}
   .case-head>div:last-child,.aq-head>div:last-child{order:4;margin-top:18px;padding-bottom:0}
   .ps-duo>figure:last-child,.aq-text{order:5;margin-top:24px}
-  .ps-duo.wide>figure:first-child{display:block}      /* on the phone both are full width already: the window stays where it is, only its controls come up */
+  .grow{display:none}      /* on the phone both windows are full width already; the demo opens from its own button */
+  .ps-duo.wide>figure:not(.big){display:block}      /* on the phone both are full width already: the window stays where it is, only its controls come up */
   .demo-bar{flex-wrap:wrap;height:auto;row-gap:0}
   .dclose{order:4;width:100%;text-align:left}
   /* the eight chapters wrap onto three short rows: all in reach, nothing scrolls away */
@@ -801,15 +809,23 @@ h3{font-size:clamp(32px,3.2vw,46px);line-height:1.04;color:var(--ink);font-weigh
             <video muted loop playsinline preload="none" data-poster="img/p4/fresh/poster-pitchside-paper.webp" data-src="img/p4/fresh/film-pitchside-paper-1120.mp4" data-small="img/p4/fresh/film-pitchside-paper-640.mp4" aria-label="Film der Website Pitchside: eine helle Titelseite wie aus der Zeitung, ein Tornetz in Tusche kippt beim Tor zur Zeitlinie des Kurscharts, dann die Seite von oben nach unten"></video>
             <a class="go" href="https://pitchside.efe.works" tabindex="-1" aria-hidden="true"><span>Seite öffnen ↗</span></a>
             <button class="pp" type="button" data-name="Pitchside" aria-label="Film Pitchside anhalten"></button>
+            <button class="grow" type="button" aria-label="Film der Website größer ansehen" title="Film der Website größer ansehen"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M9.5 2.5h4v4M13.5 2.5 9 7M6.5 13.5h-4v-4M2.5 13.5 7 9"/></svg></button>
+          </div>
+          <div class="demo-bar" hidden data-on="Film anhalten" data-off="Film abspielen" data-of="von">
+            <button class="dp" type="button" aria-label="Film anhalten"></button>
+            <div class="dtrack"><input type="range" min="0" max="20" step="0.1" value="0" aria-label="Stelle im Film"><i></i></div>
+            <span class="dtime" aria-hidden="true">0:00</span>
+            <button class="dclose" type="button">Film schließen</button>
           </div>
           <figcaption><b>Die Website.</b> Eine Titelseite wie aus der Zeitung: Beim Tor kippt ein Tornetz in Tusche zur Zeitlinie des Kurscharts, und weiter unten spielt man eine aufgezeichnete Partie im Terminal selbst durch.</figcaption>
         </figure>
         <figure>
-          <div class="app" id="app">
+          <div class="app" id="app" data-video="img/p4/pitchside-demo-current.mp4" data-label="Demo der App Pitchside: Elfmeter, drei Limits unter dem Torpreis und Füllung beim 1:0 im aktuellen Fenster">
             <img src="img/p4/pitchside-app-current-960.webp" srcset="img/p4/pitchside-app-current-960.webp 960w, img/p4/pitchside-app-current.webp 1440w" sizes="(max-width:760px) 100vw, 600px" width="1440" height="900" loading="lazy" decoding="async" alt="Das Fenster der App Pitchside: links die Spiele, in der Mitte Spielstand, Kurse, Kursverlauf mit dem Tor und das Orderbuch, rechts Risikolimits und Automatiken">
             <button class="demo" type="button" id="demo" aria-describedby="demo-cap">Demo abspielen · 0:15</button>
+            <button class="grow" type="button" aria-label="Demo größer ansehen" title="Demo größer ansehen"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M9.5 2.5h4v4M13.5 2.5 9 7M6.5 13.5h-4v-4M2.5 13.5 7 9"/></svg></button>
           </div>
-          <div class="demo-bar" id="demo-bar" hidden>
+          <div class="demo-bar" id="demo-bar" hidden data-on="Demo anhalten" data-off="Demo abspielen" data-of="von">
             <button class="dp" type="button" aria-label="Demo anhalten"></button>
             <div class="dtrack"><input type="range" min="0" max="15.0" step="0.1" value="0" aria-label="Stelle im Demo-Video"><i></i></div>
             <span class="dtime" aria-hidden="true">0:00 / 0:15</span>
@@ -1417,88 +1433,110 @@ function solo(v){var c=solo.cur;if(c&&c!==v&&!c.paused)c.pause();solo.cur=v;}
 })();
 </script>
 <script>
-// Pitchside: the app's demo (1.5 MB) is fetched only when asked for. It opens to the full width with the page's own controls
-// under the picture, so nothing covers the subtitles, and stops when it leaves the screen
+// Pitchside: either window of the pair opens to the full width the same way, with the page's own controls under the picture
+// (the app's demo, 1.5 MB, is fetched only when asked for). 1: the other window steps back; 2: this one grows into the freed
+// width while the text below slides along (FLIP); 3: the controls come up. Closing runs the same beats backwards.
 (function(){
-  var app=document.getElementById('app'),btn=document.getElementById('demo'),duo=document.getElementById('ps-duo'),bar=document.getElementById('demo-bar');
-  if(!app||!btn||!duo||!bar)return;
-  var pp=bar.querySelector('.dp'),track=bar.querySelector('.dtrack'),range=track.querySelector('input'),time=bar.querySelector('.dtime'),close=bar.querySelector('.dclose');
-  var v=null,D=15.0,busy=false,left=duo.firstElementChild,cap=document.getElementById('demo-cap'),EASE='cubic-bezier(.65,0,.25,1)',GLIDE=780;
+  var duo=document.getElementById('ps-duo'),app=document.getElementById('app'),head=document.getElementById('top');
+  if(!duo||!app)return;
+  var EASE='cubic-bezier(.65,0,.25,1)',GLIDE=780,busy=false;
   function still(){return matchMedia('(prefers-reduced-motion: reduce)').matches||!app.animate;}
-  function beat(anims,then){if(!anims)return then();Promise.all(anims.map(function(a){return a.finished;})).then(then,then);}
-  // everything whose place can change with the layout: the caption, the rest of the project, the next project
-  function boxes(el,out){if(getComputedStyle(el).display==='contents')[].forEach.call(el.children,function(c){boxes(c,out);});else out.push(el);return out;}
-  function movers(){
-    var out=[cap],art=duo.parentElement;
-    [].forEach.call(art.children,function(c){if(c!==duo)boxes(c,out);});
-    if(art.nextElementSibling)out.push(art.nextElementSibling);
-    return out;
+  function phone(){return getComputedStyle(duo).display==='contents';}      // stacked: the windows are full width already and keep their places
+  function fade(el,out,o){
+    if(still()||!el)return null;o=o||{};
+    var k=[{opacity:1,transform:'none'},{opacity:0,transform:o.t||'none'}];if(!out)k.reverse();
+    return el.animate(k,{duration:o.d||300,delay:o.delay||0,easing:o.e||(out?'ease-in':'cubic-bezier(.2,.7,.2,1)'),fill:out?'forwards':'backwards'});
   }
+  function beat(anims,then){anims=anims.filter(Boolean);if(!anims.length)return then();Promise.all(anims.map(function(a){return a.finished;})).then(then,then);}
+  function unfade(els){els.forEach(function(el){el.getAnimations().forEach(function(a){a.cancel();});});}
+  function boxes(el,out){if(getComputedStyle(el).display==='contents')[].forEach.call(el.children,function(c){boxes(c,out);});else out.push(el);return out;}
   // FLIP: note where things are, change the layout, then let each glide from its old place; the window also scales
   // (open and closed have the same 16:10 frame, so one uniform scale, and the end state is drawn at full sharpness)
-  function morph(change,settle){
+  function morph(P,change,settle){
     if(still()){change();settle();return;}
-    var ms=movers(),a0=app.getBoundingClientRect(),m0=ms.map(function(m){return m.getBoundingClientRect();});
+    var art=duo.parentElement,ms=[P.cap];
+    [].forEach.call(art.children,function(c){boxes(c,[]).forEach(function(b){if(!b.contains(P.win))ms.push(b);});});
+    if(art.nextElementSibling)ms.push(art.nextElementSibling);
+    var a0=P.win.getBoundingClientRect(),m0=ms.map(function(m){return m.getBoundingClientRect();});
     change();settle();
-    var a1=app.getBoundingClientRect(),k=a0.width/a1.width;
-    app.animate([{transformOrigin:'0 0',transform:'translate('+(a0.left-a1.left)+'px,'+(a0.top-a1.top)+'px) scale('+k+')'},{transformOrigin:'0 0',transform:'none'}],{duration:GLIDE,easing:EASE});
+    var a1=P.win.getBoundingClientRect();
+    P.win.animate([{transformOrigin:'0 0',transform:'translate('+(a0.left-a1.left)+'px,'+(a0.top-a1.top)+'px) scale('+(a0.width/a1.width)+')'},{transformOrigin:'0 0',transform:'none'}],{duration:GLIDE,easing:EASE});
     ms.forEach(function(m,i){
-      var r=m.getBoundingClientRect(),dx=m0[i].left-r.left,dy=m0[i].top-r.top;
+      var r=m.getBoundingClientRect();if(!r.height||!m0[i].height)return;
+      var dx=m0[i].left-r.left,dy=m0[i].top-r.top;
       if(Math.abs(dx)>.5||Math.abs(dy)>.5)m.animate([{transform:'translate('+dx+'px,'+dy+'px)'},{transform:'none'}],{duration:GLIDE,easing:EASE});
     });
   }
-  function mmss(t){t=Math.max(0,Math.floor(t));return Math.floor(t/60)+':'+('0'+t%60).slice(-2);}
-  function upd(){
-    var d=v.duration||D,t=v.currentTime;
-    track.style.setProperty('--d',(t/d).toFixed(4));range.value=t.toFixed(1);range.max=d.toFixed(1);
-    range.setAttribute('aria-valuetext',mmss(t)+' von '+mmss(d));time.textContent=mmss(t)+' / '+mmss(d);
-  }
-  function show(){var off=v.paused;pp.classList.toggle('off',off);pp.setAttribute('aria-label','Demo '+(off?'abspielen':'anhalten'));}
-  btn.addEventListener('click',function(){
-    if(!v){
-      v=document.createElement('video');
-      v.muted=true;v.loop=true;v.playsInline=true;v.preload='auto';
-      v.setAttribute('aria-label','Demo der App Pitchside: Elfmeter, drei Limits unter dem Torpreis und Füllung beim 1:0 im aktuellen Fenster');
-      v.src='img/p4/pitchside-demo-current.mp4';
-      app.appendChild(v);
-      v.addEventListener('timeupdate',upd);v.addEventListener('loadedmetadata',upd);
-      v.addEventListener('play',show);v.addEventListener('pause',show);
-      v.addEventListener('playing',function(){if(app.classList.contains('playing'))app.classList.add('live');});
-      v.addEventListener('click',function(){if(v.paused){solo(v);v.play().catch(function(){});}else v.pause();});
-      if('IntersectionObserver' in window)new IntersectionObserver(function(l){if(!l[l.length-1].isIntersecting&&!v.paused)v.pause();},{threshold:.2}).observe(app);
+  function mmss(t){t=Math.max(0,Math.floor(t||0));return Math.floor(t/60)+':'+('0'+t%60).slice(-2);}
+  // one window: its picture, its controls bar (labels come from the bar's data attributes), what starts and stops it
+  function panel(fig,win,triggers,getV,start,stop,reset){
+    var bar=fig.querySelector('.demo-bar'),pp=bar.querySelector('.dp'),track=bar.querySelector('.dtrack'),range=track.querySelector('input'),time=bar.querySelector('.dtime');
+    var P={fig:fig,win:win,bar:bar,pp:pp,cap:fig.querySelector('figcaption'),triggers:triggers,chrome:[].slice.call(win.querySelectorAll('.pp,.grow,.demo'))};
+    function upd(){
+      var v=getV();if(!v)return;var d=v.duration||+range.max,t=v.currentTime;
+      track.style.setProperty('--d',(t/d).toFixed(4));range.max=d.toFixed(1);range.value=t.toFixed(1);
+      range.setAttribute('aria-valuetext',mmss(t)+' '+bar.dataset.of+' '+mmss(d));time.textContent=mmss(t)+' / '+mmss(d);
     }
+    function show(){var v=getV();if(!v)return;pp.classList.toggle('off',v.paused);pp.setAttribute('aria-label',v.paused?bar.dataset.off:bar.dataset.on);}
+    function toggle(){var v=getV();if(v.paused){solo(v);v.play().catch(function(){});}else v.pause();}
+    P.hook=function(v){
+      v.addEventListener('timeupdate',upd);v.addEventListener('loadedmetadata',upd);v.addEventListener('play',show);v.addEventListener('pause',show);
+      v.addEventListener('click',function(){if(fig.classList.contains('big'))toggle();});
+    };
+    pp.addEventListener('click',toggle);
+    range.addEventListener('input',function(){getV().currentTime=+range.value;upd();});
+    bar.querySelector('.dclose').addEventListener('click',function(){shut(P);});
+    triggers.forEach(function(t){if(t)t.addEventListener('click',function(){grow(P);});});
+    P.start=function(){start();show();upd();};P.stop=stop;P.reset=reset||function(){};
+    return P;
+  }
+  var figs=duo.children,film=figs[0].querySelector('.film'),fv=film.querySelector('video');
+  var F=panel(figs[0],film,[film.querySelector('.grow')],function(){return fv;},function(){
+    var lite=navigator.connection&&navigator.connection.saveData;
+    if(!lite&&fv.dataset.src&&fv.getAttribute('src')!==fv.dataset.src&&film.clientWidth*Math.min(devicePixelRatio||1,2)>1100){      // the big picture gets the big file, from the same moment
+      var t=fv.currentTime;fv.src=fv.dataset.src;fv.addEventListener('loadedmetadata',function(){fv.currentTime=t;},{once:true});
+    }
+    solo(fv);fv.play().catch(function(){});
+  },function(){});
+  F.hook(fv);
+  var av=null,A=panel(figs[1],app,[document.getElementById('demo'),app.querySelector('.grow')],function(){return av;},function(){
+    if(!av){
+      av=document.createElement('video');av.muted=true;av.loop=true;av.playsInline=true;av.preload='auto';
+      av.setAttribute('aria-label',app.dataset.label);av.src=app.dataset.video;app.appendChild(av);A.hook(av);
+      av.addEventListener('playing',function(){if(app.classList.contains('playing'))app.classList.add('live');});      // the still stays until the film has a frame
+      if('IntersectionObserver' in window)new IntersectionObserver(function(l){if(!l[l.length-1].isIntersecting&&!av.paused)av.pause();},{threshold:.2}).observe(app);
+    }
+    app.classList.add('playing');solo(av);av.play().catch(function(){});
+  },function(){if(av)av.pause();},function(){app.classList.remove('playing','live');});      // the still and its button come back with the new layout, not before
+  function other(P){return P===F?A:F;}
+  function grow(P){
     if(busy||duo.classList.contains('wide'))return;busy=true;
-    // 1: the website's film steps back; 2: the window grows into the freed width; 3: the controls come up under it
-    beat(still()?null:[left.animate([{opacity:1,transform:'none'},{opacity:0,transform:'translateY(10px) scale(.985)'}],{duration:280,easing:'cubic-bezier(.4,0,1,1)',fill:'forwards'}),
-      btn.animate([{opacity:1},{opacity:0}],{duration:200,fill:'forwards'})],function(){
-      morph(function(){duo.classList.add('wide');app.classList.add('playing');bar.hidden=false;solo(v);v.play().catch(function(){});},function(){
-        var r=app.getBoundingClientRect(),bb=bar.getBoundingClientRect(),head=document.getElementById('top').offsetHeight;
-        if(r.top<head+8||bb.bottom>innerHeight)scrollTo({top:scrollY+r.top-head-12,behavior:still()?'auto':'smooth'});
+    var O=other(P),stack=phone();
+    beat([stack?null:fade(O.fig,true,{d:280,t:'translateY(10px) scale(.985)',e:'cubic-bezier(.4,0,1,1)'})].concat(P.chrome.map(function(c){return fade(c,true,{d:200});})),function(){
+      morph(P,function(){duo.classList.add('wide');P.fig.classList.add('big');P.bar.hidden=false;P.start();},function(){
+        var r=P.win.getBoundingClientRect(),bb=P.bar.getBoundingClientRect(),h=head.offsetHeight;
+        if(r.top<h+8||bb.bottom>innerHeight)scrollTo({top:scrollY+r.top-h-12,behavior:still()?'auto':'smooth'});
       });
-      left.getAnimations().concat(btn.getAnimations()).forEach(function(a){a.cancel();});
-      if(!still())bar.animate([{opacity:0,transform:'translateY(8px)'},{opacity:1,transform:'none'}],{duration:420,delay:560,easing:'cubic-bezier(.2,.7,.2,1)',fill:'backwards'});
-      show();upd();pp.focus({preventScroll:true});busy=false;
+      unfade([O.fig].concat(P.chrome));
+      fade(P.bar,false,{d:420,delay:stack?120:560,t:'translateY(8px)'});
+      P.pp.focus({preventScroll:true});busy=false;
     });
-  });
-  pp.addEventListener('click',function(){if(v.paused){solo(v);v.play().catch(function(){});}else v.pause();});
-  range.addEventListener('input',function(){v.currentTime=+range.value;upd();});
-  close.addEventListener('click',function(){
-    if(busy||!duo.classList.contains('wide'))return;busy=true;
-    v.pause();
-    // the controls go first, then the window shrinks back to its place, then the website's film returns beside it
-    beat(still()?null:[bar.animate([{opacity:1},{opacity:0,transform:'translateY(6px)'}],{duration:200,easing:'ease-in',fill:'forwards'})],function(){
-      morph(function(){duo.classList.remove('wide');app.classList.remove('playing','live');bar.hidden=true;},function(){
-        var r=app.getBoundingClientRect(),head=document.getElementById('top').offsetHeight;      // the window, not the duo: on the phone the duo has no box
-        if(r.top<head)scrollTo({top:scrollY+r.top-head-20});      // instant, before the new places are measured, so the glide stays continuous
+  }
+  function shut(P){
+    if(busy||!P.fig.classList.contains('big'))return;busy=true;
+    var O=other(P),stack=phone();
+    P.stop();
+    beat([fade(P.bar,true,{d:200,t:'translateY(6px)'})],function(){
+      morph(P,function(){duo.classList.remove('wide');P.fig.classList.remove('big');P.bar.hidden=true;P.reset();},function(){
+        var r=P.win.getBoundingClientRect(),h=head.offsetHeight;      // the window, not the duo: on the phone the duo has no box
+        if(r.top<h)scrollTo({top:scrollY+r.top-h-20});      // instant, before the new places are measured, so the glide stays continuous
       });
-      bar.getAnimations().forEach(function(a){a.cancel();});
-      if(!still()){
-        left.animate([{opacity:0,transform:'translateY(10px) scale(.985)'},{opacity:1,transform:'none'}],{duration:480,delay:520,easing:'cubic-bezier(.2,.7,.2,1)',fill:'backwards'});
-        btn.animate([{opacity:0},{opacity:1}],{duration:300,delay:760,fill:'backwards'});
-      }
-      btn.focus({preventScroll:true});busy=false;
+      unfade([P.bar]);
+      if(!stack)fade(O.fig,false,{d:480,delay:520,t:'translateY(10px) scale(.985)'});
+      P.chrome.forEach(function(c){fade(c,false,{d:300,delay:stack?200:760});});
+      var f=P.triggers.filter(function(t){return t&&t.offsetParent;})[0];if(f)f.focus({preventScroll:true});busy=false;
     });
-  });
+  }
 })();
 </script>
 </body>
