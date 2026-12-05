@@ -278,6 +278,17 @@ h3{font-size:clamp(32px,3.2vw,46px);line-height:1.04;color:var(--ink);font-weigh
 .copy.done .addr{display:none}
 .copy.done .ok{display:inline}
 .copy.done{-webkit-user-select:all;user-select:all}
+/* with script: both labels share one cell and turn over letter by letter, the old one up and out, the new one up from below
+   (Kinetic Text from the Vault: every letter in its own mask, rising on cubic-bezier(.19,1,.22,1) while a small tilt straightens) */
+.copy.roll{position:relative;display:inline-grid;grid-template-columns:minmax(0,1fr);align-items:center;justify-items:center;transition:width .9s cubic-bezier(.19,1,.22,1)}
+.copy.roll span{padding:0;border:0}
+.copy.roll>span{grid-area:1/1;display:block;width:max-content;white-space:nowrap}
+.copy.roll::after{content:"";position:absolute;left:4px;right:4px;top:calc(50% + .62em);height:1px;background:rgb(24 22 19 / .32);transition:background-color .5s}
+.copy.roll:hover::after{background:var(--ink)}
+.copy.roll.done::after{background:rgb(31 63 110 / .5)}
+.copy.roll .rc{display:inline-block;vertical-align:top;overflow:hidden;margin:-.2em -.06em -.28em}
+.copy.roll .ri{display:inline-block;padding:.2em .06em .28em;transform-origin:0 100%}
+.copy.roll.flat>span{transition:opacity .3s}
 .city-box{position:relative;z-index:2;flex:none;--ch:min(30vw,40vh,560px);height:var(--ch);margin-top:calc(var(--ch) * -.12);transform:translate3d(0,calc((1 - var(--q,1)) * 28px),0)}
 .city-box img,.city-box canvas{position:absolute;inset:0;width:100%;height:100%;max-width:none;object-fit:cover;object-position:51% 0}
 /* the shadows of the same clouds drift over the land, and only over the land */
@@ -388,9 +399,9 @@ h3{font-size:clamp(32px,3.2vw,46px);line-height:1.04;color:var(--ink);font-weigh
 .intro{align-items:start;padding-top:0}
 .avail{grid-column:1 / -1;display:flex;align-items:center;gap:10px;min-height:9vh;min-height:9svh;margin:0;padding:10px 0;border-bottom:1px solid var(--line);font-size:16px;line-height:1.35;color:var(--ink)}
 .avail i{flex:none;width:7px;height:7px;border-radius:50%;background:var(--blue)}
-.me{grid-column:1 / span 3;max-width:196px;padding-top:0}
+.me{grid-column:10 / span 3;grid-row:2;justify-self:end;width:100%;max-width:196px;padding-top:0}      /* the portrait on the right, its edge on the right edge of the page */
 .me,.intro-text{margin-top:clamp(28px,2.6vw,40px)}
-.intro-text{grid-column:5 / span 8}      /* the same column-5 line as the Arbeiten lead and the project texts */
+.intro-text{grid-column:1 / span 8;grid-row:2}
 .say{margin-top:10px;font-size:clamp(26px,2.25vw,36px);line-height:1.14;max-width:26em}
 .status{margin-top:12px;max-width:44em}
 .facts{margin-top:20px}
@@ -539,8 +550,8 @@ h3{font-size:clamp(32px,3.2vw,46px);line-height:1.04;color:var(--ink);font-weigh
   .facts li:last-child:nth-child(odd){grid-column:1 / -1;border-right:0}      /* three facts in two columns: the last one takes the whole row */
 }
 @media (max-width:1000px){
-  .me{grid-column:1 / span 3}
-  .intro-text{grid-column:5 / span 8}
+  .me{grid-column:10 / span 3}
+  .intro-text{grid-column:1 / span 8}
   .case-text>.about,.case-text>.note{grid-column:1 / -1}
   .case-text>.note{margin-top:12px}
   .ps-text .about,.zeilen{grid-column:1 / -1}
@@ -561,12 +572,12 @@ h3{font-size:clamp(32px,3.2vw,46px);line-height:1.04;color:var(--ink);font-weigh
   .hero h1 br{display:none}
   /* portrait beside the eyebrow and the availability line, the sentence below */
   /* the strip under the sky ends on the fold (hero 72 + strip 28), on a hairline; the sentence starts below it */
-  .intro{display:grid;grid-template-columns:96px 1fr;grid-template-rows:repeat(2,minmax(calc(14vh - 1px),auto));grid-template-rows:repeat(2,minmax(calc(14svh - 1px),auto));column-gap:16px;padding-top:0;
+  .intro{display:grid;grid-template-columns:1fr 96px;grid-template-rows:repeat(2,minmax(calc(14vh - 1px),auto));grid-template-rows:repeat(2,minmax(calc(14svh - 1px),auto));column-gap:16px;padding-top:0;
     background:linear-gradient(var(--line),var(--line)) var(--gutter) calc(28svh - 1px) / calc(100% - var(--gutter) * 2) 1px no-repeat}
   .intro-text{display:contents}
-  .me{grid-column:1;grid-row:1 / span 2;width:96px;margin:0;align-self:center}
-  .intro-text>.eyebrow{grid-column:2;grid-row:1;align-self:end;margin:0;font-size:12px;line-height:1.35}
-  .avail{grid-column:2;grid-row:2;align-self:start;display:block;min-height:0;margin-top:6px;padding:0;border:0;font-size:15px;line-height:1.4}
+  .me{grid-column:2;grid-row:1 / span 2;width:96px;margin:0;align-self:center}
+  .intro-text>.eyebrow{grid-column:1;grid-row:1;align-self:end;margin:0;font-size:12px;line-height:1.35}
+  .avail{grid-column:1;grid-row:2;align-self:start;display:block;min-height:0;margin-top:6px;padding:0;border:0;font-size:15px;line-height:1.4}
   .avail i{display:inline-block;margin:0 8px 0 0;vertical-align:2px}
   .say,.status,.facts{grid-column:1 / -1}
   .say{margin-top:22px;font-size:clamp(24px,6.6vw,30px)}
@@ -1169,9 +1180,42 @@ h3{font-size:clamp(32px,3.2vw,46px);line-height:1.04;color:var(--ink);font-weigh
 
   // the address can be copied for those who do not use a mail program
   var cp=$('copy'),say=$('copy-say'),ADDR='hallo@efe.works';
+  // the two labels turn over like a page: letters of the old one leave upwards, the new one rises from below, left to right
+  var roll=(function(){
+    var flat=matchMedia('(prefers-reduced-motion: reduce)'),EXPO='cubic-bezier(.19,1,.22,1)',SPREAD=.36;
+    var layers=[].map.call(cp.children,function(el){
+      var t=el.textContent,ri=[];el.textContent='';el.setAttribute('aria-hidden','true');
+      Array.from(t).forEach(function(ch){
+        if(ch===' '){el.appendChild(document.createTextNode(' '));return;}
+        var c=document.createElement('span'),i=document.createElement('span');
+        c.className='rc';i.className='ri';i.textContent=ch;c.appendChild(i);el.appendChild(c);ri.push(i);
+      });
+      return {el:el,ri:ri};
+    });
+    cp.classList.add('roll');
+    var on=0;
+    function fit(){cp.style.width=Math.ceil(layers[on].el.getBoundingClientRect().width)+8+'px';}
+    function place(L,shown){L.ri.forEach(function(i){i.style.transition='none';i.style.transform=shown?'':'translate(0,105%) rotate(5deg)';});L.el.style.opacity='';}
+    layers.forEach(function(L,n){place(L,n===on);});
+    function go(to){
+      if(to===on)return;
+      var out=layers[on],inn=layers[to];on=to;
+      cp.classList.toggle('flat',flat.matches);
+      if(flat.matches){out.el.style.opacity='0';place(inn,true);inn.el.style.opacity='1';fit();return;}
+      place(inn,false);void inn.el.offsetWidth;                // the new letters start below their masks
+      // one wave left to right over both labels: where a new letter comes up, the old one above it goes out on the same curve
+      function wave(L,to){var n=L.ri.length;L.ri.forEach(function(i,k){i.style.transition='transform 1.05s '+EXPO+' '+(n>1?k/(n-1)*SPREAD:0).toFixed(3)+'s';i.style.transform=to;});}
+      wave(out,'translate(0,-105%) rotate(-5deg)');wave(inn,'');
+      fit();
+    }
+    layers[1].el.style.opacity='';fit();
+    addEventListener('resize',fit);
+    if(document.fonts&&document.fonts.ready)document.fonts.ready.then(fit);
+    return go;
+  })();
   function told(ok){
     say.textContent=ok?'Adresse kopiert: '+ADDR:'Kopieren nicht möglich. Die Adresse ist '+ADDR;
-    if(ok){cp.classList.add('done');clearTimeout(cp.t);cp.t=setTimeout(function(){cp.classList.remove('done');say.textContent='';},2600);}
+    if(ok){cp.classList.add('done');roll(1);clearTimeout(cp.t);cp.t=setTimeout(function(){cp.classList.remove('done');roll(0);say.textContent='';},2600);}
   }
   function fallback(){                     // older browsers and pages without clipboard permission
     var t=document.createElement('textarea');t.value=ADDR;t.setAttribute('readonly','');t.style.cssText='position:fixed;left:-99px;top:0;opacity:0';
