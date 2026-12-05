@@ -456,8 +456,10 @@ h3{font-size:clamp(32px,3.2vw,46px);line-height:1.04;color:var(--ink);font-weigh
 .app .demo::before{content:"";width:0;height:0;border-style:solid;border-width:6px 0 6px 10px;border-color:transparent transparent transparent currentColor}
 .app .demo:hover{background:rgb(24 22 19 / .92)}
 .app .demo:focus-visible{outline-color:#FBF9F4}
-.app.playing .demo,.app.playing>img{display:none}
+.app.playing .demo{display:none}
 .app:not(.playing)>video{display:none}      /* closed: the current window again, never the last video frame over it */
+.app>video{opacity:0;transition:opacity .35s}      /* the still stays until the film has a frame, then the film fades in over it */
+.app.live>video{opacity:1}
 /* the demo opens to the full width, with the page's own controls under the picture (the subtitles stay free) */
 .ps-duo.wide>figure:first-child{display:none}
 .ps-duo.wide>figure:last-child{grid-column:1 / -1;justify-self:center;width:min(100%,calc((100vh - var(--head) - 84px) * 1440 / 900));width:min(100%,calc((100svh - var(--head) - 84px) * 1440 / 900))}      /* as wide as the column, as long as picture and controls fit on the screen */
@@ -592,7 +594,7 @@ h3{font-size:clamp(32px,3.2vw,46px);line-height:1.04;color:var(--ink);font-weigh
   .case>.chap-say{order:3}
   .case-head>div:last-child,.aq-head>div:last-child{order:4;margin-top:18px;padding-bottom:0}
   .ps-duo>figure:last-child,.aq-text{order:5;margin-top:24px}
-  .ps-duo.wide>figure:last-child{order:1;margin-top:0}
+  .ps-duo.wide>figure:first-child{display:block}      /* on the phone both are full width already: the window stays where it is, only its controls come up */
   .demo-bar{flex-wrap:wrap;height:auto;row-gap:0}
   .dclose{order:4;width:100%;text-align:left}
   /* the eight chapters wrap onto three short rows: all in reach, nothing scrolls away */
@@ -1421,7 +1423,30 @@ function solo(v){var c=solo.cur;if(c&&c!==v&&!c.paused)c.pause();solo.cur=v;}
   var app=document.getElementById('app'),btn=document.getElementById('demo'),duo=document.getElementById('ps-duo'),bar=document.getElementById('demo-bar');
   if(!app||!btn||!duo||!bar)return;
   var pp=bar.querySelector('.dp'),track=bar.querySelector('.dtrack'),range=track.querySelector('input'),time=bar.querySelector('.dtime'),close=bar.querySelector('.dclose');
-  var v=null,D=15.0;
+  var v=null,D=15.0,busy=false,left=duo.firstElementChild,cap=document.getElementById('demo-cap'),EASE='cubic-bezier(.65,0,.25,1)',GLIDE=780;
+  function still(){return matchMedia('(prefers-reduced-motion: reduce)').matches||!app.animate;}
+  function beat(anims,then){if(!anims)return then();Promise.all(anims.map(function(a){return a.finished;})).then(then,then);}
+  // everything whose place can change with the layout: the caption, the rest of the project, the next project
+  function boxes(el,out){if(getComputedStyle(el).display==='contents')[].forEach.call(el.children,function(c){boxes(c,out);});else out.push(el);return out;}
+  function movers(){
+    var out=[cap],art=duo.parentElement;
+    [].forEach.call(art.children,function(c){if(c!==duo)boxes(c,out);});
+    if(art.nextElementSibling)out.push(art.nextElementSibling);
+    return out;
+  }
+  // FLIP: note where things are, change the layout, then let each glide from its old place; the window also scales
+  // (open and closed have the same 16:10 frame, so one uniform scale, and the end state is drawn at full sharpness)
+  function morph(change,settle){
+    if(still()){change();settle();return;}
+    var ms=movers(),a0=app.getBoundingClientRect(),m0=ms.map(function(m){return m.getBoundingClientRect();});
+    change();settle();
+    var a1=app.getBoundingClientRect(),k=a0.width/a1.width;
+    app.animate([{transformOrigin:'0 0',transform:'translate('+(a0.left-a1.left)+'px,'+(a0.top-a1.top)+'px) scale('+k+')'},{transformOrigin:'0 0',transform:'none'}],{duration:GLIDE,easing:EASE});
+    ms.forEach(function(m,i){
+      var r=m.getBoundingClientRect(),dx=m0[i].left-r.left,dy=m0[i].top-r.top;
+      if(Math.abs(dx)>.5||Math.abs(dy)>.5)m.animate([{transform:'translate('+dx+'px,'+dy+'px)'},{transform:'none'}],{duration:GLIDE,easing:EASE});
+    });
+  }
   function mmss(t){t=Math.max(0,Math.floor(t));return Math.floor(t/60)+':'+('0'+t%60).slice(-2);}
   function upd(){
     var d=v.duration||D,t=v.currentTime;
@@ -1438,20 +1463,41 @@ function solo(v){var c=solo.cur;if(c&&c!==v&&!c.paused)c.pause();solo.cur=v;}
       app.appendChild(v);
       v.addEventListener('timeupdate',upd);v.addEventListener('loadedmetadata',upd);
       v.addEventListener('play',show);v.addEventListener('pause',show);
+      v.addEventListener('playing',function(){if(app.classList.contains('playing'))app.classList.add('live');});
       v.addEventListener('click',function(){if(v.paused){solo(v);v.play().catch(function(){});}else v.pause();});
       if('IntersectionObserver' in window)new IntersectionObserver(function(l){if(!l[l.length-1].isIntersecting&&!v.paused)v.pause();},{threshold:.2}).observe(app);
     }
-    duo.classList.add('wide');app.classList.add('playing');bar.hidden=false;
-    solo(v);v.play().catch(function(){});show();upd();pp.focus({preventScroll:true});
-    var r=app.getBoundingClientRect(),bb=bar.getBoundingClientRect(),head=document.getElementById('top').offsetHeight;
-    if(r.top<head+8||bb.bottom>innerHeight)scrollTo({top:scrollY+r.top-head-12,behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});
+    if(busy||duo.classList.contains('wide'))return;busy=true;
+    // 1: the website's film steps back; 2: the window grows into the freed width; 3: the controls come up under it
+    beat(still()?null:[left.animate([{opacity:1,transform:'none'},{opacity:0,transform:'translateY(10px) scale(.985)'}],{duration:280,easing:'cubic-bezier(.4,0,1,1)',fill:'forwards'}),
+      btn.animate([{opacity:1},{opacity:0}],{duration:200,fill:'forwards'})],function(){
+      morph(function(){duo.classList.add('wide');app.classList.add('playing');bar.hidden=false;solo(v);v.play().catch(function(){});},function(){
+        var r=app.getBoundingClientRect(),bb=bar.getBoundingClientRect(),head=document.getElementById('top').offsetHeight;
+        if(r.top<head+8||bb.bottom>innerHeight)scrollTo({top:scrollY+r.top-head-12,behavior:still()?'auto':'smooth'});
+      });
+      left.getAnimations().concat(btn.getAnimations()).forEach(function(a){a.cancel();});
+      if(!still())bar.animate([{opacity:0,transform:'translateY(8px)'},{opacity:1,transform:'none'}],{duration:420,delay:560,easing:'cubic-bezier(.2,.7,.2,1)',fill:'backwards'});
+      show();upd();pp.focus({preventScroll:true});busy=false;
+    });
   });
   pp.addEventListener('click',function(){if(v.paused){solo(v);v.play().catch(function(){});}else v.pause();});
   range.addEventListener('input',function(){v.currentTime=+range.value;upd();});
   close.addEventListener('click',function(){
-    v.pause();duo.classList.remove('wide');app.classList.remove('playing');bar.hidden=true;btn.focus({preventScroll:true});
-    var r=duo.getBoundingClientRect(),head=document.getElementById('top').offsetHeight;
-    if(r.top<head)scrollTo({top:scrollY+r.top-head-20});
+    if(busy||!duo.classList.contains('wide'))return;busy=true;
+    v.pause();
+    // the controls go first, then the window shrinks back to its place, then the website's film returns beside it
+    beat(still()?null:[bar.animate([{opacity:1},{opacity:0,transform:'translateY(6px)'}],{duration:200,easing:'ease-in',fill:'forwards'})],function(){
+      morph(function(){duo.classList.remove('wide');app.classList.remove('playing','live');bar.hidden=true;},function(){
+        var r=app.getBoundingClientRect(),head=document.getElementById('top').offsetHeight;      // the window, not the duo: on the phone the duo has no box
+        if(r.top<head)scrollTo({top:scrollY+r.top-head-20});      // instant, before the new places are measured, so the glide stays continuous
+      });
+      bar.getAnimations().forEach(function(a){a.cancel();});
+      if(!still()){
+        left.animate([{opacity:0,transform:'translateY(10px) scale(.985)'},{opacity:1,transform:'none'}],{duration:480,delay:520,easing:'cubic-bezier(.2,.7,.2,1)',fill:'backwards'});
+        btn.animate([{opacity:0},{opacity:1}],{duration:300,delay:760,fill:'backwards'});
+      }
+      btn.focus({preventScroll:true});busy=false;
+    });
   });
 })();
 </script>
