@@ -21,8 +21,15 @@
 <link rel="alternate" hreflang="de" href="https://www.efe.works/">
 <link rel="alternate" hreflang="en" href="https://www.efe.works/en/">
 <link rel="preload" as="font" type="font/woff2" href="fonts/newsreader-normal-300-500.woff2" crossorigin>
-<link rel="preload" as="image" href="img/gemalt-poster.jpg">
-<script>document.documentElement.classList.add('js')</script>
+<link rel="preload" as="image" href="img/himmel/gemalt2-poster.jpg">
+<script>
+/* ?t=<s>: the clouds stand still at that second of the loop (for screenshots) */
+(function(){
+  var d=document.documentElement,t=parseFloat(new URLSearchParams(location.search).get('t'));
+  d.classList.add('js');
+  window.KLAR={par:0,t:t>=0?t:null};
+})();
+</script>
 <style>
 /* the two typefaces are served from this site (latin subset), so no visitor's address goes to a font service */
 @font-face{font-family:'Newsreader';font-style:italic;font-weight:300 500;font-display:swap;src:url(fonts/newsreader-italic-300-500.woff2) format('woff2');unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD}
@@ -69,10 +76,10 @@ h1,h2,h3,h4{margin:0;font-family:var(--serif);font-weight:300;font-optical-sizin
 
 /* ---------- the header: light letters over the sky, a pane of the canvas over everything else ---------- */
 .top{position:fixed;z-index:30;left:0;right:0;top:0;height:var(--head);color:#FBF9F4;transition:background-color .3s,box-shadow .3s,color .3s}
-.top::before{content:"";position:absolute;inset:0 0 -56px;background:linear-gradient(rgb(18 30 48 / .64),rgb(18 30 48 / .34) 48%,transparent);pointer-events:none;transition:opacity .3s}
+.top::before{content:"";position:absolute;inset:0 0 -56px;background:linear-gradient(rgb(18 30 48 / .64),rgb(18 30 48 / .34) 48%,transparent);pointer-events:none;transition:opacity .3s;clip-path:inset(0 0 var(--cut,0px) 0)}      /* the shade over the sky is cut at the hero's edge, it never falls on the paper */
 .top .wrap{position:relative;height:100%;display:flex;justify-content:space-between;align-items:center;gap:16px}
 .top a{text-decoration:none;color:inherit}
-.top:not(.solid):not(.onland) a{text-shadow:0 1px 3px rgb(14 24 40 / .56),0 2px 14px rgb(14 24 40 / .48)}
+.top:not(.solid) a{text-shadow:0 1px 3px rgb(14 24 40 / .56),0 2px 14px rgb(14 24 40 / .48)}
 .name{font:500 17px/1 var(--sans);letter-spacing:-.01em;padding:12px 0}
 .top nav{display:flex;gap:clamp(18px,2.2vw,32px);font-size:15px}
 .top nav a{padding:12px 0;background:linear-gradient(currentColor,currentColor) 0 calc(100% - 8px)/0 1px no-repeat;transition:background-size .25s}
@@ -80,14 +87,13 @@ h1,h2,h3,h4{margin:0;font-family:var(--serif);font-weight:300;font-optical-sizin
 .top nav .lang{min-width:44px;margin-right:-12px;text-align:center}
 .top.solid{background:rgb(239 234 224 / .97);-webkit-backdrop-filter:blur(14px) saturate(1.15);backdrop-filter:blur(14px) saturate(1.15);color:var(--ink)}
 .top.solid.past{box-shadow:0 1px 0 var(--line)}
-.top.solid::before,.top.onland::before{opacity:0}
-.top.onland{color:var(--ink);box-shadow:none;transition:color .3s}
-.top:not(.solid):not(.onland) a:focus-visible{outline-color:#FBF9F4}
+.top.solid::before{opacity:0}
+.top:not(.solid) a:focus-visible{outline-color:#FBF9F4}
 
 /* ---------- the sky ----------
    One real video holds the repainted clouds and, in the same frame, a mask of where they are (white = open sky).
    Text inside .ink is white on black, multiplied by the mask and screened onto the picture, so it disappears behind the clouds.
-   .fog is drawn by the script: the same clouds, turned into the colour of the canvas. */
+   In the hero and in the landing the sky is a plain picture with straight edges: nothing turns it into the colour of the canvas. */
 .sky{position:absolute;inset:0;isolation:isolate}
 .sky canvas{position:absolute;inset:0;width:100%;height:100%}
 .ink{position:absolute;inset:0}
@@ -97,14 +103,13 @@ html:not(.js) .l-sky{background:linear-gradient(#3d6590,#8fa9c4)}
 html:not(.js) .varnish,html:not(.js) [data-calm],html:not(.js) .pp,html:not(.js) #bautoggle,html:not(.js) .scrub,html:not(.js) .chapters{display:none}
 .ink .mask{mix-blend-mode:multiply;pointer-events:none}
 .hero .ink .mask{opacity:.7}
-@media (max-width:760px){ .hero .ink .mask{opacity:.74} }            /* inside a cloud a letter keeps a fifth of its light, so a word is never wholly gone */
+@media (max-width:760px){ .hero .ink .mask,.land .lk .mask{opacity:.74} }            /* inside a cloud a letter keeps a fifth of its light, so a word is never wholly gone */
 .varnish{position:absolute;inset:0;background:url(img/firnis.webp) center/cover;mix-blend-mode:multiply;pointer-events:none}
-.sky canvas.fog{inset:-6px;width:calc(100% + 12px);max-width:none;height:calc(100% + 12px);pointer-events:none;filter:blur(2px)}
 @supports not (mix-blend-mode:screen){ .js .ink{background:none} .ink .mask,.varnish{display:none} }
 
 /* ---------- act 1: high in the sky ---------- */
-.hero{position:relative;height:91vh;height:91svh;min-height:520px;overflow:clip;background:#8fa9c4}
-.hero .sky{transform:translate3d(0,calc(var(--sy,0) * 1px),0)}
+.hero{position:relative;height:calc(var(--hh,100) * 1vh);height:calc(var(--hh,100) * 1svh);min-height:520px;overflow:clip;background:#8fa9c4}
+.hero .sky{transform:translate3d(0,calc(var(--sy,0) * 1px),0)}      /* --sy stays 0 unless ?par= asks for a parallax */
 .hero h1{position:absolute;left:0;right:0;top:23%;padding:0 var(--gutter);text-align:center;color:#fff;font-size:clamp(46px,7.6vw,136px);line-height:.95}
 .hero .veil{position:absolute;inset:0;background:var(--canvas);pointer-events:none;opacity:0;transition:opacity .9s ease .1s}
 .js .hero:not(.ready) .veil{opacity:1}
@@ -266,8 +271,14 @@ h3{font-size:clamp(32px,3.2vw,46px);line-height:1.04;color:var(--ink);font-weigh
 
 /* ---------- act 4: the clouds open and the city lies below ---------- */
 .land{position:relative;display:flex;flex-direction:column;min-height:calc(100vh - var(--foot,0px));min-height:calc(100svh - var(--foot,0px));overflow:clip;background:#b9c8d3}
-.land .haze{position:absolute;inset:0;background:linear-gradient(rgb(239 234 224 / .5),rgb(239 234 224 / .44) 45%,rgb(239 234 224 / .12) 78%,rgb(239 234 224 / .04));pointer-events:none}
-.land-in{position:relative;z-index:3;flex:1 0 auto;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding-top:clamp(88px,13vh,190px);padding-bottom:clamp(28px,4vh,56px)}
+.land-in{position:relative;flex:1 0 auto;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;text-align:center;padding-top:clamp(88px,13vh,190px);padding-bottom:clamp(28px,4vh,56px)}
+/* no stacking context on .land-in: the headline's ink layer must blend with the sky behind it, like the hero's.
+   The headline stands high in the deeper blue, the small text low in the pale sky over the horizon, where dark letters read at every moment of the loop. */
+.land-in>*{position:relative;z-index:3}
+.land .lk{position:relative;inset:auto;margin-bottom:auto;padding:0 .08em}
+.land .lk h2{color:#fff}
+.land-in p,.land .copy{color:#000}      /* the small text on the sky in the deepest dark there is: it must read over the bluest moment of the loop */
+.land .lk .mask{position:absolute;left:0;top:0;width:100%;height:100%;opacity:.7}
 .land h2{font-size:clamp(46px,6vw,96px)}
 .land-in p{max-width:27em;margin-top:20px}
 .reach{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:12px 24px;margin-top:28px}
@@ -549,10 +560,6 @@ html:not(.js) .grow,.ps-duo .big .grow,.ps-duo .big .film .pp,.ps-duo .big .film
 .bau-ctl{margin-top:16px}
 .world{margin-bottom:0;align-self:center}
 
-/* the landing: the top of the fog is plain paper until the clouds open, so no grey ghosts stand beside the heading */
-.land{--lm:1}
-.land::before{content:"";position:absolute;z-index:1;left:0;right:0;top:0;height:440px;pointer-events:none;opacity:var(--lm);
-  background:linear-gradient(var(--canvas) 0,var(--canvas) 190px,rgb(239 234 224 / .86) 240px,rgb(239 234 224 / .6) 300px,rgb(239 234 224 / .3) 360px,rgb(239 234 224 / .1) 410px,rgb(239 234 224 / 0))}      /* a long, soft edge: no line across the paragraph while it opens */
 .copy{font-size:15px}
 
 @media (max-width:1160px){
@@ -576,7 +583,7 @@ html:not(.js) .grow,.ps-duo .big .grow,.ps-duo .big .film .pp,.ps-duo .big .film
   .bau{padding-bottom:180px}      /* the stack sits under the text here: its corner and shadow need more room below */
 }
 @media (max-width:760px){
-  .hero{height:72vh;height:72svh;min-height:420px}
+  .hero{min-height:420px}
   .varnish{background-image:url(img/p4/firnis-1600.webp)}      /* the craquelure at phone size: 140 KB instead of 488 KB */
   .hero h1 br{display:none}
   /* portrait beside the eyebrow and the availability line, the sentence below */
@@ -629,8 +636,8 @@ html:not(.js) .grow,.ps-duo .big .grow,.ps-duo .big .film .pp,.ps-duo .big .film
 }
 @media (max-width:420px){
   .top nav .opt{display:none}
-  .reach{flex-direction:column;gap:4px;margin-top:18px}
-  .reach .btn{width:min(100%,264px);height:48px}
+  .reach{flex-wrap:nowrap;gap:0 14px;margin-top:18px}      /* side by side: the paragraph can stand lower, in the paler sky */
+  .reach .btn{height:48px;padding:0 16px;gap:10px}
   .copy{height:40px}
 }
 /* a short phone: heading, words, button and the city all above the footer */
@@ -650,7 +657,7 @@ html:not(.js) .grow,.ps-duo .big .grow,.ps-duo .big .film .pp,.ps-duo .big .film
   .hero .veil,.tk,.btn,.btn::after,.ly{transition:none}
   .hero.ready h1{animation:none}
   .cloudy .mist{display:none}
-  .hero .ink .mask{opacity:.4}
+  .hero .ink .mask,.land .lk .mask{opacity:.4}
   .hint::after{animation:none}
   .city-box{transform:none}
 }
@@ -682,7 +689,6 @@ html:not(.js) .grow,.ps-duo .big .grow,.ps-duo .big .film .pp,.ps-duo .big .film
       <canvas class="mask" data-sky="mask" data-axp=".28"></canvas>
     </div>
     <i class="varnish"></i>
-    <canvas class="fog" id="fog1" aria-hidden="true"></canvas>
   </div>
   <div class="veil" aria-hidden="true"></div>
   <a class="hint" href="#arbeiten">Arbeiten ansehen</a>
@@ -922,13 +928,11 @@ html:not(.js) .grow,.ps-duo .big .grow,.ps-duo .big .film .pp,.ps-duo .big .film
 
 <div class="land" id="landing" data-scene>
   <div class="sky" id="landsky">
-    <canvas class="pic" data-sky="pic" data-ay=".3"></canvas>
+    <canvas class="pic" data-sky="pic" data-ay="1"></canvas>
     <i class="varnish"></i>
-    <i class="haze"></i>
-    <canvas class="fog" id="fog2" aria-hidden="true"></canvas>
   </div>
   <section class="land-in wrap" id="kontakt" aria-labelledby="kontakt-h">
-    <h2 id="kontakt-h">Schreiben Sie mir</h2>
+    <div class="ink lk"><h2 id="kontakt-h">Schreiben Sie mir</h2><canvas class="mask" data-sky="mask" data-ay="1" data-ref="landing"></canvas></div>
     <p>Für eine Teilzeitstelle, eine Frage zu einer Arbeit oder einen Kaffee in Wien. Ich antworte auf Deutsch, Englisch oder Russisch.</p>
     <div class="reach">
       <a class="btn" href="mailto:hallo@efe.works">E-Mail schreiben</a>
@@ -967,24 +971,30 @@ html:not(.js) .grow,.ps-duo .big .grow,.ps-duo .big .film .pp,.ps-duo .big .film
   // canvases marked data-sky show the picture or the mask part of the current frame, cropped like object-fit: cover
   var targets=[].map.call(document.querySelectorAll('canvas[data-sky]'),function(c){
     return {c:c,ctx:c.getContext('2d'),mask:c.dataset.sky==='mask',ax:.5,axp:c.dataset.axp?+c.dataset.axp:.5,ay:c.dataset.ay?+c.dataset.ay:1,
-            host:c.closest('[data-scene],.bau'),on:true};
+            host:c.closest('[data-scene],.bau'),on:true,ref:c.dataset.ref?document.getElementById(c.dataset.ref):null};
   });
   function fit(t){
     var w0=t.c.offsetWidth,h0=t.c.offsetHeight;      // layout size: a tilted parent must not change it
     if(!w0||!h0)return;
     var w=Math.round(Math.min(w0*Math.min(devicePixelRatio||1,2),2560)*(t.mask?.5:1)),h=Math.max(2,Math.round(w*h0/w0));
+    if(t.ref){      // this canvas is a window onto the sky of a bigger box: where it lies in that box, in CSS px
+      var rb=t.ref.getBoundingClientRect(),cb=t.c.getBoundingClientRect();
+      t.rw=rb.width;t.rh=rb.height;t.ox=cb.left-rb.left;t.oy=cb.top-rb.top;t.ow=w0;t.oh=h0;
+    }
     if(t.c.width!==w||t.c.height!==h){t.c.width=w;t.c.height=h;if(source)paint(t);}      // a resized canvas is blank until drawn again
   }
   function paint(t){
     if(!source||!t.c.width)return;
     var r=region(t.mask);if(!r[2])return;
-    var ca=t.c.width/t.c.height,sw=r[2],sh=r[3];
+    var ca=t.ref?t.rw/t.rh:t.c.width/t.c.height,sw=r[2],sh=r[3];
     if(ca>sw/sh)sh=sw/ca;else sw=sh*ca;
-    t.ctx.drawImage(source,r[0]+(r[2]-sw)*t.ax,r[1]+(r[3]-sh)*t.ay,sw,sh,0,0,t.c.width,t.c.height);
+    var x0=r[0]+(r[2]-sw)*t.ax,y0=r[1]+(r[3]-sh)*t.ay;
+    if(t.ref){var k=sw/t.rw;t.ctx.drawImage(source,x0+t.ox*k,y0+t.oy*k,t.ow*k,t.oh*k,0,0,t.c.width,t.c.height);return;}      // the same crop as the box's own sky, cut to this canvas
+    t.ctx.drawImage(source,x0,y0,sw,sh,0,0,t.c.width,t.c.height);
   }
 
   /* ----- one small copy of the mask and of the picture per frame, read once, shared by everything the script draws itself ----- */
-  var MW=384,MH=216,mbuf=document.createElement('canvas'),mctx,mdat=null,pdat=null,prgb=null;
+  var MW=384,MH=216,mbuf=document.createElement('canvas'),mctx,mdat=null,pdat=null;
   mbuf.width=MW;mbuf.height=MH*2;mctx=mbuf.getContext('2d',{willReadFrequently:true});
   var gbuf=document.createElement('canvas'),gctx;gbuf.width=MW;gbuf.height=MH*2;gctx=gbuf.getContext('2d');      // the scale-down stays on the GPU
   function grab(){
@@ -994,9 +1004,9 @@ html:not(.js) .grow,.ps-duo .big .grow,.ps-duo .big .film .pp,.ps-duo .big .film
     gctx.drawImage(source,rp[0],rp[1],rp[2],rp[3],0,MH,MW,MH);
     mctx.drawImage(gbuf,0,0);
     var d=mctx.getImageData(0,0,MW,MH*2).data,n=MW*MH,i,j;
-    if(!mdat){mdat=new Float32Array(n);pdat=new Float32Array(n);prgb=new Uint8ClampedArray(n*3);}
+    if(!mdat){mdat=new Float32Array(n);pdat=new Float32Array(n);}
     for(i=0,j=0;i<n;i++,j+=4)mdat[i]=1-d[j]/255;                                   // cloud: 1 where cloud, 0 in open sky
-    for(i=0;i<n;i++,j+=4){prgb[i*3]=d[j];prgb[i*3+1]=d[j+1];prgb[i*3+2]=d[j+2];pdat[i]=(d[j]*.3+d[j+1]*.55+d[j+2]*.15)/255;}   // the picture, and its brightness
+    for(i=0;i<n;i++,j+=4)pdat[i]=(d[j]*.3+d[j+1]*.55+d[j+2]*.15)/255;   // the brightness of the picture
     return true;
   }
   function sample(a,u,v){            // bilinear, u and v in 0..1 over the frame
@@ -1004,45 +1014,6 @@ html:not(.js) .grow,.ps-duo .big .grow,.ps-duo .big .film .pp,.ps-duo .big .film
     var a0=a[y0*MW+x0],a1=a[y0*MW+x1],b0=a[y1*MW+x0],b1=a[y1*MW+x1];
     return (a0+(a1-a0)*fx)*(1-fy)+(b0+(b1-b0)*fx)*fy;
   }
-  function crop(aspect,ax,ay){      // the part of the frame a box of this aspect shows, as in paint(): [u0, v0, du, dv]
-    var ra=16/9,du=1,dv=1;
-    if(aspect>ra)dv=ra/aspect;else du=aspect/ra;
-    return [(1-du)*ax,(1-dv)*ay,du,dv];
-  }
-
-  /* ----- fog: the clouds of the picture thicken into the colour of the canvas -----
-     dir 1 rises from the bottom (the hero; T falls as you scroll down through it), dir -1 hangs from the top (the landing).
-     At its edge the fog keeps the painted colour of the cloud it grows from and catches the light; deeper in it is the canvas. */
-  var CANVAS=[239,234,224],LIT=[250,247,241];
-  function Fog(c,dir,ax,ay){
-    var ctx=c.getContext('2d'),img=null,w=0,h=0,T=.86,B=1;      // B: the lowest row still on screen (the hero clips the slower sky)
-    function size(){
-      var cw=c.offsetWidth,ch=c.offsetHeight;if(!cw||!ch)return;
-      w=Math.round(Math.sqrt(80000*cw/ch));h=Math.round(w*ch/cw);
-      if(c.width!==w||c.height!==h){c.width=w;c.height=h;img=ctx.createImageData(w,h);}
-    }
-    function draw(){
-      if(!mdat||!img)return;
-      var cr=crop(w/h,ax,ay),d=img.data,k=0,amp=dir>0?.36:.5;
-      if(T>1.2){if(c.dataset.empty!=='1'){ctx.clearRect(0,0,w,h);c.dataset.empty='1';}return;}
-      c.dataset.empty='';
-      for(var y=0;y<h;y++){
-        var v=y/(h-1),vv=dir>0?v:1-v,edge=dir>0?1-smooth(B-.18,B,vv):1-smooth(.94,1,vv);    // at the far edge the fog is always whole
-        for(var x=0;x<w;x++,k+=4){
-          var u=cr[0]+cr[2]*x/(w-1),vy=cr[1]+cr[3]*v,cl=sample(mdat,u,vy);
-          var s=vv+(cl-.35)*amp*edge,a=smooth(T-.09,T+.09,s);
-          if(a<=0){d[k+3]=0;continue;}
-          var deep=smooth(T,T+.3,s),lit=(1-smooth(T-.04,T+.16,s))*cl*.55;       // 0 at the edge, 1 inside; cloud tops near the edge catch the light
-          var pi=(((vy*(MH-1)+.5)|0)*MW+((u*(MW-1)+.5)|0))*3,keep=Math.max((1-deep)*.5,.14*cl)*edge;   // how much of the painted cloud stays
-          for(var ch=0;ch<3;ch++){var base=CANVAS[ch]+(LIT[ch]-CANVAS[ch])*lit;d[k+ch]=base+(prgb[pi+ch]-base)*keep;}
-          d[k+3]=a*255;
-        }
-      }
-      ctx.putImageData(img,0,0);
-    }
-    return {size:size,draw:draw,set:function(t,b){T=t;B=b||1;},ax:function(v){ax=v;}};
-  }
-
   /* ----- mist: the same clouds drift across a big dark heading; painted from the picture, kept in a warm ivory range ----- */
   var mists=[].map.call(document.querySelectorAll('.cloudy'),function(h,i){
     var c=document.createElement('canvas');c.className='mist';c.setAttribute('aria-hidden','true');h.appendChild(c);
@@ -1069,7 +1040,6 @@ html:not(.js) .grow,.ps-duo .big .grow,.ps-duo .big .film .pp,.ps-duo .big .film
     m.ctx.putImageData(m.img,0,0);
   }
 
-  var fog1=Fog($('fog1'),1,.5,1),fog2=Fog($('fog2'),-1,.5,.3);
   var hero=$('hero'),herosky=$('herosky'),land=$('landing'),main=$('paper'),top=$('top'),city=$('city'),room=$('aruaq'),kontakt=$('kontakt'),tall=false;
   var seen={hero:true,main:false,land:false};
 
@@ -1079,11 +1049,9 @@ html:not(.js) .grow,.ps-duo .big .grow,.ps-duo .big .film .pp,.ps-duo .big .film
     now=now||performance.now();
     targets.forEach(function(t){if(t.on)paint(t);});
     var misty=!still&&mists.some(function(m){return m.on;});
-    if(!seen.hero&&!seen.land&&!misty)return;                  // nothing below needs the small copy of the frame
-    // the clouds are slow: the small copy is read on every third video frame, the fog is drawn on every one
+    if(!misty)return;                  // only the mist over the big headings needs the small copy of the frame
+    // the clouds are slow: the small copy is read on every third video frame
     if((!mdat||source!==video||tick++%3===0)&&!grab())return;
-    if(seen.hero)fog1.draw();
-    if(seen.land)fog2.draw();
     if(misty)mists.forEach(function(m){if(m.on)mistDraw(m,now);});
   }
   var looping=false;
@@ -1095,8 +1063,8 @@ html:not(.js) .grow,.ps-duo .big .grow,.ps-duo .big .film .pp,.ps-duo .big .film
   function refit(){
     // on a screen taller than wide the sky is cropped where it stays open behind the headline (measured over the whole loop)
     tall=innerWidth<innerHeight;
-    targets.forEach(function(t){t.ax=tall?t.axp:.5;});fog1.ax(tall?.28:.5);
-    targets.forEach(fit);fog1.size();fog2.size();
+    targets.forEach(function(t){t.ax=tall?t.axp:.5;});
+    targets.forEach(fit);
     mists.forEach(function(m){mistSize(m);m.top=m.h.getBoundingClientRect().top+scrollY-innerHeight/2;});
     frame();
   }
@@ -1108,10 +1076,10 @@ html:not(.js) .grow,.ps-duo .big .grow,.ps-duo .big .film .pp,.ps-duo .big .film
     // with reduced motion or data saving the sky stays the still picture; otherwise the video loads once the page has
     if(still||(navigator.connection&&navigator.connection.saveData)){calms.forEach(function(b){b.hidden=true;});return;}
     var start=function(){
-      video.src=innerWidth>=1920?'img/gemalt-2560.mp4':innerWidth<=760?'img/p4/gemalt-960.mp4':'img/gemalt-1280.mp4';      // phones take the 960 one (same packing), very wide windows the 2560 one
+      video.src=innerWidth>=1920?'img/himmel/gemalt2-2560.mp4':innerWidth<=760?'img/himmel/gemalt2-960.mp4':'img/himmel/gemalt2-1280.mp4';      // phones take the 960 one (same packing), very wide windows the 2560 one
       // the loop starts where the poster was taken: the headline stands in open sky, a few seconds before a cloud drifts across it
-      video.addEventListener('loadedmetadata',function(){video.currentTime=16;},{once:true});
-      video.addEventListener('playing',function(){source=video;if(!looping)loop();});
+      video.addEventListener('loadedmetadata',function(){video.currentTime=KLAR.t===null?16:KLAR.t;},{once:true});
+      video.addEventListener('playing',function(){source=video;if(!looping)loop();if(KLAR.t!==null&&!KLAR.held){KLAR.held=1;calms[0].click();}});
       sky();
     };
     var later=function(){(window.requestIdleCallback||setTimeout)(start,{timeout:1500});};
@@ -1119,7 +1087,7 @@ html:not(.js) .grow,.ps-duo .big .grow,.ps-duo .big .film .pp,.ps-duo .big .film
   };
   poster.onerror=function(){hero.classList.add('ready');calms.forEach(function(b){b.hidden=true;});};
   setTimeout(function(){hero.classList.add('ready');},2500);
-  poster.src='img/gemalt-poster.jpg';
+  poster.src='img/himmel/gemalt2-poster.jpg';
 
   // only what is on screen is drawn; the video plays only while some sky is in view
   function watch(){
@@ -1155,34 +1123,30 @@ html:not(.js) .grow,.ps-duo .big .grow,.ps-duo .big .film .pp,.ps-duo .big .film
     hero.classList.toggle('calmed',stopped);sky();
   });});
 
-  /* ----- scroll: down through the clouds, then the clouds open over the city ----- */
+  /* ----- scroll: the header follows the edges of the two skies; the pictures themselves never change ----- */
   function onScroll(){
-    var vh=innerHeight,hh=hero.offsetHeight,g=clamp(scrollY/hh),T=.86-(tall?.72:.6)*g;
-    // the header turns into a pane of the canvas when the fog reaches it (the sky lags behind the page by a third);
+    var vh=innerHeight,hh=hero.offsetHeight,g=clamp(scrollY/hh);
+    // the header: light letters over the sky, a pane of the canvas once the hero's edge has passed under it;
     // over the landing it lets the pale sky through and takes ink letters
-    var th=top.offsetHeight,onland=land.getBoundingClientRect().top<=th+16;
+    var th=top.offsetHeight,edge=hero.getBoundingClientRect().bottom,onland=land.getBoundingClientRect().top<=0;      // the whole header lies over the landing's sky
     // on a short or narrow screen the contact text scrolls up under the header: then it is a solid pane again
     var kr=kontakt.getBoundingClientRect(),kt=kontakt.firstElementChild.getBoundingClientRect().top,under=onland&&kt<th+8&&kr.bottom>0;
     var rr=room.getBoundingClientRect(),dark=rr.top<=th+4&&rr.bottom>th;      // night the moment the room meets the header's lower edge
-    top.classList.toggle('onland',onland&&!under);
-    top.classList.toggle('solid',under||!onland&&(g>=1||.68*g+th/hh>T+.19));top.classList.toggle('past',g>=1);
+    // over either sky the header is light letters on the sky's own shade, over the paper a pane of the canvas
+    top.classList.toggle('solid',under||!onland&&edge<=th);top.classList.toggle('past',!onland&&edge<=th);
     top.classList.toggle('dark',dark);
-    // the hero: the sky moves slower than the page, its clouds close into the canvas
-    if(g<1){
-      if(!still)herosky.style.setProperty('--sy',(g*hh*.32).toFixed(1));
-      hero.style.setProperty('--g',g.toFixed(3));hero.style.setProperty('--hf',(tall?smooth(.05,.2,g):smooth(.14,.34,g)).toFixed(3));
-      fog1.set(T,still?1:1-.32*g);
-      if(source!==video||video.paused)fog1.draw();
+    top.style.setProperty('--cut',(onland?0:clamp(th+56-edge,0,th+56)).toFixed(1)+'px');
+    // the hero is a plain picture that scrolls away with the page; only the headline fades before it reaches the header
+    if(g<1||hero.style.getPropertyValue('--g')!=='1.000'){
+      if(!still&&KLAR.par)herosky.style.setProperty('--sy',(g*hh*KLAR.par).toFixed(1));
+      // the headline is gone before its letters reach the header's text: the fade runs over its last stretch below the header
+      var h1=hero.querySelector('h1'),fs=parseFloat(getComputedStyle(h1).fontSize),cap=h1.getBoundingClientRect().top+.08*fs,rest=h1.offsetTop+.08*fs;
+      var F=Math.max(24,Math.min(.7*fs,rest-th-4));
+      hero.style.setProperty('--g',g.toFixed(3));hero.style.setProperty('--hf',(1-smooth(th+4,th+4+F,cap)).toFixed(3));
     }
-    // the landing: the closer the city comes, the further the clouds open
+    // the landing: its sky is a plain picture; only the city rises a little as it comes in
     var r=land.getBoundingClientRect();
-    if(r.top<vh){
-      var q=clamp((vh-r.top)/(vh*.9));
-      fog2.set(-.3+1.45*smooth(0,1,q));
-      land.style.setProperty('--lm',(1-smooth(.5,.9,q)).toFixed(3));
-      if(source!==video||video.paused)fog2.draw();
-      if(!still)city.style.setProperty('--q',q.toFixed(3));
-    }
+    if(r.top<vh&&!still)city.style.setProperty('--q',clamp((vh-r.top)/(vh*.9)).toFixed(3));
   }
   function layout(){land.style.setProperty('--foot',$('foot').offsetHeight+'px');}
   var queued=0;
