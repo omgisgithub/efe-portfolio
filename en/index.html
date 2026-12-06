@@ -4,16 +4,16 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Efe Seyhan — portfolio, Vienna</title>
-<meta name="robots" content="noindex">
 <meta name="description" content="Personal portfolio of Efe Seyhan, Vienna: websites I designed and built myself.">
 <meta name="theme-color" content="#EFEAE0">
 <link rel="icon" href="../img/favicon.svg" type="image/svg+xml">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="en_GB">
-<meta property="og:url" content="https://www.efe.works/">
+<meta property="og:url" content="https://www.efe.works/en/">
+<link rel="canonical" href="https://www.efe.works/en/">
 <meta property="og:title" content="Efe Seyhan — portfolio, Vienna">
 <meta property="og:description" content="Personal portfolio of Efe Seyhan, Vienna: websites I designed and built myself.">
-<meta property="og:image" content="https://www.efe.works/img/og.jpg">
+<meta property="og:image" content="https://www.efe.works/img/og-en.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
@@ -156,6 +156,8 @@ h3{font-size:clamp(32px,3.2vw,46px);line-height:1.04;color:var(--ink);font-weigh
 .facts li:last-child{border-right:0;margin-right:0}
 .facts span{display:block;font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--stone)}
 .facts b{display:block;margin-top:3px;font-weight:400;font-size:16px}
+.facts a{color:inherit;text-decoration:none;border-bottom:1px solid rgb(24 22 19 / .3);transition:border-color .2s}
+.facts a:hover{border-color:currentColor}
 
 .work{padding-top:clamp(120px,13vw,200px);scroll-margin-top:calc(36px - clamp(120px,13vw,200px))}
 .work-head{display:flex;justify-content:space-between;align-items:end;gap:24px 48px;flex-wrap:wrap}
@@ -431,6 +433,14 @@ h3{font-size:clamp(32px,3.2vw,46px);line-height:1.04;color:var(--ink);font-weigh
 .dirs-row img{width:100%;height:auto;aspect-ratio:3/2;object-fit:cover;object-position:50% 0;box-shadow:0 0 0 1px rgb(24 22 19 / .12);filter:saturate(.85)}
 .dirs-row figcaption{margin-top:8px;font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--stone)}
 .dirs>figcaption{margin-top:10px;font-size:15px;color:var(--ink)}
+/* SLOPOLY: stills instead of a film; three pictures of one height (16:10, 4:5, 4:5) */
+.film>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.sl{padding-top:clamp(40px,5vw,80px)}
+.sl-row{grid-column:1 / -1;display:grid;grid-template-columns:2fr 1fr 1fr;gap:var(--cols);margin-top:clamp(28px,2.8vw,40px)}
+.sl-row figure{margin:0}
+.sl-row img{display:block;width:100%;height:auto;box-shadow:0 0 0 1px rgb(24 22 19 / .12)}
+.sl-row figcaption{margin-top:8px;font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--stone)}
+@media (max-width:760px){ .sl-row{grid-template-columns:1fr 1fr} .sl-row figure:first-child{grid-column:1 / -1} }
 .takes{margin-top:clamp(48px,5vw,72px)}
 .takes-text{grid-column:1 / span 5}
 .takes-stage{grid-column:6 / span 7}
@@ -687,17 +697,18 @@ html:not(.js) .grow,.ps-duo .big .grow,.ps-duo .big .film .pp,.ps-duo .big .film
   <i class="grain" aria-hidden="true"></i>
 
   <section class="intro wrap grid" id="inhalt" tabindex="-1" aria-label="About me">
-    <p class="avail"><i aria-hidden="true"></i>Student in Vienna · open to part-time work in a studio (up to 20&nbsp;hours/week)</p>
+    <p class="avail"><i aria-hidden="true"></i>Student in Vienna · open to part-time work in a studio (up to 20&nbsp;hours/week) or project-based work</p>
     <figure class="me">
       <img src="../img/efe.webp" srcset="../img/p4/efe-440.webp 440w, ../img/efe.webp 880w" sizes="(max-width:760px) 96px, (max-width:1000px) 25vw, 196px" width="880" height="1100" fetchpriority="low" decoding="async" alt="Portrait of Efe Seyhan in front of a wooden door">
     </figure>
     <div class="intro-text">
       <p class="eyebrow">Web design and creative development</p>
-      <p class="status">This is my personal portfolio with samples of my work. I am also happy to talk with studios.</p>
+      <p class="status">I design interactive websites and build them myself, from the first idea to the finished code: 3D scenes, motion, small tools and games.</p>
       <ul class="facts">
         <li><span>Based in</span><b>Vienna</b></li>
         <li><span>Languages</span><b>DE · EN · RU</b></li>
         <li><span>Tools</span><b>JS · WebGL · Blender · Rust</b></li>
+        <li><span>Elsewhere</span><b><a href="../cv/Efe-Seyhan-CV-EN.pdf">CV (PDF)</a> · <a href="https://github.com/omgisgithub">GitHub</a></b></li>
       </ul>
     </div>
   </section>
@@ -706,7 +717,7 @@ html:not(.js) .grow,.ps-duo .big .grow,.ps-duo .big .film .pp,.ps-duo .big .film
     <div class="wrap">
       <div class="work-head">
         <h2 id="arbeiten-h">Work</h2>
-        <p class="lead">Three websites, designed and built by me. The films show the real pages, recorded in the browser.</p>
+        <p class="lead">Three websites and a game, designed and built by me. The films show the real pages, recorded in the browser.</p>
       </div>
     </div>
 
@@ -878,6 +889,32 @@ html:not(.js) .grow,.ps-duo .big .grow,.ps-duo .big .film .pp,.ps-duo .big .film
       </div>
     </article>
     <div class="raster out" aria-hidden="true"><i style="--t:4"></i><i style="--t:3.5"></i><i style="--t:3.1"></i><i style="--t:2.7"></i><i style="--t:2.3"></i><i style="--t:1.9"></i><i style="--t:1.5"></i><i style="--t:1.1"></i><i style="--t:0.8"></i><i style="--t:0.5"></i></div>
+
+    <article class="case wrap sl" id="slopoly" aria-labelledby="slopoly-h">
+      <div class="case-head grid">
+        <div>
+          <h3 id="slopoly-h">SLOPOLY</h3>
+          <p class="kind">My own project, 2026 · Game design, code and sound</p>
+        </div>
+        <div>
+          <p class="case-line">A parody board game about the AI bubble: buy labs, build GPUs, declare AGI. At 100&nbsp;% the bubble pops and VC Winter begins. Solo against three bots, or a room of two to six people, each in their own browser.</p>
+          <p class="links"><a class="more" href="https://slopoly.efe.works">Play it: slopoly.efe.works</a></p>
+        </div>
+      </div>
+      <div class="film">
+        <img src="../img/p4/slopoly-board-1600.webp" srcset="../img/p4/slopoly-board-960.webp 960w, ../img/p4/slopoly-board-1600.webp 1600w, ../img/p4/slopoly-board-2400.webp 2400w" sizes="(max-width:760px) 100vw, 1200px" width="1600" height="1000" loading="lazy" decoding="async" alt="The SLOPOLY board in the middle of a game: forty cells around the edge with AI companies as properties, the cap table and the tape in the centre, a blue panel with the HYPE deck and the bubble at 25&nbsp;%">
+        <a class="go" href="https://slopoly.efe.works" tabindex="-1" aria-hidden="true"><span>Play the game ↗</span></a>
+      </div>
+      <div class="case-text grid">
+        <p class="about">Every cell, card and bot line is written for the game. It ends with an Exit Memo, a 4:5 picture with your place, your founder type and your worst call.</p>
+        <p class="note">The rules engine is plain TypeScript without a framework; rooms run on Cloudflare Durable Objects. The sound effects were generated with ElevenLabs.</p>
+        <div class="sl-row">
+          <figure><img src="../img/p4/slopoly-winter-960.webp" srcset="../img/p4/slopoly-winter-960.webp 960w, ../img/p4/slopoly-winter-1440.webp 1440w" sizes="(max-width:760px) 100vw, 600px" width="960" height="600" loading="lazy" decoding="async" alt="The board after the bubble has popped, in greys, with the winter round counter W01"><figcaption>The bubble has popped: in VC Winter the board loses its colour</figcaption></figure>
+          <figure><img src="../img/p4/slopoly-phone-480.webp" srcset="../img/p4/slopoly-phone-480.webp 480w, ../img/p4/slopoly-phone-720.webp 720w" sizes="(max-width:760px) 50vw, 300px" width="480" height="600" loading="lazy" decoding="async" alt="SLOPOLY on a phone: the bar with bubble and runway, the headline and the players"><figcaption>On a phone the board becomes a list</figcaption></figure>
+          <figure><img src="../img/p4/slopoly-memo-480.webp" srcset="../img/p4/slopoly-memo-480.webp 480w, ../img/p4/slopoly-memo-720.webp 720w" sizes="(max-width:760px) 50vw, 300px" width="480" height="600" loading="lazy" decoding="async" alt="An Exit Memo: the final ranking, the founder type and a small map of the board"><figcaption>The Exit Memo, a picture made for sharing</figcaption></figure>
+        </div>
+      </div>
+    </article>
   </section>
 
   <section class="bau wrap grid" id="technik" aria-labelledby="bau-h">
@@ -937,7 +974,7 @@ html:not(.js) .grow,.ps-duo .big .grow,.ps-duo .big .film .pp,.ps-duo .big .film
 
 <footer class="foot" id="foot">
     <div class="wrap">
-      <p>Efe Seyhan, Vienna · Personal portfolio and work samples<br><a href="mailto:hallo@efe.works">hallo@efe.works</a> · <a href="../impressum.html" lang="de">Impressum</a> (legal notice, in German)</p>
+      <p>Efe Seyhan, Vienna · Personal portfolio and work samples<br><a href="mailto:hallo@efe.works">hallo@efe.works</a> · <a href="../cv/Efe-Seyhan-CV-EN.pdf">CV (PDF)</a> · <a href="https://github.com/omgisgithub">GitHub</a> · <a href="../impressum.html" lang="de">Impressum</a> (legal notice, in German)</p>
       <p class="credit"><button class="calm-text" type="button" data-calm>Stop the clouds</button> Picture credits: Bernardo Bellotto, Vienna Viewed from the Belvedere Palace, around 1760, KHM Vienna, public domain. Clouds: “Wolken über Hof (Saale)” by PantheraLeo1359531, Wikimedia Commons, CC BY 4.0, repainted.</p>
     </div>
 </footer>

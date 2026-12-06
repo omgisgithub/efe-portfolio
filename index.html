@@ -4,13 +4,13 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Efe Seyhan — Portfolio, Wien</title>
-<meta name="robots" content="noindex">
 <meta name="description" content="Persönliches Portfolio von Efe Seyhan, Wien: Websites, die ich entworfen und selbst gebaut habe.">
 <meta name="theme-color" content="#EFEAE0">
 <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="de_AT">
 <meta property="og:url" content="https://www.efe.works/">
+<link rel="canonical" href="https://www.efe.works/">
 <meta property="og:title" content="Efe Seyhan — Portfolio, Wien">
 <meta property="og:description" content="Persönliches Portfolio von Efe Seyhan, Wien: Websites, die ich entworfen und selbst gebaut habe.">
 <meta property="og:image" content="https://www.efe.works/img/og.jpg">
@@ -156,6 +156,8 @@ h3{font-size:clamp(32px,3.2vw,46px);line-height:1.04;color:var(--ink);font-weigh
 .facts li:last-child{border-right:0;margin-right:0}
 .facts span{display:block;font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--stone)}
 .facts b{display:block;margin-top:3px;font-weight:400;font-size:16px}
+.facts a{color:inherit;text-decoration:none;border-bottom:1px solid rgb(24 22 19 / .3);transition:border-color .2s}
+.facts a:hover{border-color:currentColor}
 
 .work{padding-top:clamp(120px,13vw,200px);scroll-margin-top:calc(36px - clamp(120px,13vw,200px))}
 .work-head{display:flex;justify-content:space-between;align-items:end;gap:24px 48px;flex-wrap:wrap}
@@ -431,6 +433,14 @@ h3{font-size:clamp(32px,3.2vw,46px);line-height:1.04;color:var(--ink);font-weigh
 .dirs-row img{width:100%;height:auto;aspect-ratio:3/2;object-fit:cover;object-position:50% 0;box-shadow:0 0 0 1px rgb(24 22 19 / .12);filter:saturate(.85)}
 .dirs-row figcaption{margin-top:8px;font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--stone)}
 .dirs>figcaption{margin-top:10px;font-size:15px;color:var(--ink)}
+/* SLOPOLY: stills instead of a film; three pictures of one height (16:10, 4:5, 4:5) */
+.film>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.sl{padding-top:clamp(40px,5vw,80px)}
+.sl-row{grid-column:1 / -1;display:grid;grid-template-columns:2fr 1fr 1fr;gap:var(--cols);margin-top:clamp(28px,2.8vw,40px)}
+.sl-row figure{margin:0}
+.sl-row img{display:block;width:100%;height:auto;box-shadow:0 0 0 1px rgb(24 22 19 / .12)}
+.sl-row figcaption{margin-top:8px;font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--stone)}
+@media (max-width:760px){ .sl-row{grid-template-columns:1fr 1fr} .sl-row figure:first-child{grid-column:1 / -1} }
 .takes{margin-top:clamp(48px,5vw,72px)}
 .takes-text{grid-column:1 / span 5}
 .takes-stage{grid-column:6 / span 7}
@@ -687,17 +697,18 @@ html:not(.js) .grow,.ps-duo .big .grow,.ps-duo .big .film .pp,.ps-duo .big .film
   <i class="grain" aria-hidden="true"></i>
 
   <section class="intro wrap grid" id="inhalt" tabindex="-1" aria-label="Über mich">
-    <p class="avail"><i aria-hidden="true"></i>Student in Wien · offen für eine Teilzeitstelle im Studio (bis 20&nbsp;Std./Woche)</p>
+    <p class="avail"><i aria-hidden="true"></i>Student in Wien · offen für eine Teilzeitstelle im Studio (bis 20&nbsp;Std./Woche) oder Projektarbeit</p>
     <figure class="me">
       <img src="img/efe.webp" srcset="img/p4/efe-440.webp 440w, img/efe.webp 880w" sizes="(max-width:760px) 96px, (max-width:1000px) 25vw, 196px" width="880" height="1100" fetchpriority="low" decoding="async" alt="Porträt von Efe Seyhan vor einer hölzernen Tür">
     </figure>
     <div class="intro-text">
       <p class="eyebrow">Webdesign und Creative Development</p>
-      <p class="status">Das ist mein persönliches Portfolio mit Arbeitsproben. Ich freue mich auch über den Austausch mit Studios.</p>
+      <p class="status">Ich entwerfe interaktive Websites und baue sie selbst, von der ersten Idee bis zum fertigen Code: 3D-Szenen, Bewegung, kleine Werkzeuge und Spiele.</p>
       <ul class="facts">
         <li><span>Ort</span><b>Wien</b></li>
         <li><span>Sprachen</span><b>DE · EN · RU</b></li>
         <li><span>Werkzeuge</span><b>JS · WebGL · Blender · Rust</b></li>
+        <li><span>Mehr</span><b><a href="cv/Efe-Seyhan-Lebenslauf-DE.pdf">Lebenslauf (PDF)</a> · <a href="https://github.com/omgisgithub">GitHub</a></b></li>
       </ul>
     </div>
   </section>
@@ -706,7 +717,7 @@ html:not(.js) .grow,.ps-duo .big .grow,.ps-duo .big .film .pp,.ps-duo .big .film
     <div class="wrap">
       <div class="work-head">
         <h2 id="arbeiten-h">Arbeiten</h2>
-        <p class="lead">Drei Websites, entworfen und gebaut von mir. Die Filme zeigen die echten Seiten, aufgenommen im Browser.</p>
+        <p class="lead">Drei Websites und ein Spiel, entworfen und gebaut von mir. Die Filme zeigen die echten Seiten, aufgenommen im Browser.</p>
       </div>
     </div>
 
@@ -878,6 +889,32 @@ html:not(.js) .grow,.ps-duo .big .grow,.ps-duo .big .film .pp,.ps-duo .big .film
       </div>
     </article>
     <div class="raster out" aria-hidden="true"><i style="--t:4"></i><i style="--t:3.5"></i><i style="--t:3.1"></i><i style="--t:2.7"></i><i style="--t:2.3"></i><i style="--t:1.9"></i><i style="--t:1.5"></i><i style="--t:1.1"></i><i style="--t:0.8"></i><i style="--t:0.5"></i></div>
+
+    <article class="case wrap sl" id="slopoly" aria-labelledby="slopoly-h">
+      <div class="case-head grid">
+        <div>
+          <h3 id="slopoly-h">SLOPOLY</h3>
+          <p class="kind">Eigenes Projekt, 2026 · Spieldesign, Code und Ton</p>
+        </div>
+        <div>
+          <p class="case-line">Ein Parodie-Brettspiel über die KI-Blase: Labs kaufen, GPUs bauen, AGI ausrufen. Bei 100&nbsp;% platzt die Blase und der VC-Winter beginnt. Allein gegen drei Bots oder zu zweit bis zu sechst, jeder im eigenen Browser.</p>
+          <p class="links"><a class="more" href="https://slopoly.efe.works">Spielen: slopoly.efe.works</a></p>
+        </div>
+      </div>
+      <div class="film">
+        <img src="img/p4/slopoly-board-1600.webp" srcset="img/p4/slopoly-board-960.webp 960w, img/p4/slopoly-board-1600.webp 1600w, img/p4/slopoly-board-2400.webp 2400w" sizes="(max-width:760px) 100vw, 1200px" width="1600" height="1000" loading="lazy" decoding="async" alt="Das SLOPOLY-Brett mitten im Spiel: vierzig Felder am Rand mit KI-Firmen als Grundstücken, in der Mitte Cap Table und Spielverlauf, rechts ein blaues Feld mit dem HYPE-Stapel und der Blase bei 25&nbsp;%">
+        <a class="go" href="https://slopoly.efe.works" tabindex="-1" aria-hidden="true"><span>Spiel öffnen ↗</span></a>
+      </div>
+      <div class="case-text grid">
+        <p class="about">Jedes Feld, jede Karte und jeder Satz der Bots ist für das Spiel geschrieben. Am Ende steht ein Exit Memo, ein Bild im Format 4:5 mit Platz, Gründertyp und dem schlechtesten Zug.</p>
+        <p class="note">Die Spiellogik ist reines TypeScript ohne Framework, die Räume laufen auf Cloudflare Durable Objects. Die Geräusche sind mit ElevenLabs erzeugt.</p>
+        <div class="sl-row">
+          <figure><img src="img/p4/slopoly-winter-960.webp" srcset="img/p4/slopoly-winter-960.webp 960w, img/p4/slopoly-winter-1440.webp 1440w" sizes="(max-width:760px) 100vw, 600px" width="960" height="600" loading="lazy" decoding="async" alt="Das Brett nach dem Platzen der Blase, in Grautönen, mit dem Winterzähler W01"><figcaption>Die Blase ist geplatzt: im VC-Winter verliert das Brett seine Farbe</figcaption></figure>
+          <figure><img src="img/p4/slopoly-phone-480.webp" srcset="img/p4/slopoly-phone-480.webp 480w, img/p4/slopoly-phone-720.webp 720w" sizes="(max-width:760px) 50vw, 300px" width="480" height="600" loading="lazy" decoding="async" alt="SLOPOLY auf dem Handy: oben Blase und Runway, darunter Schlagzeile und Spieler"><figcaption>Auf dem Handy wird das Brett zur Liste</figcaption></figure>
+          <figure><img src="img/p4/slopoly-memo-480.webp" srcset="img/p4/slopoly-memo-480.webp 480w, img/p4/slopoly-memo-720.webp 720w" sizes="(max-width:760px) 50vw, 300px" width="480" height="600" loading="lazy" decoding="async" alt="Ein Exit Memo: Endstand, Gründertyp und eine kleine Karte des Bretts"><figcaption>Das Exit Memo, ein Bild zum Teilen</figcaption></figure>
+        </div>
+      </div>
+    </article>
   </section>
 
   <section class="bau wrap grid" id="technik" aria-labelledby="bau-h">
@@ -937,7 +974,7 @@ html:not(.js) .grow,.ps-duo .big .grow,.ps-duo .big .film .pp,.ps-duo .big .film
 
 <footer class="foot" id="foot">
     <div class="wrap">
-      <p>Efe Seyhan, Wien · Persönliches Portfolio und Arbeitsproben<br><a href="mailto:hallo@efe.works">hallo@efe.works</a> · <a href="impressum.html">Impressum</a></p>
+      <p>Efe Seyhan, Wien · Persönliches Portfolio und Arbeitsproben<br><a href="mailto:hallo@efe.works">hallo@efe.works</a> · <a href="cv/Efe-Seyhan-Lebenslauf-DE.pdf">Lebenslauf (PDF)</a> · <a href="https://github.com/omgisgithub">GitHub</a> · <a href="impressum.html">Impressum</a></p>
       <p class="credit"><button class="calm-text" type="button" data-calm>Wolken anhalten</button> Bildnachweis: Bernardo Bellotto, Wien, vom Belvedere aus gesehen, um 1760, KHM Wien, gemeinfrei. Wolken: „Wolken über Hof (Saale)“ von PantheraLeo1359531, Wikimedia Commons, CC BY 4.0, neu gemalt.</p>
     </div>
 </footer>
