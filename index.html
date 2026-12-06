@@ -99,7 +99,7 @@ h1,h2,h3,h4{margin:0;font-family:var(--serif);font-weight:300;font-optical-sizin
 .js .ink{background:#000;mix-blend-mode:screen}
 html:not(.js) .hero{background:linear-gradient(#3d6590,#7f9fbe 62%,#EFEAE0)}
 html:not(.js) .l-sky{background:linear-gradient(#3d6590,#8fa9c4)}
-html:not(.js) .varnish,html:not(.js) [data-calm],html:not(.js) .pp,html:not(.js) #bautoggle,html:not(.js) .scrub,html:not(.js) .chapters{display:none}
+html:not(.js) .varnish,html:not(.js) [data-calm],html:not(.js) .pp,html:not(.js) #bautoggle,html:not(.js) .scrub,html:not(.js) .chapters,html:not(.js) .sl-play,html:not(.js) .sl-tabs,html:not(.js) .sl-loading{display:none}
 .ink .mask{mix-blend-mode:multiply;pointer-events:none}
 .hero .ink .mask{opacity:.7}
 @media (max-width:760px){ .hero .ink .mask,.land .lk .mask{opacity:.74} }            /* inside a cloud a letter keeps a fifth of its light, so a word is never wholly gone */
@@ -433,14 +433,57 @@ h3{font-size:clamp(32px,3.2vw,46px);line-height:1.04;color:var(--ink);font-weigh
 .dirs-row img{width:100%;height:auto;aspect-ratio:3/2;object-fit:cover;object-position:50% 0;box-shadow:0 0 0 1px rgb(24 22 19 / .12);filter:saturate(.85)}
 .dirs-row figcaption{margin-top:8px;font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--stone)}
 .dirs>figcaption{margin-top:10px;font-size:15px;color:var(--ink)}
-/* SLOPOLY: stills instead of a film; three pictures of one height (16:10, 4:5, 4:5) */
+/* SLOPOLY: compact two-column showcase with view tabs and click-to-play live embed */
 .film>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-.sl{padding-top:clamp(40px,5vw,80px)}
-.sl-row{grid-column:1 / -1;display:grid;grid-template-columns:2fr 1fr 1fr;gap:var(--cols);margin-top:clamp(28px,2.8vw,40px)}
-.sl-row figure{margin:0}
-.sl-row img{display:block;width:100%;height:auto;box-shadow:0 0 0 1px rgb(24 22 19 / .12)}
-.sl-row figcaption{margin-top:8px;font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--stone)}
-@media (max-width:760px){ .sl-row{grid-template-columns:1fr 1fr} .sl-row figure:first-child{grid-column:1 / -1} }
+.sl{margin-top:0;padding-top:clamp(44px,5vw,76px)}
+.sl-grid{align-items:start;row-gap:20px}
+.sl-copy{grid-column:1 / span 4;display:flex;flex-direction:column;gap:14px}
+.sl-copy h3{font-size:clamp(34px,3.2vw,46px);line-height:1}
+.sl-lead{font:330 clamp(19px,1.5vw,22px)/1.34 var(--serif);letter-spacing:-.01em;color:var(--ink);text-wrap:pretty}
+.sl-note{padding-top:12px;border-top:1px solid var(--line);font-size:14px;line-height:1.5;color:var(--stone)}
+.sl-links{margin-top:2px}
+.sl-links .more{margin-top:0}
+.sl-media{grid-column:5 / span 8}
+.sl-stage{position:relative;aspect-ratio:16/10;overflow:hidden;background:#141311;box-shadow:0 0 0 1px rgb(24 22 19 / .12),0 34px 70px -40px rgb(40 30 15 / .5);cursor:pointer}
+.sl-view{position:absolute;inset:0;width:100%;height:100%}
+.sl-view[hidden]{display:none}
+.sl-view img{width:100%;height:100%;object-fit:cover}
+.sl-view.sl-duo{display:grid;grid-template-columns:1fr 1fr;gap:14px;padding:14px;background:#141311}
+.sl-view.sl-duo[hidden]{display:none}
+.sl-view.sl-duo img{object-fit:contain}
+.sl-stage iframe{position:absolute;inset:0;z-index:3;width:100%;height:100%;border:0;background:#141311;opacity:0;transition:opacity .3s}
+.sl-stage.live iframe{opacity:1}
+.sl-play{position:absolute;z-index:2;left:14px;bottom:14px;display:inline-flex;align-items:center;gap:10px;height:44px;padding:0 18px 0 15px;border:0;border-radius:999px;
+  background:rgb(24 22 19 / .84);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);box-shadow:inset 0 0 0 1px rgb(251 249 244 / .28),0 10px 26px -8px rgb(0 0 0 / .45);color:#FBF9F4;font:500 14px/1 var(--sans);cursor:pointer;transition:background .2s}
+.sl-play::before{content:"";width:0;height:0;border-style:solid;border-width:6px 0 6px 10px;border-color:transparent transparent transparent currentColor}
+.sl-stage:hover .sl-play,.sl-play:focus-visible{background:var(--blue)}
+.sl-play:focus-visible{outline-color:#FBF9F4}
+.sl-loading{position:absolute;z-index:2;left:14px;bottom:14px;display:none;align-items:center;height:44px;padding:0 16px;border-radius:999px;
+  background:rgb(24 22 19 / .84);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);box-shadow:inset 0 0 0 1px rgb(251 249 244 / .22);color:#FBF9F4;font:500 14px/1 var(--sans)}
+.sl-stage.playing{cursor:default}
+.sl-stage.playing .sl-play{display:none}
+.sl-stage.playing:not(.live) .sl-loading{display:inline-flex}
+.sl-tabs{display:flex;border-bottom:1px solid var(--line)}
+.sl-tabs[hidden]{display:none}
+.sl-tabs button{position:relative;flex:none;height:42px;padding:0 16px;border:0;border-left:1px solid var(--line);background:none;font:400 14px/42px var(--sans);color:var(--stone);cursor:pointer;transition:color .2s}
+.sl-tabs button:first-child{border-left:0;padding-left:0}
+.sl-tabs button:hover,.sl-tabs button[aria-selected="true"]{color:var(--ink)}
+.sl-tabs button[aria-selected="true"]::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:2px;background:var(--blue)}
+.sl-tabs button:focus-visible{outline-offset:-2px}
+.sl-cap{margin-top:10px;min-height:1.5em;font-size:14px;line-height:1.45;color:var(--stone);text-wrap:pretty}
+.sl-cap[hidden]{display:none}
+.sl-bar{display:flex;align-items:center;justify-content:space-between;gap:8px 24px;min-height:48px;margin-top:8px;flex-wrap:wrap}
+.sl-bar[hidden]{display:none}
+.sl-hint{font-size:14px;color:var(--stone)}
+.sl-bar-actions{display:flex;align-items:center;gap:20px}
+.sl-bar .more{display:inline-flex;align-items:center;height:44px;margin-top:0;padding:0;border-bottom:0;font-size:15px;text-decoration:underline;text-decoration-color:rgb(31 63 110 / .35);text-underline-offset:5px}
+.sl-bar .more:hover{text-decoration-color:var(--blue)}
+.sl-grid.playing .sl-copy{grid-column:1 / -1;flex-direction:row;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:6px 24px}
+.sl-grid.playing .sl-title{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 18px}
+.sl-grid.playing .sl-title .kind{margin-top:0}
+.sl-grid.playing .sl-lead,.sl-grid.playing .sl-note,.sl-grid.playing .sl-links{display:none}
+.sl-grid.playing .sl-media{grid-column:1 / -1;justify-self:center;width:min(100%,calc((100vh - var(--head) - 116px) * 1408 / 904));width:min(100%,calc((100svh - var(--head) - 116px) * 1408 / 904))}
+.sl-grid.playing .sl-stage{aspect-ratio:1408/904}
 .takes{margin-top:clamp(48px,5vw,72px)}
 .takes-text{grid-column:1 / span 5}
 .takes-stage{grid-column:6 / span 7}
@@ -573,6 +616,7 @@ html:not(.js) .grow,.ps-duo .big .grow,.ps-duo .big .film .pp,.ps-duo .big .film
   .aq-main>.film{grid-column:1 / -1;grid-row:1}
   .aq-text{grid-column:1 / -1;grid-row:2}
   .aq-how{margin-top:6px;padding-top:0}
+  .sl-copy,.sl-media{grid-column:1 / -1}
   .world{margin:clamp(40px,8vw,72px) auto 0}
   .explain,.world,.takes-text,.takes-stage{grid-column:1 / -1}
   .case-head>div:first-child,.case-head>div:last-child{grid-column:1 / -1}
@@ -625,6 +669,18 @@ html:not(.js) .grow,.ps-duo .big .grow,.ps-duo .big .film .pp,.ps-duo .big .film
   .raster{margin-top:72px}
   .room-dark .title{font-size:clamp(52px,15vw,72px)}
   .app .demo{left:8px;bottom:8px}
+  .sl-grid,.sl-copy{display:contents}
+  .sl-title{order:0;margin-bottom:14px}
+  .sl-media{order:1}
+  .sl-lead{order:2;margin-top:16px}
+  .sl-note{order:3;margin-top:12px}
+  .sl-links{order:4;margin-top:10px}
+  .sl-grid.playing .sl-media{width:100%}
+  .sl-grid.playing .sl-stage{aspect-ratio:auto;height:min(74svh,600px);width:calc(100% + var(--gutter) * 2);margin:0 calc(var(--gutter) * -1);box-shadow:0 1px 0 rgb(24 22 19 / .12),0 -1px 0 rgb(24 22 19 / .12)}
+  .sl-play,.sl-loading{left:10px;bottom:10px;height:40px;padding:0 15px 0 13px;font-size:13px}
+  .sl-tabs button{padding:0 12px}
+  .sl-tabs button:first-child{padding-left:0}
+  .sl-bar .dclose{order:0;width:auto}
   .explain h2{font-size:clamp(32px,8.6vw,40px)}
   .legend li{grid-template-columns:28px 1fr}
   .legend span{grid-column:2}
@@ -891,27 +947,45 @@ html:not(.js) .grow,.ps-duo .big .grow,.ps-duo .big .film .pp,.ps-duo .big .film
     <div class="raster out" aria-hidden="true"><i style="--t:4"></i><i style="--t:3.5"></i><i style="--t:3.1"></i><i style="--t:2.7"></i><i style="--t:2.3"></i><i style="--t:1.9"></i><i style="--t:1.5"></i><i style="--t:1.1"></i><i style="--t:0.8"></i><i style="--t:0.5"></i></div>
 
     <article class="case wrap sl" id="slopoly" aria-labelledby="slopoly-h">
-      <div class="case-head grid">
-        <div>
-          <h3 id="slopoly-h">SLOPOLY</h3>
-          <p class="kind">Eigenes Projekt, 2026 · Spieldesign, Code und Ton</p>
+      <div class="sl-grid grid" id="sl-grid">
+        <div class="sl-copy">
+          <div class="sl-title">
+            <h3 id="slopoly-h">SLOPOLY</h3>
+            <p class="kind">Eigenes Projekt, 2026 · Spieldesign, Code und Ton</p>
+          </div>
+          <p class="sl-lead">Ein Parodie-Brettspiel über die KI-Blase: Labs kaufen, GPUs bauen, AGI ausrufen. Bei 100&nbsp;% platzt die Blase und der VC-Winter beginnt. Allein gegen drei Bots oder im Raum zu zweit bis zu sechst.</p>
+          <p class="sl-note">Die Spiellogik ist reines TypeScript ohne Framework, Räume laufen auf Cloudflare Durable Objects, die Geräusche kommen aus ElevenLabs. Jedes Feld, jede Karte und jeder Bot-Satz ist selbst geschrieben.</p>
+          <p class="sl-links"><a class="more" href="https://slopoly.efe.works" target="_blank" rel="noopener">slopoly.efe.works</a></p>
         </div>
-        <div>
-          <p class="case-line">Ein Parodie-Brettspiel über die KI-Blase: Labs kaufen, GPUs bauen, AGI ausrufen. Bei 100&nbsp;% platzt die Blase und der VC-Winter beginnt. Allein gegen drei Bots oder zu zweit bis zu sechst, jeder im eigenen Browser.</p>
-          <p class="links"><a class="more" href="https://slopoly.efe.works">Spielen: slopoly.efe.works</a></p>
-        </div>
-      </div>
-      <div class="film">
-        <img src="img/p4/slopoly-board-1600.webp" srcset="img/p4/slopoly-board-960.webp 960w, img/p4/slopoly-board-1600.webp 1600w, img/p4/slopoly-board-2400.webp 2400w" sizes="(max-width:760px) 100vw, 1200px" width="1600" height="1000" loading="lazy" decoding="async" alt="Das SLOPOLY-Brett mitten im Spiel: vierzig Felder am Rand mit KI-Firmen als Grundstücken, in der Mitte Cap Table und Spielverlauf, rechts ein blaues Feld mit dem HYPE-Stapel und der Blase bei 25&nbsp;%">
-        <a class="go" href="https://slopoly.efe.works" tabindex="-1" aria-hidden="true"><span>Spiel öffnen ↗</span></a>
-      </div>
-      <div class="case-text grid">
-        <p class="about">Jedes Feld, jede Karte und jeder Satz der Bots ist für das Spiel geschrieben. Am Ende steht ein Exit Memo, ein Bild im Format 4:5 mit Platz, Gründertyp und dem schlechtesten Zug.</p>
-        <p class="note">Die Spiellogik ist reines TypeScript ohne Framework, die Räume laufen auf Cloudflare Durable Objects. Die Geräusche sind mit ElevenLabs erzeugt.</p>
-        <div class="sl-row">
-          <figure><img src="img/p4/slopoly-winter-960.webp" srcset="img/p4/slopoly-winter-960.webp 960w, img/p4/slopoly-winter-1440.webp 1440w" sizes="(max-width:760px) 100vw, 600px" width="960" height="600" loading="lazy" decoding="async" alt="Das Brett nach dem Platzen der Blase, in Grautönen, mit dem Winterzähler W01"><figcaption>Die Blase ist geplatzt: im VC-Winter verliert das Brett seine Farbe</figcaption></figure>
-          <figure><img src="img/p4/slopoly-phone-480.webp" srcset="img/p4/slopoly-phone-480.webp 480w, img/p4/slopoly-phone-720.webp 720w" sizes="(max-width:760px) 50vw, 300px" width="480" height="600" loading="lazy" decoding="async" alt="SLOPOLY auf dem Handy: oben Blase und Runway, darunter Schlagzeile und Spieler"><figcaption>Auf dem Handy wird das Brett zur Liste</figcaption></figure>
-          <figure><img src="img/p4/slopoly-memo-480.webp" srcset="img/p4/slopoly-memo-480.webp 480w, img/p4/slopoly-memo-720.webp 720w" sizes="(max-width:760px) 50vw, 300px" width="480" height="600" loading="lazy" decoding="async" alt="Ein Exit Memo: Endstand, Gründertyp und eine kleine Karte des Bretts"><figcaption>Das Exit Memo, ein Bild zum Teilen</figcaption></figure>
+        <div class="sl-media" id="sl-media">
+          <div class="sl-stage" id="sl-stage" data-src="https://slopoly.efe.works/?intro=0" data-title="SLOPOLY — spielbares Brettspiel über die KI-Blase">
+            <div class="sl-view" data-sl-view="0">
+              <img src="img/p4/slopoly-board-1600.webp" srcset="img/p4/slopoly-board-960.webp 960w, img/p4/slopoly-board-1600.webp 1600w, img/p4/slopoly-board-2400.webp 2400w" sizes="(max-width:1000px) 100vw, 800px" width="1600" height="1000" loading="lazy" decoding="async" alt="Das SLOPOLY-Brett mitten im Spiel: vierzig Felder am Rand mit KI-Firmen als Grundstücken, in der Mitte Cap Table und Spielverlauf, rechts ein blaues Feld mit dem HYPE-Stapel und der Blase bei 25&nbsp;%">
+            </div>
+            <div class="sl-view" data-sl-view="1" hidden>
+              <img src="img/p4/slopoly-winter-960.webp" srcset="img/p4/slopoly-winter-960.webp 960w, img/p4/slopoly-winter-1440.webp 1440w" sizes="(max-width:1000px) 100vw, 800px" width="960" height="600" loading="lazy" decoding="async" alt="Das Brett nach dem Platzen der Blase, in Grautönen, mit dem Winterzähler W01">
+            </div>
+            <div class="sl-view sl-duo" data-sl-view="2" hidden>
+              <img src="img/p4/slopoly-phone-480.webp" srcset="img/p4/slopoly-phone-480.webp 480w, img/p4/slopoly-phone-720.webp 720w" sizes="(max-width:1000px) 50vw, 400px" width="480" height="600" loading="lazy" decoding="async" alt="SLOPOLY auf dem Handy: oben Blase und Runway, darunter Schlagzeile und Spieler">
+              <img src="img/p4/slopoly-memo-480.webp" srcset="img/p4/slopoly-memo-480.webp 480w, img/p4/slopoly-memo-720.webp 720w" sizes="(max-width:1000px) 50vw, 400px" width="480" height="600" loading="lazy" decoding="async" alt="Ein Exit Memo: Endstand, Gründertyp und eine kleine Karte des Bretts">
+            </div>
+            <button class="sl-play" type="button" id="sl-play">Hier spielen</button>
+            <span class="sl-loading" aria-hidden="true">Spiel wird geladen …</span>
+            <noscript><a class="go" href="https://slopoly.efe.works"><span>Spiel öffnen ↗</span></a></noscript>
+          </div>
+          <div class="sl-tabs" id="sl-tabs" role="tablist" aria-label="Ansichten von SLOPOLY">
+            <button type="button" role="tab" aria-selected="true" data-v="0" data-cap="Vierzig KI-Firmen am Rand, Cap Table und Verlauf in der Mitte, daneben die Blase auf dem Weg zu 100 %.">Brett</button>
+            <button type="button" role="tab" aria-selected="false" data-v="1" data-cap="Bei 100 % platzt die Blase: das Brett verliert seine Farbe und der VC-Winter beginnt.">VC-Winter</button>
+            <button type="button" role="tab" aria-selected="false" data-v="2" data-cap="Auf dem Handy wird das Brett zur Liste; am Ende steht ein Exit Memo im Format 4:5 zum Teilen.">Handy &amp; Exit Memo</button>
+          </div>
+          <p class="sl-cap" id="sl-cap">Vierzig KI-Firmen am Rand, Cap Table und Verlauf in der Mitte, daneben die Blase auf dem Weg zu 100&nbsp;%.</p>
+          <div class="sl-bar" id="sl-bar" hidden>
+            <span class="sl-hint">Echtes Spiel · allein gegen drei Bots oder im eigenen Raum</span>
+            <span class="sl-bar-actions">
+              <a class="more" href="https://slopoly.efe.works" target="_blank" rel="noopener">In neuem Tab öffnen</a>
+              <button class="dclose" type="button" id="sl-close">Spiel schließen</button>
+            </span>
+          </div>
         </div>
       </div>
     </article>
@@ -1495,6 +1569,76 @@ function solo(v){var c=solo.cur;if(c&&c!==v&&!c.paused)c.pause();solo.cur=v;}
       var f=P.triggers.filter(function(t){return t&&t.offsetParent;})[0];if(f)f.focus({preventScroll:true});busy=false;
     });
   }
+})();
+</script>
+<script>
+// SLOPOLY: switch preview views in place, and mount the live game only when asked (expanding to full column width like Pitchside)
+(function(){
+  var grid=document.getElementById('sl-grid'),stage=document.getElementById('sl-stage'),play=document.getElementById('sl-play');
+  var tabs=document.getElementById('sl-tabs'),cap=document.getElementById('sl-cap'),bar=document.getElementById('sl-bar'),close=document.getElementById('sl-close');
+  var head=document.getElementById('top');
+  if(!grid||!stage||!play)return;
+  var views=[].slice.call(stage.querySelectorAll('[data-sl-view]'));
+  var btns=tabs?[].slice.call(tabs.querySelectorAll('button')):[];
+  var frame=null,still=function(){return matchMedia('(prefers-reduced-motion: reduce)').matches||!stage.animate;};
+  function pick(idx){
+    views.forEach(function(v,i){v.hidden=i!==idx;});
+    btns.forEach(function(b,i){b.setAttribute('aria-selected',i===idx?'true':'false');});
+    if(cap&&btns[idx])cap.textContent=btns[idx].dataset.cap;
+  }
+  btns.forEach(function(b,i){b.addEventListener('click',function(){pick(i);});});
+  function flip(change,after){
+    if(still()){change();if(after)after();return;}
+    var r0=stage.getBoundingClientRect();
+    change();
+    if(after)after();
+    var r1=stage.getBoundingClientRect();
+    if(!r0.width||!r1.width)return;
+    stage.animate([
+      {transformOrigin:'0 0',transform:'translate('+(r0.left-r1.left)+'px,'+(r0.top-r1.top)+'px) scale('+(r0.width/r1.width)+','+(r0.height/r1.height)+')'},
+      {transformOrigin:'0 0',transform:'none'}
+    ],{duration:520,easing:'cubic-bezier(.65,0,.25,1)'});
+  }
+  function openGame(){
+    if(frame)return;
+    if(window.solo)solo(null);
+    flip(function(){
+      grid.classList.add('playing');
+      stage.classList.add('playing');
+      if(tabs)tabs.hidden=true;
+      if(cap)cap.hidden=true;
+      if(bar)bar.hidden=false;
+    },function(){
+      var r=stage.getBoundingClientRect(),b=bar?bar.getBoundingClientRect():r,h=head?head.offsetHeight:64;
+      if(r.top<h+12||b.bottom>innerHeight)scrollTo({top:scrollY+r.top-h-14,behavior:still()?'auto':'smooth'});
+    });
+    frame=document.createElement('iframe');
+    frame.src=stage.dataset.src;
+    frame.title=stage.dataset.title||'SLOPOLY';
+    frame.allow='fullscreen; clipboard-write';
+    frame.addEventListener('load',function(){if(frame)stage.classList.add('live');},{once:true});
+    stage.appendChild(frame);
+    if(close)close.focus({preventScroll:true});
+  }
+  function closeGame(){
+    if(!frame)return;
+    frame.remove();frame=null;
+    flip(function(){
+      stage.classList.remove('playing','live');
+      grid.classList.remove('playing');
+      if(tabs)tabs.hidden=false;
+      if(cap)cap.hidden=false;
+      if(bar)bar.hidden=true;
+    },function(){
+      var r=stage.getBoundingClientRect(),h=head?head.offsetHeight:64;
+      if(r.top<h)scrollTo({top:scrollY+r.top-h-20});
+    });
+    play.focus({preventScroll:true});
+  }
+  play.addEventListener('click',function(e){e.stopPropagation();openGame();});
+  stage.addEventListener('click',function(){if(!frame)openGame();});
+  if(close)close.addEventListener('click',closeGame);
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'&&frame)closeGame();});
 })();
 </script>
 </body>
