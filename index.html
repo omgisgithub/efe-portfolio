@@ -1,1645 +1,330 @@
-<!doctype html>
-<html lang="de">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Efe Seyhan — Portfolio, Wien</title>
-<meta name="description" content="Persönliches Portfolio von Efe Seyhan, Wien: Websites, die ich entworfen und selbst gebaut habe.">
-<meta name="theme-color" content="#EFEAE0">
-<link rel="icon" href="img/favicon.svg" type="image/svg+xml">
-<meta property="og:type" content="website">
-<meta property="og:locale" content="de_AT">
-<meta property="og:url" content="https://www.efe.works/">
-<link rel="canonical" href="https://www.efe.works/">
-<meta property="og:title" content="Efe Seyhan — Portfolio, Wien">
-<meta property="og:description" content="Persönliches Portfolio von Efe Seyhan, Wien: Websites, die ich entworfen und selbst gebaut habe.">
-<meta property="og:image" content="https://www.efe.works/img/og.jpg">
-<meta property="og:image:width" content="1200">
-<meta property="og:image:height" content="630">
-<meta name="twitter:card" content="summary_large_image">
-<noscript><style>.film .go{z-index:3;display:block}</style></noscript>
-<link rel="alternate" hreflang="de" href="https://www.efe.works/">
-<link rel="alternate" hreflang="en" href="https://www.efe.works/en/">
-<link rel="preload" as="font" type="font/woff2" href="fonts/newsreader-normal-300-500.woff2" crossorigin>
-<link rel="preload" as="image" href="img/himmel/gemalt2-poster.jpg">
-<script>
-/* ?t=<s>: the clouds stand still at that second of the loop (for screenshots) */
-(function(){
-  var d=document.documentElement,t=parseFloat(new URLSearchParams(location.search).get('t'));
-  d.classList.add('js');
-  window.KLAR={par:0,t:t>=0?t:null};
+<!doctype html><html lang="de" data-base=""><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Efe Seyhan — Portfolio, Wien</title><meta name="description" content="Persönliches Portfolio von Efe Seyhan, Wien: Websites, die ich entworfen und selbst gebaut habe."><meta name="theme-color" content="#EFEAE0"><link rel="icon" href="img/favicon.svg" type="image/svg+xml"><meta property="og:type" content="website"><meta property="og:locale" content="de_AT"><meta property="og:url" content="https://www.efe.works/"><link rel="canonical" href="https://www.efe.works/"><meta property="og:title" content="Efe Seyhan — Portfolio, Wien"><meta property="og:description" content="Persönliches Portfolio von Efe Seyhan, Wien: Websites, die ich entworfen und selbst gebaut habe."><meta property="og:image" content="https://www.efe.works/img/og.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image"><noscript><style>.film .go{z-index:3;display:block}</style></noscript><link rel="alternate" hreflang="de" href="https://www.efe.works/"><link rel="alternate" hreflang="en" href="https://www.efe.works/en/"><link rel="preload" as="font" type="font/woff2" href="fonts/opt/newsreader-normal-opt.2462776a.woff2" crossorigin><link rel="preload" as="font" type="font/woff2" href="fonts/opt/schibsted-grotesk-opt.44fe0581.woff2" crossorigin><link rel="preload" as="image" imagesrcset="img/himmel/opt/sky-still-960.d3e4549d.webp 960w, img/himmel/opt/sky-still-1280.242076fe.webp 1280w, img/himmel/opt/sky-still-1920.3bd753b4.webp 1920w, img/himmel/opt/sky-still-2560.7816ceee.webp 2560w" imagesizes="100vw" fetchpriority="high"><script>(function(){
+var d=document.documentElement,t=parseFloat(new URLSearchParams(location.search).get('t'));
+d.classList.add('js');
+window.KLAR={par:0,t:t>=0?t:null};
 })();
-</script>
-<style>
-/* the two typefaces are served from this site (latin subset), so no visitor's address goes to a font service */
-@font-face{font-family:'Newsreader';font-style:italic;font-weight:300 500;font-display:swap;src:url(fonts/newsreader-italic-300-500.woff2) format('woff2');unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD}
-@font-face{font-family:'Newsreader';font-style:normal;font-weight:300 500;font-display:swap;src:url(fonts/newsreader-normal-300-500.woff2) format('woff2');unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD}
-@font-face{font-family:'Schibsted Grotesk';font-style:normal;font-weight:400 500;font-display:swap;src:url(fonts/schibsted-grotesk-400-500.woff2) format('woff2');unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD}
-/* One daylight painting: Bernardo Bellotto, "Wien, vom Belvedere aus gesehen" (1760).
-   The page starts high in its sky, goes down through the clouds into the warm canvas, past the work, and lands on the city. */
-:root{
-  --canvas:#EFEAE0;        /* the warm horizon of the painting: the ground of the whole middle */
-  --ink:#181613;
-  --stone:#6B645A;
-  --line:#D8D0C3;
-  --blue:#1F3F6E;          /* the one blue, from Bellotto's sky: links, focus, progress */
-  --ground:#24201C;        /* the dark foreground at the bottom edge of the painting */
-  --serif:"Newsreader","Iowan Old Style",Georgia,serif;
-  --sans:"Schibsted Grotesk","Helvetica Neue",Arial,sans-serif;
-  --wrap:1280px;
-  --gutter:clamp(20px,3.6vw,48px);
-  --cols:clamp(16px,2vw,28px);
-  --head:64px;
-}
-*{box-sizing:border-box}
-html{-webkit-text-size-adjust:100%;scrollbar-width:none;background:var(--canvas)}
-html::-webkit-scrollbar,body::-webkit-scrollbar{display:none}
-html,body{overflow-x:clip}
-body{margin:0;background:var(--canvas);color:var(--ink);font:400 17px/1.55 var(--sans);-webkit-font-smoothing:antialiased}
-img,canvas,video{display:block;max-width:100%}
-a{color:inherit}
-p{margin:0}
-h1,h2,h3,h4{margin:0;font-family:var(--serif);font-weight:300;font-optical-sizing:auto;letter-spacing:-.03em;text-wrap:balance}
-:focus-visible{outline:2px solid var(--blue);outline-offset:3px}
-.wrap{max-width:var(--wrap);margin:0 auto;padding:0 var(--gutter)}
-.grid{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:var(--cols)}
-.skip{position:fixed;left:12px;top:-60px;z-index:40;padding:10px 16px;background:var(--ink);color:var(--canvas);text-decoration:none;font-size:15px}
-.skip:focus{top:12px}
-.eyebrow{font-size:13px;letter-spacing:.06em;text-transform:uppercase;color:var(--stone)}
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:14px;height:52px;padding:0 26px;border:0;background:var(--blue);color:#FAF7F0;font:500 16px/1 var(--sans);text-decoration:none;white-space:nowrap;cursor:pointer;transition:background-color .15s}
-.btn:hover,.btn:focus-visible{background:#172F55}      /* a deeper shade of the same blue; nothing moves */
-.btn::after{content:"";width:18px;height:1px;background:currentColor}
-.more{display:inline-block;margin-top:14px;font-size:15px;color:var(--blue);text-decoration:none;border-bottom:1px solid rgb(31 63 110 / .35);padding-bottom:2px;transition:border-color .2s}
-.more:hover{border-color:var(--blue)}
-#skysrc{position:fixed;left:0;top:0;width:2px;height:2px;opacity:0;pointer-events:none}
-
-/* ---------- the header: light letters over the sky, a pane of the canvas over everything else ---------- */
-.top{position:fixed;z-index:30;left:0;right:0;top:0;height:var(--head);color:#FBF9F4;transition:background-color .3s,box-shadow .3s,color .3s}
-.top::before{content:"";position:absolute;inset:0 0 -56px;background:linear-gradient(rgb(18 30 48 / .64),rgb(18 30 48 / .34) 48%,transparent);pointer-events:none;transition:opacity .3s;clip-path:inset(0 0 var(--cut,0px) 0)}      /* the shade over the sky is cut at the hero's edge, it never falls on the paper */
-.top .wrap{position:relative;height:100%;display:flex;justify-content:space-between;align-items:center;gap:16px}
-.top a{text-decoration:none;color:inherit}
-.top:not(.solid) a{text-shadow:0 1px 3px rgb(14 24 40 / .56),0 2px 14px rgb(14 24 40 / .48)}
-.name{font:500 17px/1 var(--sans);letter-spacing:-.01em;padding:12px 0}
-.top nav{display:flex;gap:clamp(18px,2.2vw,32px);font-size:15px}
-.top nav a{padding:12px 0;background:linear-gradient(currentColor,currentColor) 0 calc(100% - 8px)/0 1px no-repeat;transition:background-size .25s}
-.top nav a:hover{background-size:100% 1px}
-.top nav .lang{min-width:44px;margin-right:-12px;text-align:center}
-.top.solid{background:rgb(239 234 224 / .97);-webkit-backdrop-filter:blur(14px) saturate(1.15);backdrop-filter:blur(14px) saturate(1.15);color:var(--ink)}
-.top.solid.past{box-shadow:0 1px 0 var(--line)}
-.top.solid::before{opacity:0}
-.top:not(.solid) a:focus-visible{outline-color:#FBF9F4}
-
-/* ---------- the sky ----------
-   One real video holds the repainted clouds and, in the same frame, a mask of where they are (white = open sky).
-   Text inside .ink is white on black, multiplied by the mask and screened onto the picture, so it disappears behind the clouds.
-   In the hero and in the landing the sky is a plain picture with straight edges: nothing turns it into the colour of the canvas. */
-.sky{position:absolute;inset:0;isolation:isolate}
-.sky canvas{position:absolute;inset:0;width:100%;height:100%}
-.ink{position:absolute;inset:0}
-.js .ink{background:#000;mix-blend-mode:screen}
-html:not(.js) .hero{background:linear-gradient(#3d6590,#7f9fbe 62%,#EFEAE0)}
-html:not(.js) .l-sky{background:linear-gradient(#3d6590,#8fa9c4)}
-html:not(.js) .varnish,html:not(.js) [data-calm],html:not(.js) .pp,html:not(.js) #bautoggle,html:not(.js) .scrub,html:not(.js) .chapters,html:not(.js) .sl-play,html:not(.js) .sl-tabs,html:not(.js) .sl-loading{display:none}
-.ink .mask{mix-blend-mode:multiply;pointer-events:none}
-.hero .ink .mask{opacity:.7}
-@media (max-width:760px){ .hero .ink .mask,.land .lk .mask{opacity:.74} }            /* inside a cloud a letter keeps a fifth of its light, so a word is never wholly gone */
-.varnish{position:absolute;inset:0;background:url(img/firnis.webp) center/cover;mix-blend-mode:multiply;pointer-events:none}
-@supports not (mix-blend-mode:screen){ .js .ink{background:none} .ink .mask,.varnish{display:none} }
-
-/* ---------- act 1: high in the sky ---------- */
-.hero{position:relative;height:calc(var(--hh,100) * 1vh);height:calc(var(--hh,100) * 1svh);min-height:520px;overflow:clip;background:#8fa9c4}
-.hero .sky{transform:translate3d(0,calc(var(--sy,0) * 1px),0)}      /* --sy stays 0 unless ?par= asks for a parallax */
-.hero h1{position:absolute;left:0;right:0;top:23%;padding:0 var(--gutter);text-align:center;color:#fff;font-size:clamp(46px,7.6vw,136px);line-height:.95}
-.hero .veil{position:absolute;inset:0;background:var(--canvas);pointer-events:none;opacity:0;transition:opacity .9s ease .1s}
-.js .hero:not(.ready) .veil{opacity:1}
-.js .hero:not(.ready) h1{opacity:0}
-.hero.ready h1{animation:come .9s ease .1s backwards}
-@keyframes come{from{opacity:0}}
-.hero h1{opacity:calc(1 - var(--hf,0))}          /* the headline fades before it reaches the header */
-.hint{position:absolute;z-index:4;left:50%;bottom:22px;display:flex;flex-direction:column;align-items:center;gap:10px;padding:8px;transform:translateX(-50%);font-size:13px;letter-spacing:.06em;text-transform:uppercase;color:var(--stone);text-decoration:none;opacity:calc(1 - var(--g,0) * 4)}
-.hint::after{content:"";width:1px;height:34px;background:linear-gradient(var(--stone),transparent);transform-origin:0 0;animation:drip 2.4s cubic-bezier(.6,0,.3,1) infinite}
-.calm{position:absolute;z-index:4;right:max(var(--gutter),calc((100vw - var(--wrap)) / 2 + var(--gutter)));bottom:18px;width:44px;height:44px;padding:0;border:1px solid rgb(107 100 90 / .35);border-radius:50%;background:rgb(239 234 224 / .6);color:var(--stone);cursor:pointer;opacity:calc(1 - var(--g,0) * 3)}
-.calm::before,.calm::after{content:"";position:absolute;top:15px;width:3px;height:12px;background:currentColor}
-.calm::before{left:17px}.calm::after{left:23px}
-.calm.off::before{left:18px;width:0;height:0;border-style:solid;border-width:6px 0 6px 10px;border-color:transparent transparent transparent currentColor;background:none}
-.calm.off::after{display:none}
-.calm:hover{color:var(--ink);border-color:var(--ink)}
-.hint:focus-visible,.calm:focus-visible{opacity:1}
-.hero.calmed .hint::after{animation:none}
-@keyframes drip{0%{transform:scaleY(0)}55%{transform:scaleY(1);opacity:1}100%{transform:scaleY(1);opacity:0}}
-
-/* ---------- act 2: through the clouds, onto the canvas ---------- */
-.paper{position:relative;background:var(--canvas)}
-/* the canvas has the cracks of the painting's varnish, and the shadows of the same clouds drift over it, behind the text */
-.grain{position:absolute;inset:0;pointer-events:none;background:url(img/firnis-tile.webp) 0 0/1500px auto repeat;mix-blend-mode:multiply;opacity:.55;
-  -webkit-mask-image:linear-gradient(transparent,#000 60vh,#000 calc(100% - 50vh),transparent);mask-image:linear-gradient(transparent,#000 60vh,#000 calc(100% - 50vh),transparent)}
-.paper>section{position:relative;z-index:1}
-
-/* a big heading with the same clouds drifting across it (the script adds the canvas); small text is never touched */
-.cloudy{position:relative;display:inline-block}
-.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
-.cloudy .mist{position:absolute;left:-.5em;top:-.12em;width:calc(100% + 1em);height:calc(100% + .32em);pointer-events:none;
-  -webkit-mask-image:radial-gradient(closest-side,#000 55%,transparent);mask-image:radial-gradient(closest-side,#000 55%,transparent)}
-h2{font-size:clamp(48px,6.4vw,104px);line-height:.96;color:var(--ink)}
-h3{font-size:clamp(32px,3.2vw,46px);line-height:1.04;color:var(--ink);font-weight:350}
-
-.intro{align-items:start;padding-top:clamp(32px,4vw,72px);scroll-margin-top:var(--head)}
-#inhalt:focus{outline:none}
-.me{grid-column:1 / span 3;margin:0;padding-top:clamp(28px,2.4vw,40px)}
-.me img{width:100%;height:auto;aspect-ratio:4/5;object-fit:cover}
-.intro-text{grid-column:5 / span 8;padding-bottom:4px}
-.say{margin-top:20px;font:330 clamp(29px,3.1vw,48px)/1.12 var(--serif);letter-spacing:-.022em;text-wrap:pretty}
-.say em{font-style:italic}
-.status{max-width:31em;margin-top:24px;color:var(--stone)}
-.facts{display:grid;grid-template-columns:repeat(4,auto);justify-content:start;width:auto;margin:clamp(40px,4.5vw,64px) 0 0;padding:0;list-style:none;border-top:1px solid var(--line)}
-.facts li{padding:14px clamp(12px,1.2vw,18px) 14px 0;margin-right:clamp(12px,1.2vw,18px);border-right:1px solid var(--line)}
-.facts li:last-child{border-right:0;margin-right:0}
-.facts span{display:block;font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--stone)}
-.facts b{display:block;margin-top:3px;font-weight:400;font-size:16px}
-.facts a{color:inherit;text-decoration:none;border-bottom:1px solid rgb(24 22 19 / .3);transition:border-color .2s}
-.facts a:hover{border-color:currentColor}
-
-.work{padding-top:clamp(120px,13vw,200px);scroll-margin-top:calc(36px - clamp(120px,13vw,200px))}
-.work-head{display:flex;justify-content:space-between;align-items:end;gap:24px 48px;flex-wrap:wrap}
-.lead{max-width:29em;color:var(--stone);padding-bottom:10px}
-.case{margin-top:clamp(40px,4.5vw,64px)}
-.case-head{align-items:start;row-gap:14px;margin-bottom:clamp(24px,2.6vw,36px)}
-.case-head>div:first-child{grid-column:1 / span 4}
-.case-head>div:last-child{grid-column:6 / span 7}
-.case-line{max-width:32em;font:330 clamp(21px,1.75vw,26px)/1.3 var(--serif);letter-spacing:-.012em}
-.case-head .links{display:flex;flex-wrap:wrap;gap:0 28px;margin-top:12px}
-.case-head .more{margin-top:0}
-.film{position:relative;z-index:2;aspect-ratio:16/10;overflow:hidden;background:var(--ink);box-shadow:0 0 0 1px rgb(24 22 19 / .1),0 34px 70px -40px rgb(40 30 15 / .5)}
-.film video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-.film .go{position:absolute;inset:0;z-index:1}
-.film .go span{position:absolute;right:12px;top:12px;padding:7px 13px;border-radius:999px;background:rgb(24 22 19 / .72);color:#FBF9F4;font-size:13px;opacity:0;transition:opacity .2s}
-.film .go:hover span{opacity:1}
-.case .film{box-shadow:0 0 0 1px rgb(24 22 19 / .1)}
-@media (pointer:coarse){ .film .go{display:none} }
-.pp{position:absolute;z-index:2;left:12px;bottom:12px;width:44px;height:44px;padding:0;border:0;border-radius:50%;background:rgb(24 22 19 / .5);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);color:#FBF9F4;cursor:pointer;opacity:.78;transition:opacity .25s}
-.film:hover .pp,.pp:focus-visible,.pp.off{opacity:1}
-.pp::before,.pp::after{content:"";position:absolute;top:15px;width:4px;height:14px;background:currentColor}
-.pp::before{left:16px}.pp::after{left:24px}
-.pp.off::before{left:17px;width:0;height:0;border-style:solid;border-width:7px 0 7px 12px;border-color:transparent transparent transparent currentColor;background:none}
-.pp.off::after{display:none}
-.pp{box-shadow:inset 0 0 0 1px rgb(251 249 244 / .28)}
-.pp:focus-visible{outline-color:#FBF9F4;outline-offset:2px}
-.chapters{position:relative;z-index:3;display:flex;border-bottom:1px solid var(--line)}
-.chapters button{flex:var(--f,1) 1 0;min-width:0;height:48px;padding:0 0 0 12px;border:0;border-left:1px solid var(--line);background:none;overflow:hidden;
-  font:400 14px/48px var(--sans);color:var(--stone);text-align:left;white-space:nowrap;text-overflow:ellipsis;cursor:pointer;transition:color .2s}
-.chapters button:first-child{border-left:0;padding-left:0}
-.chapters button:hover,.chapters button.on{color:var(--ink)}
-.chapters button:focus-visible{outline-offset:-2px}
-.chapters .prog{position:absolute;left:0;bottom:-1px;width:100%;height:2px;background:var(--blue);transform-origin:0 0;transform:scaleX(var(--p,0));pointer-events:none}
-.case-text{row-gap:24px;margin-top:clamp(28px,3vw,44px)}
-.case-text>.about{grid-column:1 / span 5}
-.case-text>.specs{grid-column:7 / span 6;margin:0}
-.kind{margin-top:8px;font-size:15px;color:var(--stone);text-wrap:balance}
-.about{max-width:34em}
-.specs{display:grid;grid-template-columns:repeat(3,1fr);gap:0 28px;margin:28px 0 0}
-.specs div{padding:14px 0 0;border-top:1px solid var(--line)}
-.specs dt{font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--stone)}
-.specs dd{margin:6px 0 0;font-size:15px}
-
-/* six versions of the first picture of uslovie: cut so that the sheet lies in the same place in each; drag through them */
-.takes{align-items:start;margin-top:clamp(64px,7vw,104px);padding-top:clamp(28px,3vw,40px);border-top:1px solid var(--line)}
-.takes-text{grid-column:1 / span 4;align-self:stretch;display:flex;flex-direction:column}
-.takes-text h4{margin-top:14px;font-size:clamp(30px,2.8vw,42px);line-height:1.04;color:var(--ink);font-weight:350}
-.takes-lead{margin-top:14px;color:var(--stone)}
-.takes-copy{display:grid;margin-top:auto;padding:28px 0 56px}
-.tk{grid-area:1 / 1;align-self:end;opacity:0;transform:translateY(6px);transition:opacity .35s,transform .35s;font-size:16px}
-.tk.on{opacity:1;transform:none}
-.tk b{display:block;margin-bottom:6px;font:330 clamp(26px,2.2vw,32px)/1.05 var(--serif);letter-spacing:-.022em}
-.takes-stage{grid-column:5 / span 8}
-.takes-frame{position:relative;margin:0;aspect-ratio:1600/881;overflow:hidden;background:#2a2826;cursor:ew-resize;touch-action:pan-y;-webkit-user-select:none;user-select:none;box-shadow:0 0 0 1px rgb(24 22 19 / .1),0 34px 70px -40px rgb(40 30 15 / .5)}
-.takes-frame img{position:absolute;inset:0;width:100%;height:100%;max-width:none;object-fit:cover;pointer-events:none}
-.takes-frame img+img{opacity:var(--o,0)}
-.scrub{position:relative;margin-top:4px;--v:0;--half:26px}
-.scrub-track{position:absolute;left:var(--half);right:var(--half);top:22px;height:1px;background:rgb(24 22 19 / .3);pointer-events:none}
-.scrub-track i{position:absolute;left:0;top:-.5px;width:100%;height:2px;background:var(--blue);transform-origin:0 0;transform:scaleX(calc(var(--v) / 5))}
-.scrub-track b{position:absolute;top:50%;left:calc(var(--v) / 5 * 100%);width:13px;height:13px;margin:-6.5px 0 0 -6.5px;border-radius:50%;background:var(--blue);box-shadow:0 0 0 5px var(--canvas)}
-.scrub input{position:absolute;top:0;left:calc(var(--half) - 10px);width:calc(100% - var(--half) * 2 + 20px);height:44px;margin:0;opacity:0;cursor:ew-resize}
-.scrub input:focus-visible~.scrub-track b{outline:2px solid var(--blue);outline-offset:4px}
-.steps{display:flex;justify-content:space-between;padding-top:38px}
-.steps button{width:52px;height:44px;padding:0;border:0;background:none;font:400 14px/44px var(--sans);color:var(--stone);cursor:pointer;transition:color .2s;font-variant-numeric:tabular-nums}
-.steps button:hover,.steps button.on{color:var(--ink)}
-.steps button.on{font-weight:500}
-
-.pair{display:grid;grid-template-columns:7fr 5fr;gap:clamp(48px,6vw,88px) clamp(28px,4vw,64px);margin-top:clamp(112px,12vw,176px);align-items:start}
-.pair article:nth-child(2){margin-top:clamp(64px,10vw,152px)}
-.pair h3{margin-top:24px;font-size:clamp(30px,2.8vw,42px)}
-.pair .kind{margin-top:4px}
-.pair .about{margin-top:12px;color:var(--stone)}
-
-/* ---------- act 3: how the headline disappears behind the clouds ----------
-   --e 0..1 takes the picture apart into its three layers, --k shows the numbers; it plays once in view and on the button */
-.bau{position:relative;align-items:center;padding-top:clamp(140px,15vw,230px);scroll-margin-top:calc(36px - clamp(140px,15vw,230px));padding-bottom:clamp(64px,7vw,110px)}
-.explain{grid-column:1 / span 5;position:relative;z-index:2}
-.explain h2{margin-top:14px;font-size:clamp(40px,4.4vw,68px);line-height:1}
-.explain>p{margin-top:22px;max-width:30em;color:var(--stone)}
-.legend{list-style:none;margin:26px 0 0;padding:0;border-top:1px solid var(--line)}
-.legend li{position:relative;display:grid;grid-template-columns:28px 1fr;gap:2px 14px;padding:13px 0;border-bottom:1px solid var(--line)}
-.legend .pick::after{content:"";position:absolute;inset:0}
-.legend i,.tag b{display:grid;place-items:center;width:28px;height:28px;border-radius:50%;background:var(--blue);color:#FAF7F0;font:500 13px/1 var(--sans);font-style:normal}
-.legend i{grid-row:1 / 3}
-.legend .pick{justify-self:start;min-height:28px;padding:0;border:0;background:none;font:500 17px/1.4 var(--sans);color:var(--ink);cursor:pointer;text-decoration:underline;text-decoration-color:transparent;text-underline-offset:4px;transition:text-decoration-color .2s}
-.legend .pick:hover,.legend .pick[aria-pressed="true"]{text-decoration-color:currentColor}
-.legend li:hover i,.legend li.on i{background:var(--ink)}
-.legend span{font-size:15px;color:var(--stone)}
-.bau-ctl{display:flex;align-items:center;gap:18px;margin-top:20px;font-size:15px;color:var(--stone)}
-.bau-ctl button{height:44px;padding:0 18px;border:1px solid var(--line);background:none;font:500 15px/1 var(--sans);color:var(--ink);cursor:pointer;transition:border-color .2s}
-.bau-ctl button:hover{border-color:var(--ink)}
-.world{grid-column:6 / span 7;align-self:end;margin-bottom:clamp(40px,5vw,72px);position:relative;aspect-ratio:16/9;perspective:2400px;--e:0;--k:0;--gap:min(170px,19vh)}
-.stack{position:absolute;inset:0;transform-style:preserve-3d;transform:rotateX(calc(58deg * var(--e))) rotateZ(calc(-33deg * var(--e))) scale(calc(1 - .26 * var(--e)))}
-.ly{position:absolute;inset:0;overflow:hidden;transition:filter .3s}
-.ly::after{content:"";position:absolute;inset:0;box-shadow:inset 0 0 0 1px rgb(24 22 19 / calc(.08 + var(--e) * .25));pointer-events:none}
-.ly b{position:absolute;inset:27% 0 auto;text-align:center;font:300 clamp(18px,3.2vw,52px)/.94 var(--serif);letter-spacing:-.03em;color:#fff}
-.l-sky{transform:translateZ(calc(var(--gap) * -1 * var(--e)));box-shadow:0 40px 80px -40px rgb(40 30 15 / .5)}
-.l-sky .ink{opacity:calc(1 - var(--e) * 1.7)}
-.l-txt{background:rgb(247 244 238 / .9);opacity:calc(var(--e) * 2.4)}
-.l-txt b{color:var(--ink)}
-.l-msk{transform:translateZ(calc(var(--gap) * var(--e)));opacity:calc(var(--e) * 2.4);background:#F4F0E8}
-.l-msk canvas{position:absolute;inset:0;width:100%;height:100%;mix-blend-mode:multiply}
-.l-msk::after{content:"";position:absolute;inset:0;background:#948C80;mix-blend-mode:lighten;pointer-events:none}
-.stack[data-focus] .ly{filter:opacity(.22)}
-.stack[data-focus="1"] .l-msk,.stack[data-focus="2"] .l-txt,.stack[data-focus="3"] .l-sky{filter:none}
-.axis{position:absolute;width:0;height:calc(var(--gap) * 2 * var(--e));border-left:1px dashed rgb(31 63 110 / .5);opacity:var(--k);transform-origin:0 0;transform:translateZ(calc(var(--gap) * -1 * var(--e))) rotateX(90deg)}
-.axis:nth-of-type(1){left:0;top:0}.axis:nth-of-type(2){left:100%;top:0}.axis:nth-of-type(3){left:0;top:100%}.axis:nth-of-type(4){left:100%;top:100%}
-.tag{position:absolute;left:0;top:0;width:0;height:0;opacity:var(--k);transform:translateZ(calc(var(--z) * var(--gap) * var(--e))) rotateZ(calc(33deg * var(--e))) rotateX(calc(-58deg * var(--e))) scale(calc(1 / (1 - .26 * var(--e)))) translateZ(60px)}
-.tag b{position:absolute;left:-14px;top:-14px}
-.lines{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;overflow:visible;z-index:1}
-.lines path{fill:none;stroke:var(--blue);stroke-width:1;stroke-dasharray:1;stroke-dashoffset:calc(1 - var(--k,0))}
-
-/* ---------- act 4: the clouds open and the city lies below ---------- */
-.land{position:relative;display:flex;flex-direction:column;min-height:calc(100vh - var(--foot,0px));min-height:calc(100svh - var(--foot,0px));overflow:clip;background:#b9c8d3}
-.land-in{position:relative;flex:1 0 auto;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;text-align:center;padding-top:clamp(88px,13vh,190px);padding-bottom:clamp(28px,4vh,56px)}
-/* no stacking context on .land-in: the headline's ink layer must blend with the sky behind it, like the hero's.
-   The headline stands high in the deeper blue, the small text low in the pale sky over the horizon, where dark letters read at every moment of the loop. */
-.land-in>*{position:relative;z-index:3}
-.land .lk{position:relative;inset:auto;margin-bottom:auto;padding:0 .08em}
-.land .lk h2{color:#fff}
-.land-in p,.land .copy{color:#000}      /* the small text on the sky in the deepest dark there is: it must read over the bluest moment of the loop */
-.land .lk .mask{position:absolute;left:0;top:0;width:100%;height:100%;opacity:.7}
-.land h2{font-size:clamp(46px,6vw,96px)}
-.land-in p{max-width:27em;margin-top:20px}
-.reach{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:12px 24px;margin-top:28px}
-/* both labels share one grid cell, so the button always has the width of the longer one and the row never moves;
-   on copy they cross-fade, "Kopiert" in the same colour and underline as the resting label */
-.copy{display:inline-grid;align-items:center;justify-items:center;height:52px;padding:0 4px;border:0;background:none;font:400 16px/1 var(--sans);color:var(--ink);cursor:pointer;-webkit-tap-highlight-color:transparent}
-.copy span{grid-area:1/1;white-space:nowrap;padding-bottom:3px;border-bottom:1px solid rgb(24 22 19 / .32);transition:opacity .15s}
-.copy:hover span{border-color:var(--ink)}
-.copy .ok,.copy.done .addr{opacity:0}
-.copy.done .ok{opacity:1}
-.city-box{position:relative;z-index:2;flex:none;--ch:min(30vw,40vh,560px);height:var(--ch);margin-top:calc(var(--ch) * -.12);transform:translate3d(0,calc((1 - var(--q,1)) * 28px),0)}
-.city-box img,.city-box canvas{position:absolute;inset:0;width:100%;height:100%;max-width:none;object-fit:cover;object-position:51% 0}
-/* the shadows of the same clouds drift over the land, and only over the land */
-.city-box canvas{mix-blend-mode:multiply;filter:invert(1) blur(6px);opacity:.26;
-  -webkit-mask:url(img/wien-alpha.webp) 51% 0/cover no-repeat;mask:url(img/wien-alpha.webp) 51% 0/cover no-repeat}
-.city-box::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:64px;background:linear-gradient(transparent,var(--ground))}
-.foot{position:relative;z-index:3;margin-top:-1px;padding:clamp(16px,2vw,22px) 0 calc(clamp(18px,2.2vw,26px) + env(safe-area-inset-bottom));background:var(--ground);color:#B9AF9F;font-size:14px}
-.foot .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px 48px}
-.foot a{color:#EFEAE0;text-decoration:none;border-bottom:1px solid rgb(239 234 224 / .3)}
-.foot a:hover{border-color:#EFEAE0}
-.foot a:focus-visible{outline-color:#EFEAE0}
-.foot .credit{max-width:46em;font-size:13px;color:#958B7C}
-[data-calm][hidden]{display:none}
-.calm-text{display:flex;align-items:center;min-height:44px;margin-bottom:8px;padding:0;border:0;background:none;font:inherit;font-size:14px;color:#EFEAE0;cursor:pointer;text-decoration:underline;text-decoration-color:rgb(239 234 224 / .3);text-underline-offset:4px}
-.calm-text:hover{text-decoration-color:#EFEAE0}
-.calm-text:focus-visible{outline-color:#EFEAE0}
-
-/* ---------- smaller screens ---------- */
-@media (max-width:960px){
-  .chapters{display:grid;grid-template-columns:1fr 1fr;border-bottom:0}
-  .chapters button{height:44px;line-height:44px;padding-left:0;border-left:0;border-bottom:1px solid var(--line)}
-  .chapters button:nth-child(even){padding-left:14px;border-left:1px solid var(--line)}
-  .chapters .prog{display:none}
-  .chapters button[aria-current]::before{content:"";display:inline-block;width:6px;height:6px;margin-right:8px;border-radius:50%;background:var(--blue);vertical-align:2px}
-}
-@media (max-width:360px){ .top nav .opt{display:none} }
-@media (max-width:760px){
-  .more{padding-top:18px}
-  .case-head .more{padding-top:12px}
-}
-@media (max-width:1160px){
-  .facts{grid-template-columns:1fr 1fr;justify-content:stretch;width:auto}
-  .facts li{margin-right:0;padding-right:16px}
-  .facts li:nth-child(2n){border-right:0;padding-left:16px}
-  .facts li:nth-child(n+3){border-top:1px solid var(--line)}
-}
-@media (max-width:1000px){
-  .intro{align-items:start}
-  .me{grid-column:1 / span 4}
-  .intro-text{grid-column:6 / span 7;padding-bottom:0}
-  .takes-text{grid-column:1 / -1;display:block}
-  .takes-stage{grid-column:1 / -1;margin-top:24px}
-  .takes-copy{min-height:6.6em;padding:20px 0 0}
-  .case-head>div:first-child,.case-head>div:last-child{grid-column:1 / -1}
-  .case-text>.about,.case-text>.specs{grid-column:1 / -1}
-  .explain{grid-column:1 / -1}
-  .world{grid-column:1 / -1;width:min(100%,640px);margin:clamp(70px,14vw,120px) auto clamp(40px,8vw,80px)}
-  .lines{display:none}
-}
-@media (max-width:760px){
-  :root{--head:56px}
-  .name{font-size:16px}
-  .top nav{gap:12px;font-size:14px}
-  .top nav .lang{margin-right:-14px}
-  .hero h1{top:24%;font-size:clamp(44px,12.4vw,84px)}
-  .intro{display:block;padding-top:40px}
-  .me{width:clamp(120px,38vw,168px);margin-bottom:22px;padding-top:0}
-  .say{margin-top:18px}
-  .facts{margin-top:28px}
-  .work{padding-top:88px;scroll-margin-top:-52px}
-  .work-head{display:block}
-  .work-head .lead{margin-top:16px}
-  .specs{grid-template-columns:1fr}
-  .specs div{padding:12px 0}
-  .pp{opacity:1;left:8px;bottom:8px}
-  .pair{grid-template-columns:1fr}
-  .chapters{display:flex;overflow-x:auto;scrollbar-width:none;scroll-snap-type:x proximity;border-bottom:1px solid var(--line);
-    -webkit-mask-image:linear-gradient(90deg,#000 84%,transparent);mask-image:linear-gradient(90deg,#000 84%,transparent)}
-  .chapters::-webkit-scrollbar{display:none}
-  .chapters button,.chapters button:nth-child(even){flex:none;min-width:auto;padding:0 16px 0 0;margin-right:16px;border:0;border-right:1px solid var(--line);white-space:nowrap;scroll-snap-align:start}
-  .chapters button:last-child{margin-right:48px;border-right:0}
-  .takes{display:flex;flex-direction:column;align-items:stretch}
-  .takes-text{display:contents}
-  .takes-stage{order:1}
-  .takes-copy{order:2;margin-top:0;padding-top:16px}
-  .pair article:nth-child(2){margin-top:0}
-  .ly b{inset:27% 6% auto}
-  .world{--gap:min(104px,13vh);width:calc(100% - 16px);margin:clamp(112px,28vw,140px) 0 clamp(44px,10vw,72px) 16px}
-  .land-in{padding-top:clamp(64px,9vh,100px);padding-bottom:24px}
-  .land-in p{margin-top:14px}
-  .land h2{font-size:clamp(44px,12vw,64px)}
-  .reach{gap:12px 18px;margin-top:18px}
-  .reach .btn{padding:0 20px}
-  .foot .credit{font-size:12px}
-  .city-box{--ch:clamp(200px,58vw,300px);margin-top:-40px}
-  .foot .wrap{display:block}
-  .foot a{display:inline-block;padding:12px 0 2px}
-  .calm-text{padding:12px 0 4px}
-  .foot .credit{margin-top:12px}
-}
-@media (min-width:761px) and (max-height:820px){
-  .land-in{padding-top:80px;padding-bottom:24px}
-  .land h2{font-size:clamp(40px,5vw,72px)}
-  .land-in p{max-width:36em;margin-top:14px}
-  .reach{margin-top:20px}
-  .city-box{--ch:min(30vw,34vh,560px)}
-}
-
-/* ================= proto-4 =================
-   index.html with the paintings only as the frame (sky above, Vienna below), and the room they left given to the work:
-   uslovie with its chapters and discarded directions, Pitchside with the app itself, Aruaq in the one dark room. */
-:root{--night:#100D0C}
-#inhalt,#fassungen,#kontakt,.work,.bau,.case{scroll-margin-top:calc(var(--head) + 20px)}
-#kontakt{scroll-margin-top:0}      /* the jump lands with the sky at the top edge (the landing's own padding keeps the heading clear), no strip of paper under the header */
-#arbeiten{scroll-margin-top:var(--head)}      /* its own top padding and hairline sit right under the header */
-
-/* intro: the first screen ends on the availability line; portrait and text start below the fold */
-.intro{align-items:start;padding-top:0}
-.avail{grid-column:1 / -1;display:flex;align-items:center;gap:10px;min-height:9vh;min-height:9svh;margin:0;padding:10px 0;border-bottom:1px solid var(--line);font-size:16px;line-height:1.35;color:var(--ink)}
-.avail i{flex:none;width:7px;height:7px;border-radius:50%;background:var(--blue)}
-.me{grid-column:10 / span 3;grid-row:2;justify-self:end;width:100%;max-width:196px;padding-top:0}      /* the portrait on the right, its edge on the right edge of the page */
-.me,.intro-text{margin-top:clamp(28px,2.6vw,40px)}
-.intro-text{grid-column:1 / span 8;grid-row:2}
-.say{margin-top:10px;font-size:clamp(26px,2.25vw,36px);line-height:1.14;max-width:26em}
-.status{margin-top:12px;max-width:44em}
-.facts{margin-top:20px}
-.facts li{padding-top:10px;padding-bottom:10px}
-
-/* Arbeiten: a label on a hairline, the line next to it; then straight into the first project */
-.work{padding-top:clamp(28px,2.6vw,40px)}
-.work-head{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:var(--cols);align-items:baseline;padding-top:14px;border-top:1px solid var(--line)}
-.work-head h2{grid-column:1 / span 4;font:500 13px/1.4 var(--sans);letter-spacing:.06em;text-transform:uppercase;color:var(--stone)}
-.work-head .lead{grid-column:5 / span 8;max-width:none;padding:0;font-size:15px}
-.case{margin-top:clamp(18px,1.6vw,24px)}
-.case-head{margin-bottom:clamp(16px,1.6vw,24px)}
-.case-head>div:first-child{grid-column:1 / span 4}
-.case-head>div:last-child{grid-column:5 / span 8}
-.case-head .case-line{max-width:40em}
-#uslovie-h,#pitchside-h{font-size:clamp(38px,3.8vw,56px);line-height:1}
-
-/* uslovie: a one-line note under the chapters that follows the film; the playhead is a plain width */
-.chapters .prog{transform:none;width:calc(var(--p,0) * 100%);max-width:100%}
-.chap-say{min-height:3.2em;max-width:52em;margin-top:12px;font-size:15px;line-height:1.5;color:var(--stone);text-wrap:pretty}
-.chap-say b{font-weight:500;color:var(--ink)}
-.case-text{margin-top:clamp(20px,2.2vw,32px);row-gap:0;align-items:end}
-.case-text>.about{grid-column:1 / span 6}
-.case-text>.note{grid-column:8 / span 5;margin:0;font-size:15px;line-height:1.5;color:var(--stone)}
-.dirs{grid-column:1 / -1;margin:clamp(28px,2.8vw,40px) 0 0}
-.dirs-row{display:grid;grid-template-columns:repeat(3,1fr);gap:var(--cols)}
-.dirs-row figure{margin:0}
-.dirs-row img{width:100%;height:auto;aspect-ratio:3/2;object-fit:cover;object-position:50% 0;box-shadow:0 0 0 1px rgb(24 22 19 / .12);filter:saturate(.85)}
-.dirs-row figcaption{margin-top:8px;font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--stone)}
-.dirs>figcaption{margin-top:10px;font-size:15px;color:var(--ink)}
-/* SLOPOLY: compact two-column showcase with view tabs and click-to-play live embed */
-.film>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-.sl{margin-top:0;padding-top:clamp(44px,5vw,76px)}
-.sl-grid{align-items:start;row-gap:20px}
-.sl-copy{grid-column:1 / span 4;display:flex;flex-direction:column;gap:14px}
-.sl-copy h3{font-size:clamp(34px,3.2vw,46px);line-height:1}
-.sl-lead{font:330 clamp(19px,1.5vw,22px)/1.34 var(--serif);letter-spacing:-.01em;color:var(--ink);text-wrap:pretty}
-.sl-note{padding-top:12px;border-top:1px solid var(--line);font-size:14px;line-height:1.5;color:var(--stone)}
-.sl-links{margin-top:2px}
-.sl-links .more{margin-top:0}
-.sl-media{grid-column:5 / span 8}
-.sl-stage{position:relative;aspect-ratio:16/10;overflow:hidden;background:#141311;box-shadow:0 0 0 1px rgb(24 22 19 / .12),0 34px 70px -40px rgb(40 30 15 / .5);cursor:pointer}
-.sl-view{position:absolute;inset:0;width:100%;height:100%}
-.sl-view[hidden]{display:none}
-.sl-view img{width:100%;height:100%;object-fit:cover}
-.sl-view.sl-duo{display:grid;grid-template-columns:1fr 1fr;gap:14px;padding:14px;background:#141311}
-.sl-view.sl-duo[hidden]{display:none}
-.sl-view.sl-duo img{object-fit:contain}
-.sl-stage iframe{position:absolute;inset:0;z-index:3;width:100%;height:100%;border:0;background:#141311;opacity:0;transition:opacity .3s}
-.sl-stage.live iframe{opacity:1}
-.sl-play{position:absolute;z-index:2;left:14px;bottom:14px;display:inline-flex;align-items:center;gap:10px;height:44px;padding:0 18px 0 15px;border:0;border-radius:999px;
-  background:rgb(24 22 19 / .84);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);box-shadow:inset 0 0 0 1px rgb(251 249 244 / .28),0 10px 26px -8px rgb(0 0 0 / .45);color:#FBF9F4;font:500 14px/1 var(--sans);cursor:pointer;transition:background .2s}
-.sl-play::before{content:"";width:0;height:0;border-style:solid;border-width:6px 0 6px 10px;border-color:transparent transparent transparent currentColor}
-.sl-stage:hover .sl-play,.sl-play:focus-visible{background:var(--blue)}
-.sl-play:focus-visible{outline-color:#FBF9F4}
-.sl-loading{position:absolute;z-index:2;left:14px;bottom:14px;display:none;align-items:center;height:44px;padding:0 16px;border-radius:999px;
-  background:rgb(24 22 19 / .84);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);box-shadow:inset 0 0 0 1px rgb(251 249 244 / .22);color:#FBF9F4;font:500 14px/1 var(--sans)}
-.sl-stage.playing{cursor:default}
-.sl-stage.playing .sl-play{display:none}
-.sl-stage.playing:not(.live) .sl-loading{display:inline-flex}
-.sl-tabs{display:flex;border-bottom:1px solid var(--line)}
-.sl-tabs[hidden]{display:none}
-.sl-tabs button{position:relative;flex:none;height:42px;padding:0 16px;border:0;border-left:1px solid var(--line);background:none;font:400 14px/42px var(--sans);color:var(--stone);cursor:pointer;transition:color .2s}
-.sl-tabs button:first-child{border-left:0;padding-left:0}
-.sl-tabs button:hover,.sl-tabs button[aria-selected="true"]{color:var(--ink)}
-.sl-tabs button[aria-selected="true"]::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:2px;background:var(--blue)}
-.sl-tabs button:focus-visible{outline-offset:-2px}
-.sl-cap{margin-top:10px;min-height:1.5em;font-size:14px;line-height:1.45;color:var(--stone);text-wrap:pretty}
-.sl-cap[hidden]{display:none}
-.sl-bar{display:flex;align-items:center;justify-content:space-between;gap:8px 24px;min-height:48px;margin-top:8px;flex-wrap:wrap}
-.sl-bar[hidden]{display:none}
-.sl-hint{font-size:14px;color:var(--stone)}
-.sl-bar-actions{display:flex;align-items:center;gap:20px}
-.sl-bar .more{display:inline-flex;align-items:center;height:44px;margin-top:0;padding:0;border-bottom:0;font-size:15px;text-decoration:underline;text-decoration-color:rgb(31 63 110 / .35);text-underline-offset:5px}
-.sl-bar .more:hover{text-decoration-color:var(--blue)}
-.sl-grid.playing .sl-copy{grid-column:1 / -1;flex-direction:row;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:6px 24px}
-.sl-grid.playing .sl-title{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 18px}
-.sl-grid.playing .sl-title .kind{margin-top:0}
-.sl-grid.playing .sl-lead,.sl-grid.playing .sl-note,.sl-grid.playing .sl-links{display:none}
-.sl-grid.playing .sl-media{grid-column:1 / -1;justify-self:center;width:min(100%,calc((100vh - var(--head) - 116px) * 1408 / 904));width:min(100%,calc((100svh - var(--head) - 116px) * 1408 / 904))}
-.sl-grid.playing .sl-stage{aspect-ratio:1408/904}
-.takes{margin-top:clamp(48px,5vw,72px)}
-.takes-text{grid-column:1 / span 5}
-.takes-stage{grid-column:6 / span 7}
-.takes-copy{margin-top:0;padding:26px 0 0}
-.takes-text{align-self:center}      /* the words sit at the middle of the picture, no empty paper under them */
-/* captions: the outgoing one is gone before the next one comes in, so two never overlap */
-.tk{transition:opacity .14s,transform .14s}
-.tk.on{transition:opacity .3s .12s,transform .3s .12s}
-
-/* Pitchside: the website's film next to the app itself, same size */
-.ps{margin-top:clamp(56px,5.2vw,76px);padding-top:clamp(28px,3vw,40px);
-  background:linear-gradient(var(--line),var(--line)) var(--gutter) 0 / calc(100% - var(--gutter) * 2) 1px no-repeat}
-.ps-duo{display:grid;grid-template-columns:1fr 1fr;gap:var(--cols);align-items:start}
-.ps-duo>figure{margin:0}
-.ps-duo figcaption,.cap{margin-top:10px;font-size:14px;line-height:1.45;color:var(--stone);text-wrap:pretty}
-.ps-duo figcaption b,.cap b{font-weight:500;color:var(--ink)}
-.app{position:relative;aspect-ratio:16/10;overflow:hidden;background:#0b0b0c;box-shadow:0 0 0 1px rgb(24 22 19 / .14),0 34px 70px -40px rgb(40 30 15 / .5)}
-.app img,.app video{position:absolute;inset:0;width:100%;height:100%;max-width:none;object-fit:contain}
-.app video{background:#0b0b0c}
-.app .demo{position:absolute;z-index:2;left:12px;bottom:12px;display:inline-flex;align-items:center;gap:10px;height:44px;padding:0 16px 0 14px;border:0;border-radius:999px;
-  background:rgb(24 22 19 / .78);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);box-shadow:inset 0 0 0 1px rgb(251 249 244 / .28);color:#FBF9F4;font:500 14px/1 var(--sans);cursor:pointer;transition:background .2s;font-variant-numeric:tabular-nums}
-.app .demo::before{content:"";width:0;height:0;border-style:solid;border-width:6px 0 6px 10px;border-color:transparent transparent transparent currentColor}
-.app .demo:hover{background:rgb(24 22 19 / .92)}
-.app .demo:focus-visible{outline-color:#FBF9F4}
-.app.playing .demo{display:none}
-.app:not(.playing)>video{display:none}      /* closed: the current window again, never the last video frame over it */
-.app>video{opacity:0;transition:opacity .35s}      /* the still stays until the film has a frame, then the film fades in over it */
-.app.live>video{opacity:1}
-/* the demo opens to the full width, with the page's own controls under the picture (the subtitles stay free) */
-/* either window of the pair can be opened: the same corner button on both, the same controls under the open one */
-.grow{position:absolute;z-index:2;right:12px;bottom:12px;display:grid;place-items:center;width:44px;height:44px;padding:0;border:0;border-radius:50%;background:rgb(24 22 19 / .5);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);box-shadow:inset 0 0 0 1px rgb(251 249 244 / .28);color:#FBF9F4;cursor:pointer;opacity:.78;transition:opacity .25s,background-color .2s}
-.film:hover .grow,.app:hover .grow,.grow:focus-visible{opacity:1}
-.grow:hover{background:rgb(24 22 19 / .8)}
-.grow:focus-visible{outline-color:#FBF9F4;outline-offset:2px}
-.grow svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
-html:not(.js) .grow,.ps-duo .big .grow,.ps-duo .big .film .pp,.ps-duo .big .film .go{display:none}
-.ps-duo.wide>figure:not(.big){display:none}
-.ps-duo.wide>figure.big{grid-column:1 / -1;justify-self:center;width:min(100%,calc((100vh - var(--head) - 84px) * 1440 / 900));width:min(100%,calc((100svh - var(--head) - 84px) * 1440 / 900))}      /* as wide as the column, as long as picture and controls fit on the screen */
-.app.playing{aspect-ratio:1440/900}
-.demo-bar{display:flex;align-items:center;gap:16px;height:48px;margin-top:8px}
-.demo-bar[hidden]{display:none}
-.demo-bar .dp{position:relative;flex:none;width:44px;height:44px;padding:0;border:1px solid var(--line);border-radius:50%;background:none;color:var(--ink);cursor:pointer;transition:border-color .2s}
-.demo-bar .dp:hover{border-color:var(--ink)}
-.demo-bar .dp::before,.demo-bar .dp::after{content:"";position:absolute;top:15px;width:3px;height:12px;background:currentColor}
-.demo-bar .dp::before{left:16px}.demo-bar .dp::after{left:23px}
-.demo-bar .dp.off::before{left:17px;width:0;height:0;border-style:solid;border-width:6px 0 6px 10px;border-color:transparent transparent transparent currentColor;background:none}
-.demo-bar .dp.off::after{display:none}
-.dtrack{position:relative;flex:1;min-width:60px;height:44px}
-.dtrack::before{content:"";position:absolute;left:0;right:0;top:22px;height:1px;background:rgb(24 22 19 / .3)}
-.dtrack i{position:absolute;left:0;top:21.5px;height:2px;width:calc(var(--d,0) * 100%);background:var(--blue)}
-.dtrack input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer}
-.dtrack input:focus-visible+i{outline:2px solid var(--blue);outline-offset:6px}
-.dtime{flex:none;font-size:13px;color:var(--stone);font-variant-numeric:tabular-nums}
-.dclose{flex:none;height:44px;padding:0;border:0;background:none;font:400 15px/1 var(--sans);color:var(--blue);cursor:pointer;text-decoration:underline;text-decoration-color:rgb(31 63 110 / .35);text-underline-offset:5px}
-.dclose:hover{text-decoration-color:var(--blue)}
-.ps-text{margin-top:clamp(24px,2.6vw,36px);row-gap:28px;align-items:start}
-.ps-text .about{grid-column:1 / span 5;align-self:center;color:var(--ink)}
-.specline{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px;padding:0;list-style:none;font-size:12px;line-height:1;letter-spacing:.06em;text-transform:uppercase;color:var(--stone)}
-.specline li{white-space:nowrap;padding:7px 10px 6px;border:1px solid var(--line)}
-.zeilen{grid-column:7 / span 6;margin:0}
-.zeilen-row{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;background:none}
-.zeilen-row figure{margin:0}
-.zeilen-row .z{aspect-ratio:1;background:#070708;overflow:hidden;box-shadow:0 0 0 1px rgb(24 22 19 / .14)}
-.zeilen-row img{width:100%;height:100%;object-fit:contain;padding:6%}
-.zeilen-row figcaption{margin-top:6px;font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--stone)}
-
-/* Aruaq: the one dark room. The paper goes into the night through a few hairlines, and comes back the same way */
-.raster{display:flex;flex-direction:column;margin-top:clamp(56px,5.2vw,76px)}
-.raster i{display:block;height:4px;background:linear-gradient(var(--night),var(--night)) 0 100%/100% calc(var(--t) * 1px) no-repeat}
-.raster.out{margin-top:0}
-.raster.out i{background-position:0 0}
-.room-dark{--ink:#EFEAE0;--stone:#B9AF9F;--line:rgb(239 234 224 / .2);--blue:#A9C4E4;position:relative;background:var(--night);color:var(--ink);
-  padding:clamp(24px,2.6vw,40px) 0 clamp(44px,4.4vw,64px);scroll-margin-top:var(--head)}
-.room-dark .more{border-bottom-color:rgb(169 196 228 / .4)}
-.room-dark .more:hover{border-color:var(--blue)}
-.room-dark .film{box-shadow:0 0 0 1px rgb(239 234 224 / .14)}
-.room-dark .title{font-size:clamp(52px,6.2vw,88px);line-height:.95;font-weight:300;color:var(--ink)}
-.aq-head{align-items:end;row-gap:14px}
-.aq-head>div:first-child{grid-column:1 / span 4}
-.aq-head>div:last-child{grid-column:5 / span 8;padding-bottom:6px}
-.aq-head .kind{margin-top:10px}
-.aq-main{margin-top:clamp(24px,2.6vw,36px);align-items:stretch;row-gap:24px}
-.aq-main>.film{grid-column:5 / span 8;grid-row:1}
-.aq-text{grid-column:1 / span 4;grid-row:1;display:flex;flex-direction:column;gap:14px;font-size:16px}
-.aq-text .about{color:var(--stone);max-width:none}
-.stand{padding-top:12px;border-top:1px solid var(--line);font-size:14px;color:var(--stone)}
-.stand b{display:block;margin-bottom:4px;font-size:12px;font-weight:400;letter-spacing:.06em;text-transform:uppercase;color:var(--ink)}
-.aq-text .links{display:flex;flex-direction:column;align-items:flex-start;gap:2px}
-.aq-text .more{margin-top:4px}
-.aq-how{margin-top:auto;padding-top:18px;font:330 clamp(19px,1.5vw,22px)/1.35 var(--serif);letter-spacing:-.01em;color:var(--ink);text-wrap:pretty}
-.steps3{margin:clamp(28px,3vw,44px) 0 0}
-.steps3-row{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--cols)}
-.steps3-row figure{margin:0}
-.steps3-row img{width:100%;height:auto;aspect-ratio:16/10;object-fit:cover;box-shadow:0 0 0 1px rgb(239 234 224 / .1)}
-.steps3-row figcaption{display:flex;gap:10px;align-items:baseline;margin-top:10px;font-size:13px;letter-spacing:.06em;text-transform:uppercase;color:var(--stone)}
-.steps3-row figcaption i{font-style:normal;color:var(--blue)}
-
-/* the header is a pane of the night while it lies over the dark room */
-.top.solid.dark{background:rgb(16 13 12 / .97);color:#EFEAE0;box-shadow:0 1px 0 rgb(239 234 224 / .12)}
-.top.solid.dark a:focus-visible{outline-color:#EFEAE0}
-
-/* Diese Seite: the page's own trick, compressed; it opens once on the still frame, the clouds move only when asked */
-.bau{padding-top:clamp(56px,5.6vw,84px);padding-bottom:clamp(112px,10vw,156px)}      /* room for the lowest corner of the taken-apart stack and its shadow */
-/* nothing on the paper ever paints over the sky of the landing */
-.paper{overflow:clip}
-.land{z-index:2;min-height:calc(100vh - var(--foot,0px) + 4px);min-height:calc(100svh - var(--foot,0px) + 4px)}      /* 4 px over: no line of paper above the sky at the very end */
-.explain{grid-column:1 / span 6}
-.world{grid-column:7 / span 6}
-.explain h2{font-size:clamp(34px,3.3vw,50px);line-height:1.02}
-.explain>p{margin-top:14px}
-.legend{margin-top:18px}
-.legend li{grid-template-columns:28px auto 1fr;align-items:center;gap:0 12px;padding:8px 0}
-.legend i{grid-row:auto}
-.legend span{width:fit-content;justify-self:start;font-size:14px;line-height:1.35}
-.bau-ctl{margin-top:16px}
-.world{margin-bottom:0;align-self:center}
-
-.copy{font-size:15px}
-
-@media (max-width:1160px){
-  .facts li:last-child:nth-child(odd){grid-column:1 / -1;border-right:0}      /* three facts in two columns: the last one takes the whole row */
-}
-@media (max-width:1000px){
-  .me{grid-column:10 / span 3}
-  .intro-text{grid-column:1 / span 8}
-  .case-text>.about,.case-text>.note{grid-column:1 / -1}
-  .case-text>.note{margin-top:12px}
-  .ps-text .about,.zeilen{grid-column:1 / -1}
-  .aq-head>div:first-child,.aq-head>div:last-child{grid-column:1 / -1}
-  .aq-main>.film{grid-column:1 / -1;grid-row:1}
-  .aq-text{grid-column:1 / -1;grid-row:2}
-  .aq-how{margin-top:6px;padding-top:0}
-  .sl-copy,.sl-media{grid-column:1 / -1}
-  .world{margin:clamp(40px,8vw,72px) auto 0}
-  .explain,.world,.takes-text,.takes-stage{grid-column:1 / -1}
-  .case-head>div:first-child,.case-head>div:last-child{grid-column:1 / -1}
-  .work-head h2,.work-head .lead{grid-column:1 / -1}
-  .work-head .lead{margin-top:6px}
-  .bau{padding-bottom:180px}      /* the stack sits under the text here: its corner and shadow need more room below */
-}
-@media (max-width:760px){
-  .hero{min-height:420px}
-  .varnish{background-image:url(img/p4/firnis-1600.webp)}      /* the craquelure at phone size: 140 KB instead of 488 KB */
-  .hero h1 br{display:none}
-  /* portrait beside the eyebrow and the availability line, the sentence below */
-  /* the strip under the sky ends on the fold (hero 72 + strip 28), on a hairline; the sentence starts below it */
-  .intro{display:grid;grid-template-columns:1fr 96px;grid-template-rows:repeat(2,minmax(calc(14vh - 1px),auto));grid-template-rows:repeat(2,minmax(calc(14svh - 1px),auto));column-gap:16px;padding-top:0;
-    background:linear-gradient(var(--line),var(--line)) var(--gutter) calc(28svh - 1px) / calc(100% - var(--gutter) * 2) 1px no-repeat}
-  .intro-text{display:contents}
-  .me{grid-column:2;grid-row:1 / span 2;width:96px;margin:0;align-self:center}
-  .intro-text>.eyebrow{grid-column:1;grid-row:1;align-self:end;margin:0;font-size:12px;line-height:1.35}
-  .avail{grid-column:1;grid-row:2;align-self:start;display:block;min-height:0;margin-top:6px;padding:0;border:0;font-size:15px;line-height:1.4}
-  .avail i{display:inline-block;margin:0 8px 0 0;vertical-align:2px}
-  .say,.status,.facts{grid-column:1 / -1}
-  .say{margin-top:22px;font-size:clamp(24px,6.6vw,30px)}
-  .work{padding-top:48px}
-  /* each project: title, then its film, then the words */
-  .case,.room-dark>.wrap{display:flex;flex-direction:column}
-  .case-head,.aq-head,.aq-main,.ps-duo{display:contents}
-  .case>*,.room-dark>.wrap>*{order:6}
-  .case-head>div:first-child,.aq-head>div:first-child{order:0;margin-bottom:14px}
-  .case>.film,.ps-duo>figure:first-child,.aq-main>.film{order:1}
-  .case>.chapters{order:2}
-  .case>.chap-say{order:3}
-  .case-head>div:last-child,.aq-head>div:last-child{order:4;margin-top:18px;padding-bottom:0}
-  .ps-duo>figure:last-child,.aq-text{order:5;margin-top:24px}
-  .grow{display:none}      /* on the phone both windows are full width already; the demo opens from its own button */
-  .ps-duo.wide>figure:not(.big){display:block}      /* on the phone both are full width already: the window stays where it is, only its controls come up */
-  .demo-bar{flex-wrap:wrap;height:auto;row-gap:0}
-  .dclose{order:4;width:100%;text-align:left}
-  /* the eight chapters wrap onto three short rows: all in reach, nothing scrolls away */
-  .chapters{display:flex;flex-wrap:wrap;overflow:visible;gap:0 18px;padding:2px 0 4px;-webkit-mask-image:none;mask-image:none}
-  .chapters button,.chapters button:nth-child(even),.chapters button:last-child{flex:none;height:40px;line-height:40px;padding:0;margin:0;border:0;scroll-snap-align:none}
-  .chap-say{min-height:4.5em}
-  .dirs-row,.zeilen-row{grid-auto-flow:column;grid-template-columns:none;grid-auto-columns:72%;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;
-    margin:0 calc(var(--gutter) * -1);padding:0 var(--gutter);scroll-padding:0 var(--gutter)}
-  .dirs-row::-webkit-scrollbar,.zeilen-row::-webkit-scrollbar{display:none}
-  .dirs-row>figure,.zeilen-row>figure{scroll-snap-align:start}
-  .zeilen-row{grid-auto-columns:56%}
-  .steps3-row{gap:8px}
-  .steps3-row figcaption{display:block;margin-top:6px;font-size:11px;line-height:1.3;letter-spacing:.04em}
-  .steps3-row figcaption i{margin-right:4px}
-  .raster{margin-top:72px}
-  .room-dark .title{font-size:clamp(52px,15vw,72px)}
-  .app .demo{left:8px;bottom:8px}
-  .sl-grid,.sl-copy{display:contents}
-  .sl-title{order:0;margin-bottom:14px}
-  .sl-media{order:1}
-  .sl-lead{order:2;margin-top:16px}
-  .sl-note{order:3;margin-top:12px}
-  .sl-links{order:4;margin-top:10px}
-  .sl-grid.playing .sl-media{width:100%}
-  .sl-grid.playing .sl-stage{aspect-ratio:auto;height:min(74svh,600px);width:calc(100% + var(--gutter) * 2);margin:0 calc(var(--gutter) * -1);box-shadow:0 1px 0 rgb(24 22 19 / .12),0 -1px 0 rgb(24 22 19 / .12)}
-  .sl-play,.sl-loading{left:10px;bottom:10px;height:40px;padding:0 15px 0 13px;font-size:13px}
-  .sl-tabs button{padding:0 12px}
-  .sl-tabs button:first-child{padding-left:0}
-  .sl-bar .dclose{order:0;width:auto}
-  .explain h2{font-size:clamp(32px,8.6vw,40px)}
-  .legend li{grid-template-columns:28px 1fr}
-  .legend span{grid-column:2}
-  /* after the 1000 px rule, so the tilted stack keeps its room above and below */
-  .world{--gap:min(104px,13vh);width:calc(100% - 16px);margin:clamp(112px,28vw,140px) 0 clamp(44px,10vw,72px) 16px}
-  .bau{padding-bottom:clamp(72px,18vw,88px)}
-}
-@media (max-width:420px){
-  .top nav .opt{display:none}
-  .reach{flex-wrap:nowrap;gap:0 14px;margin-top:18px}      /* side by side: the paragraph can stand lower, in the paler sky */
-  .reach .btn{height:48px;padding:0 16px;gap:10px}
-  .copy{height:40px}
-}
-/* a short phone: heading, words, button and the city all above the footer */
-@media (max-width:760px) and (max-height:740px){
-  .land-in{padding-top:calc(var(--head) + 14px);padding-bottom:10px}
-  .land h2{font-size:clamp(36px,10.6vw,44px)}
-  .land-in p{margin-top:10px;font-size:15px;line-height:1.45}
-  .reach{margin-top:14px}
-  .city-box{--ch:clamp(140px,40vw,180px);margin-top:-20px}
-  .foot{padding:12px 0 calc(12px + env(safe-area-inset-bottom));font-size:13px;line-height:1.45}
-  .foot a{padding:6px 0 2px}
-  .calm-text{min-height:36px;margin:0;padding:6px 0 2px}
-  .foot .credit{margin-top:4px;font-size:11px;line-height:1.4}
-}
-@media (prefers-reduced-motion:reduce){
-  .moving{display:none}
-  .hero .veil,.tk,.btn,.copy span,.ly{transition:none}
-  .hero.ready h1{animation:none}
-  .cloudy .mist{display:none}
-  .hero .ink .mask,.land .lk .mask{opacity:.4}
-  .hint::after{animation:none}
-  .city-box{transform:none}
-}
-@media (forced-colors:active){ .mist,.grain{display:none} }
-</style>
-</head>
+window.EFE_I18N={moveClouds:'Wolken bewegen',stopClouds:'Wolken anhalten',copied:'Adresse kopiert: ',copyFail:'Kopieren nicht möglich. Die Adresse ist ',assemble:'Zusammensetzen',takeApart:'Zerlegen',today:'Heute',version:'Fassung ',playFilm:'Film {n} abspielen',pauseFilm:'Film {n} anhalten'};</script><style>@font-face{font-family:'Newsreader';font-style:normal;font-weight:300 350;font-display:swap;src:url(fonts/opt/newsreader-normal-opt.2462776a.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2197,U+2212,U+2215,U+2264-2265,U+FEFF,U+FFFD}@font-face{font-family:'Schibsted Grotesk';font-style:normal;font-weight:400 500;font-display:swap;src:url(fonts/opt/schibsted-grotesk-opt.44fe0581.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2197,U+2212,U+2215,U+2264-2265,U+FEFF,U+FFFD} :root{--canvas:#EFEAE0;--ink:#181613;--stone:#6B645A;--line:#D8D0C3;--blue:#1F3F6E;--ground:#24201C;--night:#100D0C;--serif:"Newsreader","Iowan Old Style",Georgia,serif;--sans:"Schibsted Grotesk","Helvetica Neue",Arial,sans-serif;--wrap:1280px;--gutter:clamp(20px,3.6vw,48px);--cols:clamp(16px,2vw,28px);--head:64px;--sky:url(data:image/webp;base64,UklGRq4AAABXRUJQVlA4IKIAAABQBQCdASogABIAPslSnkunpKKhsAwA8BkJQBOnKCqDwxAdIxUczcz8NhvA6GSism/wTYAAziuSUtoipex1804XCVsoJzJhRhgdd5huVyShQTCtfpeeOdgjUqtcPjeMHLZdSMxNSYJ+HbHcjZAyvfeO4R6YZQj5xsgNj2Hx5Wso7z9jewsUY0WF0d+Sa/I+F1BBCw0Ll9IMW2e/+/x8xqgAAAA=) 50% 100%/cover no-repeat,linear-gradient(180deg,#4f79a4 0%,#86a4c1 65%,#b5c6d4 100%)}*{box-sizing:border-box}html{-webkit-text-size-adjust:100%;scrollbar-width:none;background:var(--canvas)}html::-webkit-scrollbar,body::-webkit-scrollbar{display:none}html,body{overflow-x:clip}body{margin:0;background:var(--canvas);color:var(--ink);font:400 17px/1.55 var(--sans);-webkit-font-smoothing:antialiased}img,canvas,video{display:block;max-width:100%}a{color:inherit}p{margin:0}h1,h2,h3,h4{margin:0;font-family:var(--serif);font-weight:300;font-optical-sizing:auto;letter-spacing:-.03em;text-wrap:balance}:focus-visible{outline:2px solid var(--blue);outline-offset:3px}.wrap{max-width:var(--wrap);margin:0 auto;padding:0 var(--gutter)}.grid{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:var(--cols)}.skip{position:fixed;left:12px;top:-60px;z-index:40;padding:10px 16px;background:var(--ink);color:var(--canvas);text-decoration:none;font-size:15px}.skip:focus{top:12px}#skysrc{position:fixed;left:0;top:0;width:2px;height:2px;opacity:0;pointer-events:none} .top{position:fixed;z-index:30;left:0;right:0;top:0;height:var(--head);color:#FBF9F4;transition:background-color .3s,box-shadow .3s,color .3s}.top::before{content:"";position:absolute;inset:0 0 -56px;background:linear-gradient(rgb(18 30 48 / .64),rgb(18 30 48 / .34) 48%,transparent);pointer-events:none;transition:opacity .3s;clip-path:inset(0 0 var(--cut,0px) 0)}.top .wrap{position:relative;height:100%;display:flex;justify-content:space-between;align-items:center;gap:16px}.top a{text-decoration:none;color:inherit}.top:not(.solid) a{text-shadow:0 1px 3px rgb(14 24 40 / .56),0 2px 14px rgb(14 24 40 / .48)}.name{font:500 17px/1 var(--sans);letter-spacing:-.01em;padding:12px 0}.top nav{display:flex;gap:clamp(18px,2.2vw,32px);font-size:15px}.top nav a{padding:12px 0;background:linear-gradient(currentColor,currentColor) 0 calc(100% - 8px)/0 1px no-repeat;transition:background-size .25s}.top nav a:hover{background-size:100% 1px}.top nav .lang{min-width:44px;margin-right:-12px;text-align:center}.top.solid{background:rgb(239 234 224 / .98);color:var(--ink)}.top.solid.past{box-shadow:0 1px 0 var(--line)}.top.solid::before{opacity:0}.top:not(.solid) a:focus-visible{outline-color:#FBF9F4}.top.solid.dark{background:rgb(16 13 12 / .98);color:#EFEAE0;box-shadow:0 1px 0 rgb(239 234 224 / .12)}.top.solid.dark a:focus-visible{outline-color:#EFEAE0} .sky{position:absolute;inset:0;isolation:isolate}.sky canvas{position:absolute;inset:0;width:100%;height:100%}canvas[data-sky]:not(.drawn){visibility:hidden}.ink{position:absolute;inset:0}.js .ink{background:#000;mix-blend-mode:screen}html:not(.js) .hero{background:linear-gradient(#3d6590,#7f9fbe 62%,#EFEAE0)}html:not(.js) .l-sky{background:linear-gradient(#3d6590,#8fa9c4)}html:not(.js) .varnish,html:not(.js) .mask-still,html:not(.js) [data-calm],html:not(.js) .pp,html:not(.js) #bautoggle,html:not(.js) .scrub,html:not(.js) .chapters,html:not(.js) .sl-play,html:not(.js) .sl-tabs,html:not(.js) .sl-loading{display:none}.ink .mask,.ink .mask-still{mix-blend-mode:multiply;pointer-events:none}.sky-still,.mask-still{position:absolute;inset:0;width:100%;height:100%;max-width:none;object-fit:cover;object-position:50% 100%}@media (orientation:portrait){.sky-still,.mask-still{object-position:28% 100%}}.hero .ink .mask,.hero .ink .mask-still{opacity:.7}@media (max-width:760px){.hero .ink .mask,.hero .ink .mask-still{opacity:.74}}#herosky:not(.live) canvas{visibility:hidden}#herosky .pic{transition:opacity .45s}#herosky:not(.live) .pic{opacity:0}#herosky.live .mask.drawn+.mask-still{display:none}.varnish{position:absolute;inset:0;background:center/cover no-repeat;mix-blend-mode:multiply;pointer-events:none;opacity:0;transition:opacity .8s}.varnish-on .varnish{background-image:url(img/firnis.8dd7ffd3.webp);opacity:1}@supports not (mix-blend-mode:screen){.js .ink{background:none}.ink .mask,.ink .mask-still,.varnish{display:none}} .hero{position:relative;height:100vh;height:100svh;min-height:520px;overflow:clip;background:var(--sky)}.hero .sky{background:var(--sky);transform:translate3d(0,calc(var(--sy,0) * 1px),0)}.hero h1{position:absolute;left:0;right:0;top:23%;padding:0 var(--gutter);text-align:center;color:#fff;font-size:clamp(46px,7.6vw,136px);line-height:.95;opacity:calc(1 - var(--hf,0))}.hint{position:absolute;z-index:4;left:50%;bottom:22px;display:flex;flex-direction:column;align-items:center;gap:10px;padding:8px;transform:translateX(-50%);font-size:13px;letter-spacing:.06em;text-transform:uppercase;color:var(--stone);text-decoration:none;opacity:calc(1 - var(--g,0) * 4)}.hint::after{content:"";width:1px;height:34px;background:linear-gradient(var(--stone),transparent);transform-origin:0 0;animation:drip 2.4s cubic-bezier(.6,0,.3,1) infinite}.calm{position:absolute;z-index:4;right:max(var(--gutter),calc((100vw - var(--wrap)) / 2 + var(--gutter)));bottom:18px;width:44px;height:44px;padding:0;border:1px solid rgb(107 100 90 / .35);border-radius:50%;background:rgb(239 234 224 / .6);color:var(--stone);cursor:pointer;opacity:calc(1 - var(--g,0) * 3)}.calm::before,.calm::after{content:"";position:absolute;top:15px;width:3px;height:12px;background:currentColor}.calm::before{left:17px}.calm::after{left:23px}.calm.off::before{left:18px;width:0;height:0;border-style:solid;border-width:6px 0 6px 10px;border-color:transparent transparent transparent currentColor;background:none}.calm.off::after{display:none}.calm:hover{color:var(--ink);border-color:var(--ink)}.hint:focus-visible,.calm:focus-visible{opacity:1}.hero.calmed .hint::after,.hero.scrolled .hint::after{animation:none}@keyframes drip{0%{transform:scaleY(0)}55%{transform:scaleY(1);opacity:1}100%{transform:scaleY(1);opacity:0}}@media (max-width:760px){:root{--head:56px}.name{font-size:16px}.top nav{gap:12px;font-size:14px}.top nav .lang{margin-right:-14px}.hero{min-height:420px}.hero h1{top:24%;font-size:clamp(44px,12.4vw,84px)}.hero h1 br{display:none}.varnish-on .varnish{background-image:url(img/p4/firnis-1600.af57e31d.webp)}}@media (max-width:420px){.top nav .opt{display:none}}@media (prefers-reduced-motion:reduce){.hero .ink .mask,.hero .ink .mask-still{opacity:.4}.hint::after{animation:none}#herosky .pic,.varnish{transition:none}}</style><link rel="stylesheet" href="assets/app.030326a0.css"><script defer src="assets/app.104c82b8.js"></script></head>
 <body>
 <a class="skip" href="#inhalt">Zum Inhalt</a>
 <video id="skysrc" muted loop playsinline preload="auto" aria-hidden="true"></video>
-
 <header class="top" id="top">
-  <div class="wrap">
-    <a class="name" href="#hero">Efe Seyhan</a>
-    <nav aria-label="Seite">
-      <a href="#arbeiten">Arbeiten</a>
-      <a class="opt" href="#technik">Diese Seite</a>
-      <a href="#kontakt">Kontakt</a>
-      <a class="lang" href="en/" lang="en" hreflang="en" aria-label="EN, English version">EN</a>
-    </nav>
-  </div>
+<div class="wrap">
+<a class="name" href="#hero">Efe Seyhan</a>
+<nav aria-label="Seite">
+<a href="#arbeiten">Arbeiten</a>
+<a class="opt" href="#technik">Diese Seite</a>
+<a href="#kontakt">Kontakt</a>
+<a class="lang" href="en/" lang="en" hreflang="en" aria-label="EN, English version">EN</a>
+</nav>
+</div>
 </header>
-
 <main>
 <section class="hero" id="hero" data-scene>
-  <div class="sky" id="herosky">
-    <canvas class="pic" data-sky="pic" data-axp=".28"></canvas>
-    <div class="ink">
-      <h1>Ich entwerfe Websites <br>und baue sie selbst.</h1>
-      <canvas class="mask" data-sky="mask" data-axp=".28"></canvas>
-    </div>
-    <i class="varnish"></i>
-  </div>
-  <div class="veil" aria-hidden="true"></div>
-  <a class="hint" href="#arbeiten">Arbeiten ansehen</a>
-  <button class="calm" id="calm" type="button" aria-label="Wolken anhalten" data-calm></button>
-</section>
-
-<div class="paper" id="paper" data-scene>
-  <i class="grain" aria-hidden="true"></i>
-
-  <section class="intro wrap grid" id="inhalt" tabindex="-1" aria-label="Über mich">
-    <p class="avail"><i aria-hidden="true"></i>Student in Wien · offen für eine Teilzeitstelle im Studio (bis 20&nbsp;Std./Woche) oder Projektarbeit</p>
-    <figure class="me">
-      <img src="img/efe.webp" srcset="img/p4/efe-440.webp 440w, img/efe.webp 880w" sizes="(max-width:760px) 96px, (max-width:1000px) 25vw, 196px" width="880" height="1100" fetchpriority="low" decoding="async" alt="Porträt von Efe Seyhan vor einer hölzernen Tür">
-    </figure>
-    <div class="intro-text">
-      <p class="eyebrow">Webdesign und Creative Development</p>
-      <p class="status">Ich entwerfe interaktive Websites und baue sie selbst, von der ersten Idee bis zum fertigen Code: 3D-Szenen, Bewegung, kleine Werkzeuge und Spiele.</p>
-      <ul class="facts">
-        <li><span>Ort</span><b>Wien</b></li>
-        <li><span>Sprachen</span><b>DE · EN · RU</b></li>
-        <li><span>Werkzeuge</span><b>JS · WebGL · Blender · Rust</b></li>
-        <li><span>Mehr</span><b><a href="cv/Efe-Seyhan-Lebenslauf-DE.pdf">Lebenslauf (PDF)</a> · <a href="https://github.com/omgisgithub">GitHub</a></b></li>
-      </ul>
-    </div>
-  </section>
-
-  <section class="work" id="arbeiten" aria-labelledby="arbeiten-h">
-    <div class="wrap">
-      <div class="work-head">
-        <h2 id="arbeiten-h">Arbeiten</h2>
-        <p class="lead">Drei Websites und ein Spiel, entworfen und gebaut von mir. Die Filme zeigen die echten Seiten, aufgenommen im Browser.</p>
-      </div>
-    </div>
-
-    <article class="case wrap" id="uslovie" aria-labelledby="uslovie-h">
-      <div class="case-head grid">
-        <div>
-          <h3 id="uslovie-h">uslovie</h3>
-          <p class="kind">Für einen Freund, 2026 · Idee, Design, 3D und Code</p>
-        </div>
-        <div>
-          <p class="case-line">Eine Landingpage für die Vorbereitungskurse eines befreundeten Nachhilfelehrers: Mathematik für die Prüfung am Vorstudienlehrgang in Wien.</p>
-          <p class="links"><a class="more" href="https://uslovie.efe.works">uslovie.efe.works</a><a class="more" href="#fassungen">Sechs Fassungen des ersten Bildes</a></p>
-        </div>
-      </div>
-      <div class="film" data-film>
-        <video muted loop playsinline preload="none" poster="img/film-uslovie-poster.webp" data-src="img/p4/film-uslovie-1600.mp4" data-small="img/p4/film-uslovie-960.mp4" aria-label="Film der Website uslovie: vom dunklen Prüfungstisch über das Aufgabenblatt bis zum Tisch auf einem Hügel über den Wolken"></video>
-        <a class="go" href="https://uslovie.efe.works" tabindex="-1" aria-hidden="true"><span>Seite öffnen ↗</span></a>
-        <button class="pp" type="button" data-name="uslovie" aria-label="Film uslovie anhalten"></button>
-      </div>
-      <div class="chapters" role="group" aria-label="Kapitel des Films" data-d="44">
-        <button type="button" data-t="0" data-say="Beim Scrollen fährt die Kamera auf das Aufgabenblatt zu, bis das Blatt selbst zur Seite wird.">Prüfungstisch</button>
-        <button type="button" data-t="4.9" data-say="Eine echte EPM-Aufgabe auf Deutsch, mit Timer und drei Stufen Hilfe, von der Markierung bis zur ganzen Übersetzung ins Russische.">Aufgabe</button>
-        <button type="button" data-t="9.7" data-seek="11.9" data-say="Ein Wort ändert die Antwort: Aus „höchstens“ wird „mehr als“, das ≤ wird durchgestrichen und durch > ersetzt, und aus 200 Minuten werden 201.">Wortfalle</button>
-        <button type="button" data-t="18.4" data-say="Ein Musterbogen mit acht Themen, Häkchen und Notizen von Hand zeigt, wo in der Prüfung die Punkte verloren gehen.">Diagnose</button>
-        <button type="button" data-t="21.6" data-say="Vom ersten Tag bis zur Prüfung: Die Hilfe verschwindet in vier Schritten, bis nur der deutsche Text bleibt.">Lernplan</button>
-        <button type="button" data-t="28.1" data-say="Das blaue Band öffnet sich zu einem Himmel mit ziehenden Wolken, darin der Preis, die Bedingungen und die Geld-zurück-Garantie.">Preis</button>
-        <button type="button" data-t="32.0" data-say="Das Prüfungsblatt kommt korrigiert zurück, und der Stift setzt nacheinander Lösung, sechs von sechs Punkten und „Bestanden“.">Bestanden</button>
-        <button type="button" data-t="36.7" data-say="Das Blatt fliegt in den Himmel und landet auf demselben Tisch, jetzt auf einem Hügel über den Wolken.">Hügel</button>
-        <i class="prog"></i>
-      </div>
-      <p class="chap-say" id="chap-say" aria-live="polite"><b>Prüfungstisch.</b> Beim Scrollen fährt die Kamera auf das Aufgabenblatt zu, bis das Blatt selbst zur Seite wird.</p>
-      <div class="case-text grid">
-        <p class="about">Meine Idee: den Weg zur bestandenen Prüfung als kurzen Film erzählen, vom dunklen Prüfungstisch über das Aufgabenblatt bis zu demselben Tisch auf einem Hügel über den Wolken. Gewünscht war nur eine schöne Seite. Die Aufgaben sind auf Deutsch, die Hinweise auf Russisch.</p>
-        <p class="note">Die Szene ist ein Blender-Skript: Tisch, Gras und Wolkenmeer entstehen aus Code. Die Löwenzahnrosetten im Gras sind ein Modell von Poly Haven. Der Inhalt bleibt auch ohne JavaScript lesbar.</p>
-        <figure class="dirs">
-          <div class="dirs-row">
-            <figure><img src="img/p4/dir-cyanotypie-720.webp" width="720" height="480" loading="lazy" decoding="async" alt="Verworfener Entwurf: die Seite als Blaupause, weiße Linien und Schrift auf Preußischblau"><figcaption>Blaupause</figcaption></figure>
-            <figure><img src="img/p4/dir-zeichnung-720.webp" width="720" height="480" loading="lazy" decoding="async" alt="Verworfener Entwurf: die Seite als technische Zeichnung mit Schriftfeld und Bemaßungslinien"><figcaption>Zeichnung</figcaption></figure>
-            <figure><img src="img/p4/dir-lampe-720.webp" width="720" height="480" loading="lazy" decoding="async" alt="Verworfener Entwurf: dunkle Seite, nur ein Lichtkegel unter dem Finger macht die Aufgabe lesbar"><figcaption>Taschenlampe</figcaption></figure>
-          </div>
-          <figcaption>Drei Richtungen, die es nicht geworden sind.</figcaption>
-        </figure>
-      </div>
-
-      <section class="takes grid" id="fassungen" aria-labelledby="takes-h">
-        <div class="takes-text">
-          <p class="eyebrow">uslovie · Werkstatt</p>
-          <h4 id="takes-h">Sechs Fassungen, bis das Licht stimmt</h4>
-          <p class="takes-lead">Das erste Bild der Seite, vom flachen CSS bis zum Render von heute. Jede Fassung liegt genau über der vorigen.</p>
-          <div class="takes-copy">
-            <p class="sr" role="status" id="takes-say"></p>
-            <p class="tk on"><b>Fassung 1</b> Flach in CSS gezeichnet. Auf dem Blatt läuft noch ein Timer.</p>
-            <p class="tk"><b>Fassung 2</b> Der erste Render aus Blender. Sauber, aber steril: Das Licht kommt gerade von oben.</p>
-            <p class="tk"><b>Fassung 3</b> Die Kamera geht in die Schräge. Licht von der Seite, Kratzer im Holz.</p>
-            <p class="tk"><b>Fassung 4</b> Der Raum wird dunkler, das Blatt liegt mit einer Welle auf dem Tisch.</p>
-            <p class="tk"><b>Fassung 5</b> Der Stift bekommt eine blaue Kappe, das Blatt ein Karomuster.</p>
-            <p class="tk"><b>Heute</b> Das Blatt ist voll beschrieben. Die Kamera fährt hinein, und das Blatt wird zur Seite.</p>
-          </div>
-        </div>
-        <div class="takes-stage">
-          <figure class="takes-frame" id="takes">
-            <img src="img/tag-1-1600.webp" srcset="img/p4/tag-1-960.webp 960w, img/tag-1-1600.webp 1600w" sizes="(max-width:1000px) 100vw, 680px" width="1600" height="881" loading="lazy" decoding="async" alt="Fassung 1: ein flach gezeichnetes Blatt mit Stift auf einem Tisch aus einem dunklen Verlauf">
-            <img src="img/tag-2-1600.webp" srcset="img/p4/tag-2-960.webp 960w, img/tag-2-1600.webp 1600w" sizes="(max-width:1000px) 100vw, 680px" width="1600" height="881" loading="lazy" decoding="async" alt="Fassung 2: Blatt und Stift von oben auf einem hellen Holztisch, gleichmäßig ausgeleuchtet">
-            <img src="img/tag-3-1600.webp" srcset="img/p4/tag-3-960.webp 960w, img/tag-3-1600.webp 1600w" sizes="(max-width:1000px) 100vw, 680px" width="1600" height="881" loading="lazy" decoding="async" alt="Fassung 3: schräger Blick auf den Tisch, Licht von der Seite, Kratzer im Holz">
-            <img src="img/tag-4-1600.webp" srcset="img/p4/tag-4-960.webp 960w, img/tag-4-1600.webp 1600w" sizes="(max-width:1000px) 100vw, 680px" width="1600" height="881" loading="lazy" decoding="async" alt="Fassung 4: dunklerer Raum, das Blatt liegt mit einer leichten Welle auf dem Tisch">
-            <img src="img/tag-5-1600.webp" srcset="img/p4/tag-5-960.webp 960w, img/tag-5-1600.webp 1600w" sizes="(max-width:1000px) 100vw, 680px" width="1600" height="881" loading="lazy" decoding="async" alt="Fassung 5: Stift mit blauer Kappe, blasses Karomuster auf dem Blatt, dunkle Bildränder">
-            <img src="img/tag-6-1600.webp" srcset="img/p4/tag-6-960.webp 960w, img/tag-6-1600.webp 1600w" sizes="(max-width:1000px) 100vw, 680px" width="1600" height="881" loading="lazy" decoding="async" alt="Heute: ein voll beschriebenes Aufgabenblatt und ein blauer Kugelschreiber auf einem dunklen Prüfungstisch">
-          </figure>
-          <div class="scrub" id="scrub">
-            <input type="range" min="0" max="5" step="1" value="0" aria-label="Fassung" aria-valuetext="Fassung 1">
-            <div class="scrub-track"><i></i><b></b></div>
-            <div class="steps" role="group" aria-label="Fassungen">
-              <button type="button" tabindex="-1" aria-label="Fassung 1">1</button><button type="button" tabindex="-1" aria-label="Fassung 2">2</button><button type="button" tabindex="-1" aria-label="Fassung 3">3</button><button type="button" tabindex="-1" aria-label="Fassung 4">4</button><button type="button" tabindex="-1" aria-label="Fassung 5">5</button><button type="button" tabindex="-1">Heute</button>
-            </div>
-          </div>
-        </div>
-      </section>
-    </article>
-
-    <article class="case wrap ps" id="pitchside" aria-labelledby="pitchside-h">
-      <div class="case-head grid">
-        <div>
-          <h3 id="pitchside-h">Pitchside</h3>
-          <p class="kind">Eigenes Projekt · App und Website</p>
-        </div>
-        <div>
-          <p class="case-line">Eine Desktop-App in Rust für den Handel auf den Live-Fußballmärkten von Polymarket, mit Orderbuch, Aufzeichnung und Wiederholung, und die Website dazu. Die Orderausführung ist bisher nur gegen eine lokale Test-Börse erprobt.</p>
-          <p class="links"><a class="more" href="https://pitchside.efe.works">pitchside.efe.works</a></p>
-        </div>
-      </div>
-      <div class="ps-duo" id="ps-duo">
-        <figure>
-          <div class="film" data-film>
-            <video muted loop playsinline preload="none" data-poster="img/p4/fresh/poster-pitchside-paper.webp" data-src="img/p4/fresh/film-pitchside-paper-1120.mp4" data-small="img/p4/fresh/film-pitchside-paper-640.mp4" aria-label="Film der Website Pitchside: eine helle Titelseite wie aus der Zeitung, ein Tornetz in Tusche kippt beim Tor zur Zeitlinie des Kurscharts, dann die Seite von oben nach unten"></video>
-            <a class="go" href="https://pitchside.efe.works" tabindex="-1" aria-hidden="true"><span>Seite öffnen ↗</span></a>
-            <button class="pp" type="button" data-name="Pitchside" aria-label="Film Pitchside anhalten"></button>
-            <button class="grow" type="button" aria-label="Film der Website größer ansehen" title="Film der Website größer ansehen"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M9.5 2.5h4v4M13.5 2.5 9 7M6.5 13.5h-4v-4M2.5 13.5 7 9"/></svg></button>
-          </div>
-          <div class="demo-bar" hidden data-on="Film anhalten" data-off="Film abspielen" data-of="von">
-            <button class="dp" type="button" aria-label="Film anhalten"></button>
-            <div class="dtrack"><input type="range" min="0" max="20" step="0.1" value="0" aria-label="Stelle im Film"><i></i></div>
-            <span class="dtime" aria-hidden="true">0:00</span>
-            <button class="dclose" type="button">Film schließen</button>
-          </div>
-          <figcaption><b>Die Website.</b> Eine Titelseite wie aus der Zeitung: Beim Tor kippt ein Tornetz in Tusche zur Zeitlinie des Kurscharts, und weiter unten spielt man eine aufgezeichnete Partie im Terminal selbst durch.</figcaption>
-        </figure>
-        <figure>
-          <div class="app" id="app" data-video="img/p4/pitchside-demo-current.mp4" data-label="Demo der App Pitchside: Elfmeter, drei Limits unter dem Torpreis und Füllung beim 1:0 im aktuellen Fenster">
-            <img src="img/p4/pitchside-app-current-960.webp" srcset="img/p4/pitchside-app-current-960.webp 960w, img/p4/pitchside-app-current.webp 1440w" sizes="(max-width:760px) 100vw, 600px" width="1440" height="900" loading="lazy" decoding="async" alt="Das Fenster der App Pitchside: links die Spiele, in der Mitte Spielstand, Kurse, Kursverlauf mit dem Tor und das Orderbuch, rechts Risikolimits und Automatiken">
-            <button class="demo" type="button" id="demo" aria-describedby="demo-cap">Demo abspielen · 0:15</button>
-            <button class="grow" type="button" aria-label="Demo größer ansehen" title="Demo größer ansehen"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M9.5 2.5h4v4M13.5 2.5 9 7M6.5 13.5h-4v-4M2.5 13.5 7 9"/></svg></button>
-          </div>
-          <div class="demo-bar" id="demo-bar" hidden data-on="Demo anhalten" data-off="Demo abspielen" data-of="von">
-            <button class="dp" type="button" aria-label="Demo anhalten"></button>
-            <div class="dtrack"><input type="range" min="0" max="15.0" step="0.1" value="0" aria-label="Stelle im Demo-Video"><i></i></div>
-            <span class="dtime" aria-hidden="true">0:00 / 0:15</span>
-            <button class="dclose" type="button">Demo schließen</button>
-          </div>
-          <figcaption id="demo-cap"><b>Die App.</b> Das aktuelle Fenster bei der Wiederholung der Demo-Partie: Elfmeter, drei Limits unter dem Torpreis, Füllung beim 1:0.</figcaption>
-        </figure>
-      </div>
-      <div class="ps-text grid">
-        <div class="about">
-          <p>Ein natives Fenster in Rust und egui, eine Datei, ohne Electron. Jeder Start beginnt im Papiermodus, echtes Geld erst nach Limits und dem getippten Wort LIVE.</p>
-          <ul class="specline" aria-label="Kurz"><li>Rust</li><li>egui</li><li>Eine Datei</li><li>Papiermodus zuerst</li></ul>
-        </div>
-        <figure class="zeilen">
-          <div class="zeilen-row">
-            <figure><div class="z"><img src="img/p4/zeilen-hero.webp" width="680" height="720" loading="lazy" decoding="async" alt="Ein Fußball, gezeichnet aus waagrechten hellen Zeilen"></div><figcaption>Ball</figcaption></figure>
-            <figure><div class="z"><img src="img/p4/zeilen-goal.webp" width="720" height="604" loading="lazy" decoding="async" alt="Das Orderbuch als Relief aus Zeilen, beim Tor schießen die Ausschläge hoch"></div><figcaption>Orderbuch</figcaption></figure>
-            <figure><div class="z"><img src="img/p4/zeilen-replay.webp" width="720" height="623" loading="lazy" decoding="async" alt="Ein Tornetz aus Zeilen, in das der Ball eine Delle drückt"></div><figcaption>Tornetz</figcaption></figure>
-          </div>
-          <figcaption class="cap">Aus der ersten, dunklen Fassung der Website: Ball, Orderbuch und Tornetz bestehen aus denselben Zeilen.</figcaption>
-        </figure>
-      </div>
-    </article>
-    <div class="raster in" aria-hidden="true"><i style="--t:0.5"></i><i style="--t:0.8"></i><i style="--t:1.1"></i><i style="--t:1.5"></i><i style="--t:1.9"></i><i style="--t:2.3"></i><i style="--t:2.7"></i><i style="--t:3.1"></i><i style="--t:3.5"></i><i style="--t:4"></i></div>
-    <article class="room-dark" id="aruaq" aria-labelledby="aruaq-h">
-      <div class="wrap">
-        <div class="grid aq-head">
-          <div>
-            <h3 class="title" id="aruaq-h">Aruaq</h3>
-            <p class="kind">Für einen Freund, 2026 · Design und Code</p>
-          </div>
-          <div>
-            <p class="case-line">Ein Freund wollte in Almaty eigene Partys veranstalten und bat um eine Underground-Seite, die trotzdem gut aussieht. Daraus wurde ein Marmorengel aus hellen Punkten, über den der Cursor wie Kerzenlicht wandert.</p>
-          </div>
-        </div>
-        <div class="grid aq-main">
-          <div class="film" data-film>
-            <video muted loop playsinline preload="none" data-poster="img/p4/poster-aruaq.webp" data-src="img/p4/film-aruaq-960.mp4" data-small="img/p4/film-aruaq-640.mp4" aria-label="Film der Website Aruaq: ein Marmorengel aus hellen Punkten, den das Licht des Cursors abtastet, dann die Nächte, die Masken der Künstler und ein rotes Herz"></video>
-            <a class="go" href="https://aruaq.efe.works" tabindex="-1" aria-hidden="true"><span>Seite öffnen ↗</span></a>
-            <button class="pp" type="button" data-name="Aruaq" aria-label="Film Aruaq anhalten"></button>
-          </div>
-          <div class="aq-text">
-            <p class="about">Die Seite ist fast schwarz. Erst das Licht unter dem Cursor zeigt, was auf ihr steht.</p>
-            <p class="stand"><b>Arbeitsstand</b>Gestaltung und Technik sind fertig, Namen und Tickets noch Platzhalter. Die Bilder wurden für das Projekt generiert.</p>
-            <p class="links"><a class="more" href="https://aruaq.efe.works">aruaq.efe.works</a><a class="more" href="https://aruaq.efe.works/case">Fallstudie: wie der Engel entsteht</a></p>
-            <p class="aq-how" id="aq-how">Nichts im Bild bewegt sich. Nur das Licht wird neu berechnet: Tiefe, Flächenneigung, Schatten, dann ein Bit pro Punkt.</p>
-          </div>
-        </div>
-        <figure class="steps3" aria-describedby="aq-how">
-          <div class="steps3-row">
-            <figure><img src="img/p4/aruaq-foto.webp" width="800" height="500" loading="lazy" decoding="async" alt="Das generierte Ausgangsbild: ein steinerner Engel mit gesenktem Kopf und Flügeln"><figcaption><i>1</i> Generiertes Ausgangsbild</figcaption></figure>
-            <figure><img src="img/p4/aruaq-tiefe.webp" width="800" height="500" loading="lazy" decoding="async" alt="Dieselbe Figur als Tiefenkarte: nahe Flächen hell, ferne dunkel"><figcaption><i>2</i> Tiefenkarte</figcaption></figure>
-            <figure><img src="img/p4/aruaq-punkte.webp" width="800" height="500" loading="lazy" decoding="async" alt="Der Engel auf der fertigen Seite, nur aus hellen Punkten auf Schwarz, darüber der Schriftzug Aruaq"><figcaption><i>3</i> Punkte</figcaption></figure>
-          </div>
-        </figure>
-      </div>
-    </article>
-    <div class="raster out" aria-hidden="true"><i style="--t:4"></i><i style="--t:3.5"></i><i style="--t:3.1"></i><i style="--t:2.7"></i><i style="--t:2.3"></i><i style="--t:1.9"></i><i style="--t:1.5"></i><i style="--t:1.1"></i><i style="--t:0.8"></i><i style="--t:0.5"></i></div>
-
-    <article class="case wrap sl" id="slopoly" aria-labelledby="slopoly-h">
-      <div class="sl-grid grid" id="sl-grid">
-        <div class="sl-copy">
-          <div class="sl-title">
-            <h3 id="slopoly-h">SLOPOLY</h3>
-            <p class="kind">Eigenes Projekt, 2026 · Spieldesign, Code und Ton</p>
-          </div>
-          <p class="sl-lead">Ein Parodie-Brettspiel über die KI-Blase: Labs kaufen, GPUs bauen, AGI ausrufen. Bei 100&nbsp;% platzt die Blase und der VC-Winter beginnt. Allein gegen drei Bots oder im Raum zu zweit bis zu sechst.</p>
-          <p class="sl-note">Die Spiellogik ist reines TypeScript ohne Framework, Räume laufen auf Cloudflare Durable Objects, die Geräusche kommen aus ElevenLabs. Jedes Feld, jede Karte und jeder Bot-Satz ist selbst geschrieben.</p>
-          <p class="sl-links"><a class="more" href="https://slopoly.efe.works" target="_blank" rel="noopener">slopoly.efe.works</a></p>
-        </div>
-        <div class="sl-media" id="sl-media">
-          <div class="sl-stage" id="sl-stage" data-src="https://slopoly.efe.works/?intro=0" data-title="SLOPOLY — spielbares Brettspiel über die KI-Blase">
-            <div class="sl-view" data-sl-view="0">
-              <img src="img/p4/slopoly-board-1600.webp" srcset="img/p4/slopoly-board-960.webp 960w, img/p4/slopoly-board-1600.webp 1600w, img/p4/slopoly-board-2400.webp 2400w" sizes="(max-width:1000px) 100vw, 800px" width="1600" height="1000" loading="lazy" decoding="async" alt="Das SLOPOLY-Brett mitten im Spiel: vierzig Felder am Rand mit KI-Firmen als Grundstücken, in der Mitte Cap Table und Spielverlauf, rechts ein blaues Feld mit dem HYPE-Stapel und der Blase bei 25&nbsp;%">
-            </div>
-            <div class="sl-view" data-sl-view="1" hidden>
-              <img src="img/p4/slopoly-winter-960.webp" srcset="img/p4/slopoly-winter-960.webp 960w, img/p4/slopoly-winter-1440.webp 1440w" sizes="(max-width:1000px) 100vw, 800px" width="960" height="600" loading="lazy" decoding="async" alt="Das Brett nach dem Platzen der Blase, in Grautönen, mit dem Winterzähler W01">
-            </div>
-            <div class="sl-view sl-duo" data-sl-view="2" hidden>
-              <img src="img/p4/slopoly-phone-480.webp" srcset="img/p4/slopoly-phone-480.webp 480w, img/p4/slopoly-phone-720.webp 720w" sizes="(max-width:1000px) 50vw, 400px" width="480" height="600" loading="lazy" decoding="async" alt="SLOPOLY auf dem Handy: oben Blase und Runway, darunter Schlagzeile und Spieler">
-              <img src="img/p4/slopoly-memo-480.webp" srcset="img/p4/slopoly-memo-480.webp 480w, img/p4/slopoly-memo-720.webp 720w" sizes="(max-width:1000px) 50vw, 400px" width="480" height="600" loading="lazy" decoding="async" alt="Ein Exit Memo: Endstand, Gründertyp und eine kleine Karte des Bretts">
-            </div>
-            <button class="sl-play" type="button" id="sl-play">Hier spielen</button>
-            <span class="sl-loading" aria-hidden="true">Spiel wird geladen …</span>
-            <noscript><a class="go" href="https://slopoly.efe.works"><span>Spiel öffnen ↗</span></a></noscript>
-          </div>
-          <div class="sl-tabs" id="sl-tabs" role="tablist" aria-label="Ansichten von SLOPOLY">
-            <button type="button" role="tab" aria-selected="true" data-v="0" data-cap="Vierzig KI-Firmen am Rand, Cap Table und Verlauf in der Mitte, daneben die Blase auf dem Weg zu 100 %.">Brett</button>
-            <button type="button" role="tab" aria-selected="false" data-v="1" data-cap="Bei 100 % platzt die Blase: das Brett verliert seine Farbe und der VC-Winter beginnt.">VC-Winter</button>
-            <button type="button" role="tab" aria-selected="false" data-v="2" data-cap="Auf dem Handy wird das Brett zur Liste; am Ende steht ein Exit Memo im Format 4:5 zum Teilen.">Handy &amp; Exit Memo</button>
-          </div>
-          <p class="sl-cap" id="sl-cap">Vierzig KI-Firmen am Rand, Cap Table und Verlauf in der Mitte, daneben die Blase auf dem Weg zu 100&nbsp;%.</p>
-          <div class="sl-bar" id="sl-bar" hidden>
-            <span class="sl-hint">Echtes Spiel · allein gegen drei Bots oder im eigenen Raum</span>
-            <span class="sl-bar-actions">
-              <a class="more" href="https://slopoly.efe.works" target="_blank" rel="noopener">In neuem Tab öffnen</a>
-              <button class="dclose" type="button" id="sl-close">Spiel schließen</button>
-            </span>
-          </div>
-        </div>
-      </div>
-    </article>
-  </section>
-
-  <section class="bau wrap grid" id="technik" aria-labelledby="bau-h">
-    <div class="explain">
-      <p class="eyebrow">Diese Seite</p>
-      <h2 id="bau-h">So verschwindet die Schrift hinter den Wolken</h2>
-      <p>Ein Video, zweimal benutzt: einmal als Bild und einmal als Maske, die für jedes Pixel weiß, ob dort gerade eine Wolke ist.</p>
-      <ol class="legend">
-        <li data-l="1"><i>1</i><button class="pick" type="button" aria-pressed="false" aria-describedby="pick-say">Maske</button><span>Dasselbe Video, nur noch Wolke oder Himmel.</span></li>
-        <li data-l="2"><i>2</i><button class="pick" type="button" aria-pressed="false" aria-describedby="pick-say">Text</button><span>Echte Schrift, man kann sie markieren.</span></li>
-        <li data-l="3"><i>3</i><button class="pick" type="button" aria-pressed="false" aria-describedby="pick-say">Himmel</button><span>Die neu gemalten Wolken, im selben Bild wie die Maske.</span></li>
-      </ol>
-      <p class="sr" id="pick-say">Hebt die Ebene im Bild hervor.</p>
-      <div class="bau-ctl"><button type="button" id="bautoggle">Zerlegen</button><span>Kein WebGL, keine Bibliothek.</span></div>
-    </div>
-    <div class="world" id="world" aria-hidden="true">
-      <div class="stack" id="stack">
-        <div class="ly l-sky">
-          <div class="sky">
-            <canvas class="pic" data-sky="pic"></canvas>
-            <div class="ink"><b>Ich entwerfe Websites <br>und baue sie selbst.</b><canvas class="mask" data-sky="mask"></canvas></div>
-            <i class="varnish"></i>
-          </div>
-        </div>
-        <div class="ly l-txt"><b>Ich entwerfe Websites <br>und baue sie selbst.</b></div>
-        <div class="ly l-msk"><canvas data-sky="mask"></canvas></div>
-        <i class="axis"></i><i class="axis"></i><i class="axis"></i><i class="axis"></i>
-        <i class="tag" style="--z:1"><b>1</b></i>
-        <i class="tag" style="--z:0"><b>2</b></i>
-        <i class="tag" style="--z:-1"><b>3</b></i>
-      </div>
-    </div>
-    <svg class="lines" id="lines" aria-hidden="true"><path pathLength="1"/><path pathLength="1"/><path pathLength="1"/></svg>
-  </section>
+<div class="sky" id="herosky">
+<img class="sky-still" src="img/himmel/opt/sky-still-1280.242076fe.webp" srcset="img/himmel/opt/sky-still-960.d3e4549d.webp 960w, img/himmel/opt/sky-still-1280.242076fe.webp 1280w, img/himmel/opt/sky-still-1920.3bd753b4.webp 1920w, img/himmel/opt/sky-still-2560.7816ceee.webp 2560w" sizes="100vw" width="1280" height="720" fetchpriority="high" decoding="sync" alt="" aria-hidden="true">
+<canvas class="pic" data-sky="pic" data-axp=".28"></canvas>
+<div class="ink">
+<h1>Ich entwerfe Websites <br>und baue sie selbst.</h1>
+<canvas class="mask" data-sky="mask" data-axp=".28"></canvas>
+<img class="mask-still" src="img/himmel/opt/sky-mask-640.bd246104.webp" width="640" height="360" fetchpriority="high" decoding="async" alt="" aria-hidden="true">
 </div>
-
+<i class="varnish"></i>
+</div>
+<a class="hint" href="#arbeiten">Arbeiten ansehen</a>
+<button class="calm" id="calm" type="button" aria-label="Wolken anhalten" data-calm></button>
+</section>
+<div class="paper" id="paper" data-scene>
+<section class="intro wrap grid" id="inhalt" tabindex="-1" aria-label="Über mich">
+<p class="avail"><i aria-hidden="true"></i>Student in Wien · offen für eine Teilzeitstelle im Studio (bis 20&nbsp;Std./Woche) oder Projektarbeit</p>
+<figure class="me">
+<img src="img/efe.06999a73.webp" srcset="img/p4/efe-440.116f45bf.webp 440w, img/efe.06999a73.webp 880w" sizes="(max-width:760px) 96px, (max-width:1000px) 25vw, 196px" width="880" height="1100" loading="lazy" fetchpriority="low" decoding="async" alt="Porträt von Efe Seyhan vor einer hölzernen Tür">
+</figure>
+<div class="intro-text">
+<p class="eyebrow">Webdesign und Creative Development</p>
+<p class="status">Ich entwerfe interaktive Websites und baue sie selbst, von der ersten Idee bis zum fertigen Code: 3D-Szenen, Bewegung, kleine Werkzeuge und Spiele.</p>
+<ul class="facts">
+<li><span>Ort</span><b>Wien</b></li>
+<li><span>Sprachen</span><b>DE · EN · RU</b></li>
+<li><span>Werkzeuge</span><b>JS · WebGL · Blender · Rust</b></li>
+<li><span>Mehr</span><b><a href="cv/Efe-Seyhan-Lebenslauf-DE.pdf">Lebenslauf (PDF)</a> · <a href="https://github.com/omgisgithub">GitHub</a></b></li>
+</ul>
+</div>
+</section>
+<section class="work" id="arbeiten" aria-labelledby="arbeiten-h">
+<div class="wrap">
+<div class="work-head">
+<h2 id="arbeiten-h">Arbeiten</h2>
+<p class="lead">Drei Websites und ein Spiel, entworfen und gebaut von mir. Die Filme zeigen die echten Seiten, aufgenommen im Browser.</p>
+</div>
+</div>
+<article class="case wrap" id="uslovie" aria-labelledby="uslovie-h">
+<div class="case-head grid">
+<div>
+<h3 id="uslovie-h">uslovie</h3>
+<p class="kind">Für einen Freund, 2026 · Idee, Design, 3D und Code</p>
+</div>
+<div>
+<p class="case-line">Eine Landingpage für die Vorbereitungskurse eines befreundeten Nachhilfelehrers: Mathematik für die Prüfung am Vorstudienlehrgang in Wien.</p>
+<p class="links"><a class="more" href="https://uslovie.efe.works">uslovie.efe.works</a><a class="more" href="#fassungen">Sechs Fassungen des ersten Bildes</a></p>
+</div>
+</div>
+<div class="film" data-film>
+<video muted loop playsinline preload="none" data-poster="img/film-uslovie-poster.a51b228b.webp" data-media="uslovie" aria-label="Film der Website uslovie: vom dunklen Prüfungstisch über das Aufgabenblatt bis zum Tisch auf einem Hügel über den Wolken"></video>
+<a class="go" href="https://uslovie.efe.works" tabindex="-1" aria-hidden="true"><span>Seite öffnen ↗</span></a>
+<button class="pp" type="button" data-name="uslovie" aria-label="Film uslovie anhalten"></button>
+</div>
+<div class="chapters" role="group" aria-label="Kapitel des Films" data-d="44">
+<button type="button" data-t="0" data-say="Beim Scrollen fährt die Kamera auf das Aufgabenblatt zu, bis das Blatt selbst zur Seite wird.">Prüfungstisch</button>
+<button type="button" data-t="4.9" data-say="Eine echte EPM-Aufgabe auf Deutsch, mit Timer und drei Stufen Hilfe, von der Markierung bis zur ganzen Übersetzung ins Russische.">Aufgabe</button>
+<button type="button" data-t="9.7" data-seek="11.9" data-say="Ein Wort ändert die Antwort: Aus „höchstens“ wird „mehr als“, das ≤ wird durchgestrichen und durch > ersetzt, und aus 200 Minuten werden 201.">Wortfalle</button>
+<button type="button" data-t="18.4" data-say="Ein Musterbogen mit acht Themen, Häkchen und Notizen von Hand zeigt, wo in der Prüfung die Punkte verloren gehen.">Diagnose</button>
+<button type="button" data-t="21.6" data-say="Vom ersten Tag bis zur Prüfung: Die Hilfe verschwindet in vier Schritten, bis nur der deutsche Text bleibt.">Lernplan</button>
+<button type="button" data-t="28.1" data-say="Das blaue Band öffnet sich zu einem Himmel mit ziehenden Wolken, darin der Preis, die Bedingungen und die Geld-zurück-Garantie.">Preis</button>
+<button type="button" data-t="32.0" data-say="Das Prüfungsblatt kommt korrigiert zurück, und der Stift setzt nacheinander Lösung, sechs von sechs Punkten und „Bestanden“.">Bestanden</button>
+<button type="button" data-t="36.7" data-say="Das Blatt fliegt in den Himmel und landet auf demselben Tisch, jetzt auf einem Hügel über den Wolken.">Hügel</button>
+<i class="prog"></i>
+</div>
+<p class="chap-say" id="chap-say" aria-live="polite"><b>Prüfungstisch.</b> Beim Scrollen fährt die Kamera auf das Aufgabenblatt zu, bis das Blatt selbst zur Seite wird.</p>
+<div class="case-text grid">
+<p class="about">Meine Idee: den Weg zur bestandenen Prüfung als kurzen Film erzählen, vom dunklen Prüfungstisch über das Aufgabenblatt bis zu demselben Tisch auf einem Hügel über den Wolken. Gewünscht war nur eine schöne Seite. Die Aufgaben sind auf Deutsch, die Hinweise auf Russisch.</p>
+<p class="note">Die Szene ist ein Blender-Skript: Tisch, Gras und Wolkenmeer entstehen aus Code. Die Löwenzahnrosetten im Gras sind ein Modell von Poly Haven. Der Inhalt bleibt auch ohne JavaScript lesbar.</p>
+<figure class="dirs">
+<div class="dirs-row">
+<figure><img data-src="img/p4/dir-cyanotypie-720.74643892.webp" width="720" height="480" loading="lazy" decoding="async" alt="Verworfener Entwurf: die Seite als Blaupause, weiße Linien und Schrift auf Preußischblau"><noscript><img src="img/p4/dir-cyanotypie-720.74643892.webp" width="720" height="480" loading="lazy" decoding="async" alt="Verworfener Entwurf: die Seite als Blaupause, weiße Linien und Schrift auf Preußischblau"></noscript><figcaption>Blaupause</figcaption></figure>
+<figure><img data-src="img/p4/dir-zeichnung-720.17e50bde.webp" width="720" height="480" loading="lazy" decoding="async" alt="Verworfener Entwurf: die Seite als technische Zeichnung mit Schriftfeld und Bemaßungslinien"><noscript><img src="img/p4/dir-zeichnung-720.17e50bde.webp" width="720" height="480" loading="lazy" decoding="async" alt="Verworfener Entwurf: die Seite als technische Zeichnung mit Schriftfeld und Bemaßungslinien"></noscript><figcaption>Zeichnung</figcaption></figure>
+<figure><img data-src="img/p4/dir-lampe-720.c29c59a7.webp" width="720" height="480" loading="lazy" decoding="async" alt="Verworfener Entwurf: dunkle Seite, nur ein Lichtkegel unter dem Finger macht die Aufgabe lesbar"><noscript><img src="img/p4/dir-lampe-720.c29c59a7.webp" width="720" height="480" loading="lazy" decoding="async" alt="Verworfener Entwurf: dunkle Seite, nur ein Lichtkegel unter dem Finger macht die Aufgabe lesbar"></noscript><figcaption>Taschenlampe</figcaption></figure>
+</div>
+<figcaption>Drei Richtungen, die es nicht geworden sind.</figcaption>
+</figure>
+</div>
+<section class="takes grid" id="fassungen" aria-labelledby="takes-h">
+<div class="takes-text">
+<p class="eyebrow">uslovie · Werkstatt</p>
+<h4 id="takes-h">Sechs Fassungen, bis das Licht stimmt</h4>
+<p class="takes-lead">Das erste Bild der Seite, vom flachen CSS bis zum Render von heute. Jede Fassung liegt genau über der vorigen.</p>
+<div class="takes-copy">
+<p class="sr" role="status" id="takes-say"></p>
+<p class="tk on"><b>Fassung 1</b> Flach in CSS gezeichnet. Auf dem Blatt läuft noch ein Timer.</p>
+<p class="tk"><b>Fassung 2</b> Der erste Render aus Blender. Sauber, aber steril: Das Licht kommt gerade von oben.</p>
+<p class="tk"><b>Fassung 3</b> Die Kamera geht in die Schräge. Licht von der Seite, Kratzer im Holz.</p>
+<p class="tk"><b>Fassung 4</b> Der Raum wird dunkler, das Blatt liegt mit einer Welle auf dem Tisch.</p>
+<p class="tk"><b>Fassung 5</b> Der Stift bekommt eine blaue Kappe, das Blatt ein Karomuster.</p>
+<p class="tk"><b>Heute</b> Das Blatt ist voll beschrieben. Die Kamera fährt hinein, und das Blatt wird zur Seite.</p>
+</div>
+</div>
+<div class="takes-stage">
+<figure class="takes-frame" id="takes">
+<img src="img/tag-1-1600.f8f496dd.webp" srcset="img/p4/tag-1-960.55b351b9.webp 960w, img/tag-1-1600.f8f496dd.webp 1600w" sizes="(max-width:1000px) 100vw, 680px" width="1600" height="881" loading="lazy" decoding="async" alt="Fassung 1: ein flach gezeichnetes Blatt mit Stift auf einem Tisch aus einem dunklen Verlauf">
+<img data-src="img/tag-2-1600.891c82e2.webp" data-srcset="img/p4/tag-2-960.91707bbb.webp 960w, img/tag-2-1600.891c82e2.webp 1600w" sizes="(max-width:1000px) 100vw, 680px" width="1600" height="881" loading="lazy" decoding="async" alt="Fassung 2: Blatt und Stift von oben auf einem hellen Holztisch, gleichmäßig ausgeleuchtet">
+<img data-src="img/tag-3-1600.51de720f.webp" data-srcset="img/p4/tag-3-960.1bdb00be.webp 960w, img/tag-3-1600.51de720f.webp 1600w" sizes="(max-width:1000px) 100vw, 680px" width="1600" height="881" loading="lazy" decoding="async" alt="Fassung 3: schräger Blick auf den Tisch, Licht von der Seite, Kratzer im Holz">
+<img data-src="img/tag-4-1600.213b69a1.webp" data-srcset="img/p4/tag-4-960.728b4d20.webp 960w, img/tag-4-1600.213b69a1.webp 1600w" sizes="(max-width:1000px) 100vw, 680px" width="1600" height="881" loading="lazy" decoding="async" alt="Fassung 4: dunklerer Raum, das Blatt liegt mit einer leichten Welle auf dem Tisch">
+<img data-src="img/tag-5-1600.9a32f7c5.webp" data-srcset="img/p4/tag-5-960.e8c69ee7.webp 960w, img/tag-5-1600.9a32f7c5.webp 1600w" sizes="(max-width:1000px) 100vw, 680px" width="1600" height="881" loading="lazy" decoding="async" alt="Fassung 5: Stift mit blauer Kappe, blasses Karomuster auf dem Blatt, dunkle Bildränder">
+<img data-src="img/tag-6-1600.2993e7f1.webp" data-srcset="img/p4/tag-6-960.89b9cc4a.webp 960w, img/tag-6-1600.2993e7f1.webp 1600w" sizes="(max-width:1000px) 100vw, 680px" width="1600" height="881" loading="lazy" decoding="async" alt="Heute: ein voll beschriebenes Aufgabenblatt und ein blauer Kugelschreiber auf einem dunklen Prüfungstisch">
+</figure>
+<div class="scrub" id="scrub">
+<input type="range" min="0" max="5" step="1" value="0" aria-label="Fassung" aria-valuetext="Fassung 1">
+<div class="scrub-track"><i></i><span class="scrub-knob"><b></b></span></div>
+<div class="steps" role="group" aria-label="Fassungen">
+<button type="button" tabindex="-1" aria-label="Fassung 1">1</button><button type="button" tabindex="-1" aria-label="Fassung 2">2</button><button type="button" tabindex="-1" aria-label="Fassung 3">3</button><button type="button" tabindex="-1" aria-label="Fassung 4">4</button><button type="button" tabindex="-1" aria-label="Fassung 5">5</button><button type="button" tabindex="-1">Heute</button>
+</div>
+</div>
+</div>
+</section>
+</article>
+<article class="case wrap ps" id="pitchside" aria-labelledby="pitchside-h">
+<div class="case-head grid">
+<div>
+<h3 id="pitchside-h">Pitchside</h3>
+<p class="kind">Eigenes Projekt · App und Website</p>
+</div>
+<div>
+<p class="case-line">Eine Desktop-App in Rust für den Handel auf den Live-Fußballmärkten von Polymarket, mit Orderbuch, Aufzeichnung und Wiederholung, und die Website dazu. Die Orderausführung ist bisher nur gegen eine lokale Test-Börse erprobt.</p>
+<p class="links"><a class="more" href="https://pitchside.efe.works">pitchside.efe.works</a></p>
+</div>
+</div>
+<div class="ps-duo" id="ps-duo">
+<figure>
+<div class="film" data-film>
+<video muted loop playsinline preload="none" data-poster="img/opt/img/poster-pitchside-paper.ff43fe7c.webp" data-media="pitchside" aria-label="Film der Website Pitchside: eine helle Titelseite wie aus der Zeitung, ein Tornetz in Tusche kippt beim Tor zur Zeitlinie des Kurscharts, dann die Seite von oben nach unten"></video>
+<a class="go" href="https://pitchside.efe.works" tabindex="-1" aria-hidden="true"><span>Seite öffnen ↗</span></a>
+<button class="pp" type="button" data-name="Pitchside" aria-label="Film Pitchside anhalten"></button>
+<button class="grow" type="button" aria-label="Film der Website größer ansehen" title="Film der Website größer ansehen"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M9.5 2.5h4v4M13.5 2.5 9 7M6.5 13.5h-4v-4M2.5 13.5 7 9"/></svg></button>
+</div>
+<div class="demo-bar" hidden data-on="Film anhalten" data-off="Film abspielen" data-of="von">
+<button class="dp" type="button" aria-label="Film anhalten"></button>
+<div class="dtrack"><input type="range" min="0" max="20" step="0.1" value="0" aria-label="Stelle im Film"><i></i></div>
+<span class="dtime" aria-hidden="true">0:00</span>
+<button class="dclose" type="button">Film schließen</button>
+</div>
+<figcaption><b>Die Website.</b> Eine Titelseite wie aus der Zeitung: Beim Tor kippt ein Tornetz in Tusche zur Zeitlinie des Kurscharts, und weiter unten spielt man eine aufgezeichnete Partie im Terminal selbst durch.</figcaption>
+</figure>
+<figure>
+<div class="app" id="app" data-media="demo" data-label="Demo der App Pitchside: Elfmeter, drei Limits unter dem Torpreis und Füllung beim 1:0 im aktuellen Fenster">
+<img src="img/p4/pitchside-app-current-960.77e17e75.webp" srcset="img/p4/pitchside-app-current-960.77e17e75.webp 960w, img/p4/pitchside-app-current.9a239e53.webp 1440w" sizes="(max-width:760px) 100vw, 600px" width="1440" height="900" loading="lazy" decoding="async" alt="Das Fenster der App Pitchside: links die Spiele, in der Mitte Spielstand, Kurse, Kursverlauf mit dem Tor und das Orderbuch, rechts Risikolimits und Automatiken">
+<button class="demo" type="button" id="demo" aria-describedby="demo-cap">Demo abspielen · 0:15</button>
+<button class="grow" type="button" aria-label="Demo größer ansehen" title="Demo größer ansehen"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M9.5 2.5h4v4M13.5 2.5 9 7M6.5 13.5h-4v-4M2.5 13.5 7 9"/></svg></button>
+</div>
+<div class="demo-bar" id="demo-bar" hidden data-on="Demo anhalten" data-off="Demo abspielen" data-of="von">
+<button class="dp" type="button" aria-label="Demo anhalten"></button>
+<div class="dtrack"><input type="range" min="0" max="15.0" step="0.1" value="0" aria-label="Stelle im Demo-Video"><i></i></div>
+<span class="dtime" aria-hidden="true">0:00 / 0:15</span>
+<button class="dclose" type="button">Demo schließen</button>
+</div>
+<figcaption id="demo-cap"><b>Die App.</b> Das aktuelle Fenster bei der Wiederholung der Demo-Partie: Elfmeter, drei Limits unter dem Torpreis, Füllung beim 1:0.</figcaption>
+</figure>
+</div>
+<div class="ps-text grid">
+<div class="about">
+<p>Ein natives Fenster in Rust und egui, eine Datei, ohne Electron. Jeder Start beginnt im Papiermodus, echtes Geld erst nach Limits und dem getippten Wort LIVE.</p>
+<ul class="specline" aria-label="Kurz"><li>Rust</li><li>egui</li><li>Eine Datei</li><li>Papiermodus zuerst</li></ul>
+</div>
+<figure class="zeilen">
+<div class="zeilen-row">
+<figure><div class="z"><img src="img/p4/zeilen-hero.211d2acf.webp" width="680" height="720" loading="lazy" decoding="async" alt="Ein Fußball, gezeichnet aus waagrechten hellen Zeilen"></div><figcaption>Ball</figcaption></figure>
+<figure><div class="z"><img src="img/p4/zeilen-goal.5389c696.webp" width="720" height="604" loading="lazy" decoding="async" alt="Das Orderbuch als Relief aus Zeilen, beim Tor schießen die Ausschläge hoch"></div><figcaption>Orderbuch</figcaption></figure>
+<figure><div class="z"><img src="img/p4/zeilen-replay.b8d119cc.webp" width="720" height="623" loading="lazy" decoding="async" alt="Ein Tornetz aus Zeilen, in das der Ball eine Delle drückt"></div><figcaption>Tornetz</figcaption></figure>
+</div>
+<figcaption class="cap">Aus der ersten, dunklen Fassung der Website: Ball, Orderbuch und Tornetz bestehen aus denselben Zeilen.</figcaption>
+</figure>
+</div>
+</article>
+<div class="raster in" aria-hidden="true"><i style="--t:0.5"></i><i style="--t:0.8"></i><i style="--t:1.1"></i><i style="--t:1.5"></i><i style="--t:1.9"></i><i style="--t:2.3"></i><i style="--t:2.7"></i><i style="--t:3.1"></i><i style="--t:3.5"></i><i style="--t:4"></i></div>
+<article class="room-dark" id="aruaq" aria-labelledby="aruaq-h">
+<div class="wrap">
+<div class="grid aq-head">
+<div>
+<h3 class="title" id="aruaq-h">Aruaq</h3>
+<p class="kind">Für einen Freund, 2026 · Design und Code</p>
+</div>
+<div>
+<p class="case-line">Ein Freund wollte in Almaty eigene Partys veranstalten und bat um eine Underground-Seite, die trotzdem gut aussieht. Daraus wurde ein Marmorengel aus hellen Punkten, über den der Cursor wie Kerzenlicht wandert.</p>
+</div>
+</div>
+<div class="grid aq-main">
+<div class="film" data-film>
+<video muted loop playsinline preload="none" data-poster="img/opt/img/poster-aruaq-960.552b2d4d.webp" data-media="aruaq" aria-label="Film der Website Aruaq: ein Marmorengel aus hellen Punkten, den das Licht des Cursors abtastet, dann die Nächte, die Masken der Künstler und ein rotes Herz"></video>
+<a class="go" href="https://aruaq.efe.works" tabindex="-1" aria-hidden="true"><span>Seite öffnen ↗</span></a>
+<button class="pp" type="button" data-name="Aruaq" aria-label="Film Aruaq anhalten"></button>
+</div>
+<div class="aq-text">
+<p class="about">Die Seite ist fast schwarz. Erst das Licht unter dem Cursor zeigt, was auf ihr steht.</p>
+<p class="stand"><b>Arbeitsstand</b>Gestaltung und Technik sind fertig, Namen und Tickets noch Platzhalter. Die Bilder wurden für das Projekt generiert.</p>
+<p class="links"><a class="more" href="https://aruaq.efe.works">aruaq.efe.works</a><a class="more" href="https://aruaq.efe.works/case">Fallstudie: wie der Engel entsteht</a></p>
+<p class="aq-how" id="aq-how">Nichts im Bild bewegt sich. Nur das Licht wird neu berechnet: Tiefe, Flächenneigung, Schatten, dann ein Bit pro Punkt.</p>
+</div>
+</div>
+<figure class="steps3" aria-describedby="aq-how">
+<div class="steps3-row">
+<figure><img src="img/p4/aruaq-foto.100bf2a3.webp" width="800" height="500" loading="lazy" decoding="async" alt="Das generierte Ausgangsbild: ein steinerner Engel mit gesenktem Kopf und Flügeln"><figcaption><i>1</i> Generiertes Ausgangsbild</figcaption></figure>
+<figure><img src="img/p4/aruaq-tiefe.6343bd91.webp" width="800" height="500" loading="lazy" decoding="async" alt="Dieselbe Figur als Tiefenkarte: nahe Flächen hell, ferne dunkel"><figcaption><i>2</i> Tiefenkarte</figcaption></figure>
+<figure><img src="img/opt/img/aruaq-punkte.a313a83f.webp" width="800" height="500" loading="lazy" decoding="async" alt="Der Engel auf der fertigen Seite, nur aus hellen Punkten auf Schwarz, darüber der Schriftzug Aruaq"><figcaption><i>3</i> Punkte</figcaption></figure>
+</div>
+</figure>
+</div>
+</article>
+<div class="raster out" aria-hidden="true"><i style="--t:4"></i><i style="--t:3.5"></i><i style="--t:3.1"></i><i style="--t:2.7"></i><i style="--t:2.3"></i><i style="--t:1.9"></i><i style="--t:1.5"></i><i style="--t:1.1"></i><i style="--t:0.8"></i><i style="--t:0.5"></i></div>
+<article class="case wrap sl" id="slopoly" aria-labelledby="slopoly-h">
+<div class="sl-grid grid" id="sl-grid">
+<div class="sl-copy">
+<div class="sl-title">
+<h3 id="slopoly-h">SLOPOLY</h3>
+<p class="kind">Eigenes Projekt, 2026 · Spieldesign, Code und Ton</p>
+</div>
+<p class="sl-lead">Ein Parodie-Brettspiel über die KI-Blase: Labs kaufen, GPUs bauen, AGI ausrufen. Bei 100&nbsp;% platzt die Blase und der VC-Winter beginnt. Allein gegen drei Bots oder im Raum zu zweit bis zu sechst.</p>
+<p class="sl-note">Die Spiellogik ist reines TypeScript ohne Framework, Räume laufen auf Cloudflare Durable Objects, die Geräusche kommen aus ElevenLabs. Jedes Feld, jede Karte und jeder Bot-Satz ist selbst geschrieben.</p>
+<p class="sl-links"><a class="more" href="https://slopoly.efe.works" target="_blank" rel="noopener">slopoly.efe.works</a></p>
+</div>
+<div class="sl-media" id="sl-media">
+<div class="sl-stage" id="sl-stage" data-src="https://slopoly.efe.works/?intro=0" data-title="SLOPOLY — spielbares Brettspiel über die KI-Blase">
+<div class="sl-view" data-sl-view="0">
+<img src="img/opt/img/slopoly-board-1600.1d0f9d82.webp" srcset="img/opt/img/slopoly-board-960.607780dc.webp 960w, img/opt/img/slopoly-board-1600.1d0f9d82.webp 1600w, img/opt/img/slopoly-board-2400.2cf21d5c.webp 2400w" sizes="(max-width:1000px) 100vw, 800px" width="1600" height="1000" loading="lazy" decoding="async" alt="Das SLOPOLY-Brett mitten im Spiel: vierzig Felder am Rand mit KI-Firmen als Grundstücken, in der Mitte Cap Table und Spielverlauf, rechts ein blaues Feld mit dem HYPE-Stapel und der Blase bei 25&nbsp;%">
+</div>
+<div class="sl-view" data-sl-view="1" hidden>
+<img src="img/p4/slopoly-winter-960.60f6efe6.webp" srcset="img/p4/slopoly-winter-960.60f6efe6.webp 960w, img/p4/slopoly-winter-1440.14861e5f.webp 1440w" sizes="(max-width:1000px) 100vw, 800px" width="960" height="600" loading="lazy" decoding="async" alt="Das Brett nach dem Platzen der Blase, in Grautönen, mit dem Winterzähler W01">
+</div>
+<div class="sl-view sl-duo" data-sl-view="2" hidden>
+<img src="img/p4/slopoly-phone-480.246fbec6.webp" srcset="img/p4/slopoly-phone-480.246fbec6.webp 480w, img/p4/slopoly-phone-720.36fd858b.webp 720w" sizes="(max-width:1000px) 50vw, 400px" width="480" height="600" loading="lazy" decoding="async" alt="SLOPOLY auf dem Handy: oben Blase und Runway, darunter Schlagzeile und Spieler">
+<img src="img/p4/slopoly-memo-480.ecc224f0.webp" srcset="img/p4/slopoly-memo-480.ecc224f0.webp 480w, img/p4/slopoly-memo-720.e7311d5f.webp 720w" sizes="(max-width:1000px) 50vw, 400px" width="480" height="600" loading="lazy" decoding="async" alt="Ein Exit Memo: Endstand, Gründertyp und eine kleine Karte des Bretts">
+</div>
+<button class="sl-play" type="button" id="sl-play">Hier spielen</button>
+<span class="sl-loading" aria-hidden="true">Spiel wird geladen …</span>
+<noscript><a class="go" href="https://slopoly.efe.works"><span>Spiel öffnen ↗</span></a></noscript>
+</div>
+<div class="sl-tabs" id="sl-tabs" role="tablist" aria-label="Ansichten von SLOPOLY">
+<button type="button" role="tab" aria-selected="true" data-v="0" data-cap="Vierzig KI-Firmen am Rand, Cap Table und Verlauf in der Mitte, daneben die Blase auf dem Weg zu 100 %.">Brett</button>
+<button type="button" role="tab" aria-selected="false" data-v="1" data-cap="Bei 100 % platzt die Blase: das Brett verliert seine Farbe und der VC-Winter beginnt.">VC-Winter</button>
+<button type="button" role="tab" aria-selected="false" data-v="2" data-cap="Auf dem Handy wird das Brett zur Liste; am Ende steht ein Exit Memo im Format 4:5 zum Teilen.">Handy &amp; Exit Memo</button>
+</div>
+<p class="sl-cap" id="sl-cap">Vierzig KI-Firmen am Rand, Cap Table und Verlauf in der Mitte, daneben die Blase auf dem Weg zu 100&nbsp;%.</p>
+<div class="sl-bar" id="sl-bar" hidden>
+<span class="sl-hint">Echtes Spiel · allein gegen drei Bots oder im eigenen Raum</span>
+<span class="sl-bar-actions">
+<a class="more" href="https://slopoly.efe.works" target="_blank" rel="noopener">In neuem Tab öffnen</a>
+<button class="dclose" type="button" id="sl-close">Spiel schließen</button>
+</span>
+</div>
+</div>
+</div>
+</article>
+</section>
+<section class="bau wrap grid" id="technik" aria-labelledby="bau-h">
+<div class="explain">
+<p class="eyebrow">Diese Seite</p>
+<h2 id="bau-h">So verschwindet die Schrift hinter den Wolken</h2>
+<p>Ein Video, zweimal benutzt: einmal als Bild und einmal als Maske, die für jedes Pixel weiß, ob dort gerade eine Wolke ist.</p>
+<ol class="legend">
+<li data-l="1"><i>1</i><button class="pick" type="button" aria-pressed="false" aria-describedby="pick-say">Maske</button><span>Dasselbe Video, nur noch Wolke oder Himmel.</span></li>
+<li data-l="2"><i>2</i><button class="pick" type="button" aria-pressed="false" aria-describedby="pick-say">Text</button><span>Echte Schrift, man kann sie markieren.</span></li>
+<li data-l="3"><i>3</i><button class="pick" type="button" aria-pressed="false" aria-describedby="pick-say">Himmel</button><span>Die neu gemalten Wolken, im selben Bild wie die Maske.</span></li>
+</ol>
+<p class="sr" id="pick-say">Hebt die Ebene im Bild hervor.</p>
+<div class="bau-ctl"><button type="button" id="bautoggle">Zerlegen</button><span>Kein WebGL, keine Bibliothek.</span></div>
+</div>
+<div class="world" id="world" aria-hidden="true">
+<div class="stack" id="stack">
+<div class="ly l-sky">
+<div class="sky">
+<canvas class="pic" data-sky="pic"></canvas>
+<div class="ink"><b>Ich entwerfe Websites <br>und baue sie selbst.</b><canvas class="mask" data-sky="mask"></canvas></div>
+<i class="varnish"></i>
+</div>
+</div>
+<div class="ly l-txt"><b>Ich entwerfe Websites <br>und baue sie selbst.</b></div>
+<div class="ly l-msk"><canvas data-sky="mask"></canvas></div>
+<i class="axis"></i><i class="axis"></i><i class="axis"></i><i class="axis"></i>
+<i class="tag" style="--z:1"><b>1</b></i>
+<i class="tag" style="--z:0"><b>2</b></i>
+<i class="tag" style="--z:-1"><b>3</b></i>
+</div>
+</div>
+<svg class="lines" id="lines" aria-hidden="true"><path pathLength="1"/><path pathLength="1"/><path pathLength="1"/></svg>
+</section>
+</div>
 <div class="land" id="landing" data-scene>
-  <div class="sky" id="landsky">
-    <canvas class="pic" data-sky="pic" data-ay="1"></canvas>
-    <i class="varnish"></i>
-  </div>
-  <section class="land-in wrap" id="kontakt" aria-labelledby="kontakt-h">
-    <div class="ink lk"><h2 id="kontakt-h">Schreiben Sie mir</h2><canvas class="mask" data-sky="mask" data-ay="1" data-ref="landing"></canvas></div>
-    <p>Für eine Teilzeitstelle, eine Frage zu einer Arbeit oder einen Kaffee in Wien. Ich antworte auf Deutsch, Englisch oder Russisch.</p>
-    <div class="reach">
-      <a class="btn" href="mailto:hallo@efe.works">E-Mail schreiben</a>
-      <button class="copy" type="button" id="copy" aria-label="Adresse hallo@efe.works kopieren"><span class="addr">Adresse kopieren</span><span class="ok">Kopiert</span></button>
-    </div>
-    <p class="sr" role="status" id="copy-say"></p>
-  </section>
-  <div class="city-box" id="city">
-    <img src="img/wien-1920.webp" srcset="img/wien-1920.webp 1920w, img/wien-2560.webp 2560w" sizes="(max-width:760px) 190vw, 100vw" width="2560" height="886" loading="lazy" alt="Wien um 1760, vom Belvedere aus gesehen: in der Mitte der Stephansdom, vorne der Garten des Belvedere. Gemälde von Bernardo Bellotto.">
-    <canvas data-sky="mask" aria-hidden="true"></canvas>
-  </div>
+<div class="sky" id="landsky">
+<canvas class="pic" data-sky="pic" data-ay="1"></canvas>
+<i class="varnish"></i>
+</div>
+<section class="land-in wrap" id="kontakt" aria-labelledby="kontakt-h">
+<div class="ink lk"><h2 id="kontakt-h">Schreiben Sie mir</h2><canvas class="mask" data-sky="mask" data-ay="1" data-ref="landing"></canvas></div>
+<p>Für eine Teilzeitstelle, eine Frage zu einer Arbeit oder einen Kaffee in Wien. Ich antworte auf Deutsch, Englisch oder Russisch.</p>
+<div class="reach">
+<a class="btn" href="mailto:hallo@efe.works">E-Mail schreiben</a>
+<button class="copy" type="button" id="copy" aria-label="Adresse hallo@efe.works kopieren"><span class="addr">Adresse kopieren</span><span class="ok">Kopiert</span></button>
+</div>
+<p class="sr" role="status" id="copy-say"></p>
+</section>
+<div class="city-box" id="city">
+<img src="img/opt/img/wien-1280.18c1cda3.webp" srcset="img/opt/img/wien-960.d44c9294.webp 960w, img/opt/img/wien-1280.18c1cda3.webp 1280w, img/opt/img/wien-1920.edaad232.webp 1920w, img/opt/img/wien-2560.489b8e1b.webp 2560w" sizes="(max-width:760px) 150vw, 100vw" width="2560" height="886" loading="lazy" decoding="async" alt="Wien um 1760, vom Belvedere aus gesehen: in der Mitte der Stephansdom, vorne der Garten des Belvedere. Gemälde von Bernardo Bellotto.">
+<canvas data-sky="mask" aria-hidden="true"></canvas>
+</div>
 </div>
 </main>
-
 <footer class="foot" id="foot">
-    <div class="wrap">
-      <p>Efe Seyhan, Wien · Persönliches Portfolio und Arbeitsproben<br><a href="mailto:hallo@efe.works">hallo@efe.works</a> · <a href="cv/Efe-Seyhan-Lebenslauf-DE.pdf">Lebenslauf (PDF)</a> · <a href="https://github.com/omgisgithub">GitHub</a> · <a href="impressum.html">Impressum</a></p>
-      <p class="credit"><button class="calm-text" type="button" data-calm>Wolken anhalten</button> Bildnachweis: Bernardo Bellotto, Wien, vom Belvedere aus gesehen, um 1760, KHM Wien, gemeinfrei. Wolken: „Wolken über Hof (Saale)“ von PantheraLeo1359531, Wikimedia Commons, CC BY 4.0, neu gemalt.</p>
-    </div>
+<div class="wrap">
+<p>Efe Seyhan, Wien · Persönliches Portfolio und Arbeitsproben<br><a href="mailto:hallo@efe.works">hallo@efe.works</a> · <a href="cv/Efe-Seyhan-Lebenslauf-DE.pdf">Lebenslauf (PDF)</a> · <a href="https://github.com/omgisgithub">GitHub</a> · <a href="impressum.html">Impressum</a></p>
+<p class="credit"><button class="calm-text" type="button" data-calm>Wolken anhalten</button> Bildnachweis: Bernardo Bellotto, Wien, vom Belvedere aus gesehen, um 1760, KHM Wien, gemeinfrei. Wolken: „Wolken über Hof (Saale)“ von PantheraLeo1359531, Wikimedia Commons, CC BY 4.0, neu gemalt.</p>
+</div>
 </footer>
-
-<script>
-(function(){
-  var still=matchMedia('(prefers-reduced-motion: reduce)').matches;
-  var clamp=function(v,a,b){a=a||0;b=b===undefined?1:b;return v<a?a:v>b?b:v;};
-  var smooth=function(a,b,v){v=clamp((v-a)/(b-a));return v*v*(3-2*v);};
-  var $=function(id){return document.getElementById(id);};
-
-  /* ----- the sky source: a "packed" video; the picture fills the top two thirds of each frame,
-     the mask (white = open sky, black = cloud) the left half of the bottom third ----- */
-  var video=$('skysrc'),poster=new Image(),source=null;
-  function region(mask){
-    var W=source.videoWidth||source.naturalWidth,H=source.videoHeight||source.naturalHeight;
-    return mask?[0,H*2/3+1,W/2,H/3-1]:[0,0,W,H*2/3-1];
-  }
-  // canvases marked data-sky show the picture or the mask part of the current frame, cropped like object-fit: cover
-  var targets=[].map.call(document.querySelectorAll('canvas[data-sky]'),function(c){
-    return {c:c,ctx:c.getContext('2d'),mask:c.dataset.sky==='mask',ax:.5,axp:c.dataset.axp?+c.dataset.axp:.5,ay:c.dataset.ay?+c.dataset.ay:1,
-            host:c.closest('[data-scene],.bau'),on:true,ref:c.dataset.ref?document.getElementById(c.dataset.ref):null};
-  });
-  function fit(t){
-    var w0=t.c.offsetWidth,h0=t.c.offsetHeight;      // layout size: a tilted parent must not change it
-    if(!w0||!h0)return;
-    var w=Math.round(Math.min(w0*Math.min(devicePixelRatio||1,2),2560)*(t.mask?.5:1)),h=Math.max(2,Math.round(w*h0/w0));
-    if(t.ref){      // this canvas is a window onto the sky of a bigger box: where it lies in that box, in CSS px
-      var rb=t.ref.getBoundingClientRect(),cb=t.c.getBoundingClientRect();
-      t.rw=rb.width;t.rh=rb.height;t.ox=cb.left-rb.left;t.oy=cb.top-rb.top;t.ow=w0;t.oh=h0;
-    }
-    if(t.c.width!==w||t.c.height!==h){t.c.width=w;t.c.height=h;if(source)paint(t);}      // a resized canvas is blank until drawn again
-  }
-  function paint(t){
-    if(!source||!t.c.width)return;
-    var r=region(t.mask);if(!r[2])return;
-    var ca=t.ref?t.rw/t.rh:t.c.width/t.c.height,sw=r[2],sh=r[3];
-    if(ca>sw/sh)sh=sw/ca;else sw=sh*ca;
-    var x0=r[0]+(r[2]-sw)*t.ax,y0=r[1]+(r[3]-sh)*t.ay;
-    if(t.ref){var k=sw/t.rw;t.ctx.drawImage(source,x0+t.ox*k,y0+t.oy*k,t.ow*k,t.oh*k,0,0,t.c.width,t.c.height);return;}      // the same crop as the box's own sky, cut to this canvas
-    t.ctx.drawImage(source,x0,y0,sw,sh,0,0,t.c.width,t.c.height);
-  }
-
-  /* ----- one small copy of the mask and of the picture per frame, read once, shared by everything the script draws itself ----- */
-  var MW=384,MH=216,mbuf=document.createElement('canvas'),mctx,mdat=null,pdat=null;
-  mbuf.width=MW;mbuf.height=MH*2;mctx=mbuf.getContext('2d',{willReadFrequently:true});
-  var gbuf=document.createElement('canvas'),gctx;gbuf.width=MW;gbuf.height=MH*2;gctx=gbuf.getContext('2d');      // the scale-down stays on the GPU
-  function grab(){
-    if(!source)return false;
-    var rm=region(true),rp=region(false);if(!rm[2])return false;
-    gctx.drawImage(source,rm[0],rm[1],rm[2],rm[3],0,0,MW,MH);
-    gctx.drawImage(source,rp[0],rp[1],rp[2],rp[3],0,MH,MW,MH);
-    mctx.drawImage(gbuf,0,0);
-    var d=mctx.getImageData(0,0,MW,MH*2).data,n=MW*MH,i,j;
-    if(!mdat){mdat=new Float32Array(n);pdat=new Float32Array(n);}
-    for(i=0,j=0;i<n;i++,j+=4)mdat[i]=1-d[j]/255;                                   // cloud: 1 where cloud, 0 in open sky
-    for(i=0;i<n;i++,j+=4)pdat[i]=(d[j]*.3+d[j+1]*.55+d[j+2]*.15)/255;   // the brightness of the picture
-    return true;
-  }
-  function sample(a,u,v){            // bilinear, u and v in 0..1 over the frame
-    var x=clamp(u)*(MW-1),y=clamp(v)*(MH-1),x0=x|0,y0=y|0,x1=x0<MW-1?x0+1:x0,y1=y0<MH-1?y0+1:y0,fx=x-x0,fy=y-y0;
-    var a0=a[y0*MW+x0],a1=a[y0*MW+x1],b0=a[y1*MW+x0],b1=a[y1*MW+x1];
-    return (a0+(a1-a0)*fx)*(1-fy)+(b0+(b1-b0)*fx)*fy;
-  }
-  /* ----- mist: the same clouds drift across a big dark heading; painted from the picture, kept in a warm ivory range ----- */
-  var mists=[].map.call(document.querySelectorAll('.cloudy'),function(h,i){
-    var c=document.createElement('canvas');c.className='mist';c.setAttribute('aria-hidden','true');h.appendChild(c);
-    return {h:h,c:c,ctx:c.getContext('2d'),img:null,w:0,h0:0,mx:+h.dataset.mx||.4,my:+h.dataset.my||.4,ph:i*1.7,on:false,top:0};
-  });
-  function mistSize(m){
-    var cw=m.c.offsetWidth,ch=m.c.offsetHeight;if(!cw||!ch)return;
-    var w=Math.round(cw/5),h=Math.max(8,Math.round(ch/5));
-    if(m.c.width!==w||m.c.height!==h){m.c.width=w;m.c.height=h;m.img=m.ctx.createImageData(w,h);m.w=w;m.h0=h;}
-  }
-  function mistDraw(m,now){
-    if(!mdat||!m.img)return;
-    var w=m.w,h=m.h0,d=m.img.data,k=0,asp=w/h*9/16;
-    var du=.42,dv=Math.min(.9,du/asp);
-    // a slow wind on top of the clouds' own movement, and a little drift with the scroll, so a hidden letter comes back
-    var drift=.06*Math.sin(now/52000+m.ph)+(scrollY-m.top)*.00011;
-    var u0=clamp(m.mx-du/2+drift,0,1-du),v0=clamp(m.my-dv/2,0,1-dv);
-    for(var y=0;y<h;y++)for(var x=0;x<w;x++,k+=4){
-      var u=u0+du*x/(w-1),v=v0+dv*y/(h-1),cl=sample(mdat,u,v),a=smooth(.32,.85,cl)*.58;
-      if(a<=0){d[k+3]=0;continue;}
-      var g=clamp((sample(pdat,u,v)-.55)/.4);                                       // the painted shading, kept within a step of the canvas
-      d[k]=239+5*g;d[k+1]=234+6*g;d[k+2]=224+8*g;d[k+3]=a*255;
-    }
-    m.ctx.putImageData(m.img,0,0);
-  }
-
-  var hero=$('hero'),herosky=$('herosky'),land=$('landing'),main=$('paper'),top=$('top'),city=$('city'),room=$('aruaq'),kontakt=$('kontakt'),tall=false;
-  var seen={hero:true,main:false,land:false};
-
-  var tick=0;
-  function frame(now){
-    if(!source)return;
-    now=now||performance.now();
-    targets.forEach(function(t){if(t.on)paint(t);});
-    var misty=!still&&mists.some(function(m){return m.on;});
-    if(!misty)return;                  // only the mist over the big headings needs the small copy of the frame
-    // the clouds are slow: the small copy is read on every third video frame
-    if((!mdat||source!==video||tick++%3===0)&&!grab())return;
-    if(misty)mists.forEach(function(m){if(m.on)mistDraw(m,now);});
-  }
-  var looping=false;
-  function loop(){
-    if(video.paused){looping=false;return;}                     // starts again on 'playing'
-    looping=true;frame();
-    if(video.requestVideoFrameCallback)video.requestVideoFrameCallback(loop);else requestAnimationFrame(loop);
-  }
-  function refit(){
-    // on a screen taller than wide the sky is cropped where it stays open behind the headline (measured over the whole loop)
-    tall=innerWidth<innerHeight;
-    targets.forEach(function(t){t.ax=tall?t.axp:.5;});
-    targets.forEach(fit);
-    mists.forEach(function(m){mistSize(m);m.top=m.h.getBoundingClientRect().top+scrollY-innerHeight/2;});
-    frame();
-  }
-
-  poster.onload=function(){
-    source=poster;refit();onScroll();
-    requestAnimationFrame(function(){hero.classList.add('ready');});
-    watch();
-    // with reduced motion or data saving the sky stays the still picture; otherwise the video loads once the page has
-    if(still||(navigator.connection&&navigator.connection.saveData)){calms.forEach(function(b){b.hidden=true;});return;}
-    var start=function(){
-      video.src=innerWidth>=1920?'img/himmel/gemalt2-2560.mp4':innerWidth<=760?'img/himmel/gemalt2-960.mp4':'img/himmel/gemalt2-1280.mp4';      // phones take the 960 one (same packing), very wide windows the 2560 one
-      // the loop starts where the poster was taken: the headline stands in open sky, a few seconds before a cloud drifts across it
-      video.addEventListener('loadedmetadata',function(){video.currentTime=KLAR.t===null?16:KLAR.t;},{once:true});
-      video.addEventListener('playing',function(){source=video;if(!looping)loop();if(KLAR.t!==null&&!KLAR.held){KLAR.held=1;calms[0].click();}});
-      sky();
-    };
-    var later=function(){(window.requestIdleCallback||setTimeout)(start,{timeout:1500});};
-    if(document.readyState==='complete')later();else addEventListener('load',later,{once:true});
-  };
-  poster.onerror=function(){hero.classList.add('ready');calms.forEach(function(b){b.hidden=true;});};
-  setTimeout(function(){hero.classList.add('ready');},2500);
-  poster.src='img/himmel/gemalt2-poster.jpg';
-
-  // only what is on screen is drawn; the video plays only while some sky is in view
-  function watch(){
-    var io=new IntersectionObserver(function(list){
-      list.forEach(function(en){
-        var el=en.target;
-        if(el===hero)seen.hero=en.isIntersecting;
-        else if(el===land)seen.land=en.isIntersecting;
-        else if(el===main)seen.main=en.isIntersecting;
-        else if(el.id==='technik')seen.bau=en.isIntersecting;
-        targets.forEach(function(t){if(t.host===el)t.on=en.isIntersecting;});
-        mists.forEach(function(m){if(m.h===el)m.on=en.isIntersecting;});
-      });
-      if(source!==video||video.paused)frame();                    // the still poster or a paused sky: draw what just came into view
-      sky();
-    },{rootMargin:'120px'});
-    [hero,land,main,$('technik')].concat(mists.map(function(m){return m.h;})).forEach(function(h){io.observe(h);});
-  }
-
-  // the clouds move only while some sky is in view, and not at all when the visitor stops them
-  // (one button in the hero, one in the footer; both are the same switch)
-  var calms=[].slice.call(document.querySelectorAll('[data-calm]')),stopped=false;
-  function sky(){
-    if(still||!video.getAttribute('src'))return;
-    var live=seen.hero||seen.land||(seen.bau&&window.p4bau)||mists.some(function(m){return m.on;});      // Diese Seite moves only once someone takes it apart
-    if(!stopped&&live&&!document.hidden)video.play().catch(function(){});else video.pause();
-  }
-  document.addEventListener('visibilitychange',sky);
-  window.p4sky=sky;
-  calms.forEach(function(b){b.addEventListener('click',function(){
-    stopped=!stopped;
-    calms.forEach(function(c){var say=stopped?'Wolken bewegen':'Wolken anhalten';c.classList.toggle('off',stopped);if(c.id==='calm')c.setAttribute('aria-label',say);else c.textContent=say;});
-    hero.classList.toggle('calmed',stopped);sky();
-  });});
-
-  /* ----- scroll: the header follows the edges of the two skies; the pictures themselves never change ----- */
-  function onScroll(){
-    var vh=innerHeight,hh=hero.offsetHeight,g=clamp(scrollY/hh);
-    // the header: light letters over the sky, a pane of the canvas once the hero's edge has passed under it;
-    // over the landing it lets the pale sky through and takes ink letters
-    var th=top.offsetHeight,edge=hero.getBoundingClientRect().bottom,onland=land.getBoundingClientRect().top<=0;      // the whole header lies over the landing's sky
-    // on a short or narrow screen the contact text scrolls up under the header: then it is a solid pane again
-    var kr=kontakt.getBoundingClientRect(),kt=kontakt.firstElementChild.getBoundingClientRect().top,under=onland&&kt<th+8&&kr.bottom>0;
-    var rr=room.getBoundingClientRect(),dark=rr.top<=th+4&&rr.bottom>th;      // night the moment the room meets the header's lower edge
-    // over either sky the header is light letters on the sky's own shade, over the paper a pane of the canvas
-    top.classList.toggle('solid',under||!onland&&edge<=th);top.classList.toggle('past',!onland&&edge<=th);
-    top.classList.toggle('dark',dark);
-    top.style.setProperty('--cut',(onland?0:clamp(th+56-edge,0,th+56)).toFixed(1)+'px');
-    // the hero is a plain picture that scrolls away with the page; only the headline fades before it reaches the header
-    if(g<1||hero.style.getPropertyValue('--g')!=='1.000'){
-      if(!still&&KLAR.par)herosky.style.setProperty('--sy',(g*hh*KLAR.par).toFixed(1));
-      // the headline is gone before its letters reach the header's text: the fade runs over its last stretch below the header
-      var h1=hero.querySelector('h1'),fs=parseFloat(getComputedStyle(h1).fontSize),cap=h1.getBoundingClientRect().top+.08*fs,rest=h1.offsetTop+.08*fs;
-      var F=Math.max(24,Math.min(.7*fs,rest-th-4));
-      hero.style.setProperty('--g',g.toFixed(3));hero.style.setProperty('--hf',(1-smooth(th+4,th+4+F,cap)).toFixed(3));
-    }
-    // the landing: its sky is a plain picture; only the city rises a little as it comes in
-    var r=land.getBoundingClientRect();
-    if(r.top<vh&&!still)city.style.setProperty('--q',clamp((vh-r.top)/(vh*.9)).toFixed(3));
-  }
-  function layout(){land.style.setProperty('--foot',$('foot').offsetHeight+'px');}
-  var queued=0;
-  addEventListener('scroll',function(){if(!queued)queued=requestAnimationFrame(function(){queued=0;onScroll();});},{passive:true});
-  // a phone's address bar hiding or showing fires resize with only the height changed: nothing is re-measured then
-  var lastW=innerWidth,coarse=matchMedia('(pointer:coarse)').matches;
-  addEventListener('resize',function(){
-    if(!coarse||innerWidth!==lastW){lastW=innerWidth;layout();refit();}
-    onScroll();
-  });
-  layout();onScroll();
-  if(document.fonts&&document.fonts.ready)document.fonts.ready.then(function(){layout();refit();onScroll();});
-
-  // the address can be copied for those who do not use a mail program
-  var cp=$('copy'),say=$('copy-say'),ADDR='hallo@efe.works';
-  function told(ok){
-    say.textContent=ok?'Adresse kopiert: '+ADDR:'Kopieren nicht möglich. Die Adresse ist '+ADDR;
-    if(ok){cp.classList.add('done');clearTimeout(cp.t);cp.t=setTimeout(function(){cp.classList.remove('done');say.textContent='';},2600);}
-  }
-  function fallback(){                     // older browsers and pages without clipboard permission
-    var t=document.createElement('textarea');t.value=ADDR;t.setAttribute('readonly','');t.style.cssText='position:fixed;left:-99px;top:0;opacity:0';
-    document.body.appendChild(t);t.select();var ok=false;try{ok=document.execCommand('copy');}catch(e){}
-    t.remove();if(kb)cp.focus();told(ok);      // back to the button for keyboard users only: after a mouse or touch click no focus ring stays
-  }
-  var kb=false;
-  cp.addEventListener('click',function(e){
-    kb=e.detail===0;                       // a click from Enter or Space has no click count
-    if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(ADDR).then(function(){told(true);},fallback);else fallback();
-  });
-})();
-</script>
-<script>
-// how it is built: the picture comes apart into mask, text and sky once it is in view; the button puts it together again
-(function(){
-  var bau=document.getElementById('technik'),world=document.getElementById('world'),stack=document.getElementById('stack'),btn=document.getElementById('bautoggle');
-  if(!bau)return;
-  var still=matchMedia('(prefers-reduced-motion: reduce)').matches;
-  var tags=[].slice.call(world.querySelectorAll('.tag')),items=[].slice.call(bau.querySelectorAll('.legend li')),names=items.map(function(li){return li.querySelector('.pick');});
-  var paths=[].slice.call(document.querySelectorAll('#lines path')),explain=bau.querySelector('.explain'),e=0,anim=0;
-  function leaders(){
-    if(getComputedStyle(document.getElementById('lines')).display==='none')return;
-    var base=bau.getBoundingClientRect(),ex=explain.getBoundingClientRect().right+26-base.left;
-    tags.forEach(function(t,i){
-      var a=names[i].getBoundingClientRect(),b=t.getBoundingClientRect();
-      var x1=Math.max(a.right,items[i].querySelector('span').getBoundingClientRect().right)+12-base.left,y1=a.top+a.height/2-base.top,x2=b.left-base.left,y2=b.top-base.top;
-      var bend=Math.min(ex+(2-i)*18,x2-14);                     // the top line bends last, so it runs outside the other two
-      paths[i].setAttribute('d','M'+x1.toFixed(1)+' '+y1.toFixed(1)+' H'+bend.toFixed(1)+' L'+x2.toFixed(1)+' '+y2.toFixed(1));
-    });
-  }
-  function set(v){
-    e=v;var k=Math.max(0,Math.min(1,(e-.72)/.28));
-    world.style.setProperty('--e',e.toFixed(4));world.style.setProperty('--k',k.toFixed(4));bau.style.setProperty('--k',k.toFixed(4));
-    if(k>0)leaders();
-    btn.textContent=e>.5?'Zusammensetzen':'Zerlegen';
-    show();
-  }
-  function go(to,ms){
-    cancelAnimationFrame(anim);
-    if(still){set(to);return;}
-    var from=e,t0=performance.now();
-    anim=requestAnimationFrame(function step(t){
-      var k=Math.min(1,(t-t0)/ms);k=k<.5?4*k*k*k:1-Math.pow(-2*k+2,3)/2;
-      set(from+(to-from)*k);if(k<1)anim=requestAnimationFrame(step);
-    });
-  }
-  btn.addEventListener('click',function(){
-    if(e>.5){pinned='';items.forEach(function(x){x.querySelector('.pick').setAttribute('aria-pressed','false');});lift('');}
-    go(e>.5?0:1,1300);
-  });
-  // a legend entry lifts its layer out of the stack: on hover, on keyboard focus, and pinned by a click or a tap
-  // the wanted layer is kept, so a pick made while the stack is still closed shows once it opens
-  var pinned='',want='';
-  function lift(l){want=l||'';show();}
-  function show(){if(want&&e>.2)stack.dataset.focus=want;else delete stack.dataset.focus;items.forEach(function(li){li.classList.toggle('on',li.dataset.l===want);});}
-  items.forEach(function(li){
-    var b=li.querySelector('.pick'),l=li.dataset.l;
-    li.addEventListener('mouseenter',function(){lift(l);});li.addEventListener('mouseleave',function(){lift(pinned);});
-    b.addEventListener('focus',function(){lift(l);});b.addEventListener('blur',function(){lift(pinned);});
-    b.addEventListener('click',function(){
-      pinned=pinned===l?'':l;
-      items.forEach(function(x){x.querySelector('.pick').setAttribute('aria-pressed',x.dataset.l===pinned);});
-      lift(pinned);if(e<.5)go(1,1100);
-    });
-  });
-  addEventListener('resize',function(){if(e>.72)leaders();});
-  if(document.fonts&&document.fonts.ready)document.fonts.ready.then(function(){if(e>.72)leaders();});
-  set(0);
-  // it comes apart once in view, on the frame the sky stopped at (no video plays for it);
-  // the clouds move only when someone takes it apart or puts it together
-  function wake(){if(!window.p4bau){window.p4bau=true;if(window.p4sky)window.p4sky();}}
-  btn.addEventListener('click',wake);names.forEach(function(b){b.addEventListener('click',wake);});
-  if(still||!('IntersectionObserver' in window)){set(1);return;}
-  var io=new IntersectionObserver(function(l){if(l[l.length-1].isIntersecting){io.disconnect();go(1,1100);}},{threshold:.35});
-  io.observe(world);
-})();
-</script>
-<script>
-// six versions: drag across the picture or along the line, use the arrow keys or pick a number;
-// the next version comes through the one before it
-(function(){
-  var fig=document.getElementById('takes'),scrub=document.getElementById('scrub');if(!fig||!scrub)return;
-  var still=matchMedia('(prefers-reduced-motion: reduce)').matches;
-  var imgs=[].slice.call(fig.querySelectorAll('img')),input=scrub.querySelector('input');
-  var btns=[].slice.call(scrub.querySelectorAll('.steps button')),copy=[].slice.call(document.querySelectorAll('.takes .tk'));
-  var N=imgs.length,v=0,cur=-1,anim=0,used=false,aim=-1,say=document.getElementById('takes-say');
-  function name(n){return n===N-1?'Heute':'Fassung '+(n+1);}
-  function set(x){
-    v=Math.max(0,Math.min(N-1,x));
-    var k=Math.floor(v),f=v-k;
-    imgs.forEach(function(im,i){if(i)im.style.setProperty('--o',i<=k?1:i===k+1?f.toFixed(3):0);});
-    scrub.style.setProperty('--v',v.toFixed(3));
-    var n=aim>=0?aim:Math.round(v);
-    if(n!==cur){cur=n;input.value=n;
-      btns.forEach(function(b,i){b.classList.toggle('on',i===n);b.setAttribute('aria-pressed',i===n);});
-      copy.forEach(function(c,i){c.classList.toggle('on',i===n);c.setAttribute('aria-hidden',i!==n);});
-      imgs.forEach(function(im,i){im.setAttribute('aria-hidden',i!==n);});
-      input.setAttribute('aria-valuetext',name(n));
-    }
-  }
-  function announce(n){if(used)say.textContent=name(n)+'. '+copy[n].textContent.replace(/^(Fassung \d|Heute)/,'');}
-  function go(to,ms){
-    cancelAnimationFrame(anim);
-    aim=-1;
-    if(still||!ms){set(to);return;}
-    var from=v,t0=performance.now();aim=Math.round(to);
-    anim=requestAnimationFrame(function step(t){
-      var k=Math.min(1,(t-t0)/ms);k=k<.5?4*k*k*k:1-Math.pow(-2*k+2,3)/2;
-      if(k>=1)aim=-1;
-      set(from+(to-from)*k);if(k<1)anim=requestAnimationFrame(step);
-    });
-  }
-  function stop(){used=true;aim=-1;cancelAnimationFrame(anim);}
-  // the slider has six steps (arrow keys, Home, End); the picture fades between them
-  input.addEventListener('input',function(){stop();var n=+input.value;go(n,Math.abs(n-v)*200+220);announce(n);});
-  btns.forEach(function(b,i){b.addEventListener('click',function(){stop();go(i,Math.abs(i-v)*240+260);announce(i);});});
-  // the picture itself: drag sideways across it (a finger may be scrolling the page, so wait for a sideways move)
-  var drag=null;
-  function at(e){var r=fig.getBoundingClientRect();set((e.clientX-r.left)/r.width*(N-1));}
-  fig.addEventListener('pointerdown',function(e){drag={id:e.pointerId,x:e.clientX,on:e.pointerType!=='touch'};if(drag.on){stop();fig.setPointerCapture(e.pointerId);at(e);}});
-  fig.addEventListener('pointermove',function(e){
-    if(!drag||drag.id!==e.pointerId)return;
-    if(!drag.on&&Math.abs(e.clientX-drag.x)>8){drag.on=true;stop();fig.setPointerCapture(e.pointerId);}
-    if(drag.on)at(e);
-  });
-  ['pointerup','pointercancel'].forEach(function(n){fig.addEventListener(n,function(){if(drag&&drag.on){go(Math.round(v),260);announce(Math.round(v));}drag=null;});});
-  set(still?N-1:0);
-  if(still||!('IntersectionObserver' in window))return;
-  // once, when it comes into view: the six versions in a row, ending at today's
-  var io=new IntersectionObserver(function(list){
-    if(!list[0].isIntersecting)return;io.disconnect();
-    var i=0;
-    (function next(){ if(used||i>=N-1)return; setTimeout(function(){ if(used)return; i++; go(i,700); setTimeout(next,700); },i===0?900:1900); })();
-  },{threshold:.6});
-  io.observe(fig);
-})();
-</script>
-<script>
-// the films of the pages: loaded shortly before they come into view, playing only while they are on screen (and not paused);
-// the chapters are laid out to scale along the film's time, the blue line is the playhead
-// only one project film plays at a time: starting one pauses the one before
-function solo(v){var c=solo.cur;if(c&&c!==v&&!c.paused)c.pause();solo.cur=v;}
-(function(){
-  var still=matchMedia('(prefers-reduced-motion: reduce)').matches;
-  [].forEach.call(document.querySelectorAll('[data-film]'),function(box){
-    var v=box.querySelector('video'),pp=box.querySelector('.pp'),bar=box.parentNode.querySelector('.chapters');
-    var marks=bar?[].slice.call(bar.querySelectorAll('button')):[],prog=bar&&bar.querySelector('.prog'),cur=-1,seen=false,held=still;
-    var note=bar&&document.getElementById('chap-say'),seekSeq=0,pendingSeek=null;
-    var times=marks.map(function(b){return +b.dataset.t;});
-    // the posters further down load about a screen ahead, not with the page
-    if(v.dataset.poster){var setp=function(){v.poster=v.dataset.poster;};
-      if('IntersectionObserver' in window){var po=new IntersectionObserver(function(l){if(l[l.length-1].isIntersecting){po.disconnect();setp();}},{rootMargin:'1200px 0px'});po.observe(box);}else setp();}
-    function load(){
-      if(v.getAttribute('src'))return;
-      var lite=navigator.connection&&navigator.connection.saveData;
-      v.src=!lite&&box.clientWidth*Math.min(devicePixelRatio||1,2)>1100?v.dataset.src:v.dataset.small;
-    }
-    function show(){var off=v.paused;pp.classList.toggle('off',off);pp.setAttribute('aria-label','Film '+pp.dataset.name+(off?' abspielen':' anhalten'));}
-    function run(){if(seen&&!held){load();solo(v);v.play().catch(function(){});}else v.pause();}
-    function scale(){
-      var d=v.duration||(bar&&+bar.dataset.d);if(!d||!bar)return;
-      if(matchMedia('(max-width:960px)').matches){marks.forEach(function(b){b.style.removeProperty('--f');});return;}
-      marks.forEach(function(b,i){b.style.setProperty('--f',Math.max(.085,((times[i+1]||d)-times[i])/d).toFixed(4));});
-    }
-    var ticking=false;
-    function tick(){
-      var d=v.duration||1,t=v.currentTime,i=0;
-      if(prog)prog.style.setProperty('--p',(t/d).toFixed(4));
-      while(i<times.length-1&&t>=times[i+1]-.05)i++;
-      if(i!==cur&&marks.length){cur=i;marks.forEach(function(b,k){b.classList.toggle('on',k===i);if(k===i)b.setAttribute('aria-current','true');else b.removeAttribute('aria-current');});
-        if(note){note.innerHTML='';var nb=document.createElement('b');nb.textContent=marks[i].textContent+'.';note.appendChild(nb);note.appendChild(document.createTextNode(' '+marks[i].dataset.say));}
-        if(bar.scrollWidth>bar.clientWidth+1)bar.scrollTo({left:Math.max(0,marks[i].offsetLeft-24),behavior:still?'auto':'smooth'});}
-      if(seen&&!v.paused)requestAnimationFrame(tick);else ticking=false;
-    }
-    function startTick(){if(!ticking){ticking=true;requestAnimationFrame(tick);}}
-    scale();tick();show();
-    addEventListener('resize',scale);
-    v.addEventListener('loadedmetadata',scale);
-    v.addEventListener('playing',startTick);
-    v.addEventListener('seeked',function(){if(ticking)return;ticking=true;tick();});
-    v.addEventListener('play',show);v.addEventListener('pause',show);       // the button shows what the film is actually doing
-    pp.addEventListener('click',function(){if(v.paused){held=false;seen=true;load();solo(v);v.play().catch(function(){});}else{held=true;v.pause();}});
-    // a chapter is an explicit request: it plays even with reduced motion. play() starts inside the click,
-    // the seek follows as soon as the film knows its length
-    marks.forEach(function(b,i){b.addEventListener('click',function(){
-      load();held=false;seen=true;
-      var to=(b.dataset.seek?+b.dataset.seek:times[i])+.02;
-      if(prog)prog.style.setProperty('--p',(to/(v.duration||+bar.dataset.d)).toFixed(4));      // the playhead jumps with the click, not a frame later
-      var seq=++seekSeq;
-      function seek(){if(seq!==seekSeq)return;pendingSeek=null;v.currentTime=to;}
-      if(v.readyState>0)seek();else{v.preload='auto';if(pendingSeek)v.removeEventListener('loadedmetadata',pendingSeek);pendingSeek=seek;v.addEventListener('loadedmetadata',seek,{once:true});}
-      solo(v);v.play().catch(function(){});
-    });});
-    if(!('IntersectionObserver' in window)){load();return;}
-    new IntersectionObserver(function(l){if(l[l.length-1].isIntersecting)load();},{rootMargin:'200px 0px'}).observe(box);
-    new IntersectionObserver(function(l){seen=l[l.length-1].isIntersecting;run();},{threshold:.35}).observe(box);
-  });
-})();
-</script>
-<script>
-// Pitchside: either window of the pair opens to the full width the same way, with the page's own controls under the picture
-// (the app's demo, 1.5 MB, is fetched only when asked for). 1: the other window steps back; 2: this one grows into the freed
-// width while the text below slides along (FLIP); 3: the controls come up. Closing runs the same beats backwards.
-(function(){
-  var duo=document.getElementById('ps-duo'),app=document.getElementById('app'),head=document.getElementById('top');
-  if(!duo||!app)return;
-  var EASE='cubic-bezier(.65,0,.25,1)',GLIDE=780,busy=false;
-  function still(){return matchMedia('(prefers-reduced-motion: reduce)').matches||!app.animate;}
-  function phone(){return getComputedStyle(duo).display==='contents';}      // stacked: the windows are full width already and keep their places
-  function fade(el,out,o){
-    if(still()||!el)return null;o=o||{};
-    var k=[{opacity:1,transform:'none'},{opacity:0,transform:o.t||'none'}];if(!out)k.reverse();
-    return el.animate(k,{duration:o.d||300,delay:o.delay||0,easing:o.e||(out?'ease-in':'cubic-bezier(.2,.7,.2,1)'),fill:out?'forwards':'backwards'});
-  }
-  function beat(anims,then){anims=anims.filter(Boolean);if(!anims.length)return then();Promise.all(anims.map(function(a){return a.finished;})).then(then,then);}
-  function unfade(els){els.forEach(function(el){el.getAnimations().forEach(function(a){a.cancel();});});}
-  function boxes(el,out){if(getComputedStyle(el).display==='contents')[].forEach.call(el.children,function(c){boxes(c,out);});else out.push(el);return out;}
-  // FLIP: note where things are, change the layout, then let each glide from its old place; the window also scales
-  // (open and closed have the same 16:10 frame, so one uniform scale, and the end state is drawn at full sharpness)
-  function morph(P,change,settle){
-    if(still()){change();settle();return;}
-    var art=duo.parentElement,ms=[P.cap];
-    [].forEach.call(art.children,function(c){boxes(c,[]).forEach(function(b){if(!b.contains(P.win))ms.push(b);});});
-    if(art.nextElementSibling)ms.push(art.nextElementSibling);
-    var a0=P.win.getBoundingClientRect(),m0=ms.map(function(m){return m.getBoundingClientRect();});
-    change();settle();
-    var a1=P.win.getBoundingClientRect();
-    P.win.animate([{transformOrigin:'0 0',transform:'translate('+(a0.left-a1.left)+'px,'+(a0.top-a1.top)+'px) scale('+(a0.width/a1.width)+')'},{transformOrigin:'0 0',transform:'none'}],{duration:GLIDE,easing:EASE});
-    ms.forEach(function(m,i){
-      var r=m.getBoundingClientRect();if(!r.height||!m0[i].height)return;
-      var dx=m0[i].left-r.left,dy=m0[i].top-r.top;
-      if(Math.abs(dx)>.5||Math.abs(dy)>.5)m.animate([{transform:'translate('+dx+'px,'+dy+'px)'},{transform:'none'}],{duration:GLIDE,easing:EASE});
-    });
-  }
-  function mmss(t){t=Math.max(0,Math.floor(t||0));return Math.floor(t/60)+':'+('0'+t%60).slice(-2);}
-  // one window: its picture, its controls bar (labels come from the bar's data attributes), what starts and stops it
-  function panel(fig,win,triggers,getV,start,stop,reset){
-    var bar=fig.querySelector('.demo-bar'),pp=bar.querySelector('.dp'),track=bar.querySelector('.dtrack'),range=track.querySelector('input'),time=bar.querySelector('.dtime');
-    var P={fig:fig,win:win,bar:bar,pp:pp,cap:fig.querySelector('figcaption'),triggers:triggers,chrome:[].slice.call(win.querySelectorAll('.pp,.grow,.demo'))};
-    function upd(){
-      var v=getV();if(!v)return;var d=v.duration||+range.max,t=v.currentTime;
-      track.style.setProperty('--d',(t/d).toFixed(4));range.max=d.toFixed(1);range.value=t.toFixed(1);
-      range.setAttribute('aria-valuetext',mmss(t)+' '+bar.dataset.of+' '+mmss(d));time.textContent=mmss(t)+' / '+mmss(d);
-    }
-    function show(){var v=getV();if(!v)return;pp.classList.toggle('off',v.paused);pp.setAttribute('aria-label',v.paused?bar.dataset.off:bar.dataset.on);}
-    function toggle(){var v=getV();if(v.paused){solo(v);v.play().catch(function(){});}else v.pause();}
-    P.hook=function(v){
-      v.addEventListener('timeupdate',upd);v.addEventListener('loadedmetadata',upd);v.addEventListener('play',show);v.addEventListener('pause',show);
-      v.addEventListener('click',function(){if(fig.classList.contains('big'))toggle();});
-    };
-    pp.addEventListener('click',toggle);
-    range.addEventListener('input',function(){getV().currentTime=+range.value;upd();});
-    bar.querySelector('.dclose').addEventListener('click',function(){shut(P);});
-    triggers.forEach(function(t){if(t)t.addEventListener('click',function(){grow(P);});});
-    P.start=function(){start();show();upd();};P.stop=stop;P.reset=reset||function(){};
-    return P;
-  }
-  var figs=duo.children,film=figs[0].querySelector('.film'),fv=film.querySelector('video');
-  var F=panel(figs[0],film,[film.querySelector('.grow')],function(){return fv;},function(){
-    var lite=navigator.connection&&navigator.connection.saveData;
-    if(!lite&&fv.dataset.src&&fv.getAttribute('src')!==fv.dataset.src&&film.clientWidth*Math.min(devicePixelRatio||1,2)>1100){      // the big picture gets the big file, from the same moment
-      var t=fv.currentTime;fv.src=fv.dataset.src;fv.addEventListener('loadedmetadata',function(){fv.currentTime=t;},{once:true});
-    }
-    solo(fv);fv.play().catch(function(){});
-  },function(){});
-  F.hook(fv);
-  var av=null,A=panel(figs[1],app,[document.getElementById('demo'),app.querySelector('.grow')],function(){return av;},function(){
-    if(!av){
-      av=document.createElement('video');av.muted=true;av.loop=true;av.playsInline=true;av.preload='auto';
-      av.setAttribute('aria-label',app.dataset.label);av.src=app.dataset.video;app.appendChild(av);A.hook(av);
-      av.addEventListener('playing',function(){if(app.classList.contains('playing'))app.classList.add('live');});      // the still stays until the film has a frame
-      if('IntersectionObserver' in window)new IntersectionObserver(function(l){if(!l[l.length-1].isIntersecting&&!av.paused)av.pause();},{threshold:.2}).observe(app);
-    }
-    app.classList.add('playing');solo(av);av.play().catch(function(){});
-  },function(){if(av)av.pause();},function(){app.classList.remove('playing','live');});      // the still and its button come back with the new layout, not before
-  function other(P){return P===F?A:F;}
-  function grow(P){
-    if(busy||duo.classList.contains('wide'))return;busy=true;
-    var O=other(P),stack=phone();
-    beat([stack?null:fade(O.fig,true,{d:280,t:'translateY(10px) scale(.985)',e:'cubic-bezier(.4,0,1,1)'})].concat(P.chrome.map(function(c){return fade(c,true,{d:200});})),function(){
-      morph(P,function(){duo.classList.add('wide');P.fig.classList.add('big');P.bar.hidden=false;P.start();},function(){
-        var r=P.win.getBoundingClientRect(),bb=P.bar.getBoundingClientRect(),h=head.offsetHeight;
-        if(r.top<h+8||bb.bottom>innerHeight)scrollTo({top:scrollY+r.top-h-12,behavior:still()?'auto':'smooth'});
-      });
-      unfade([O.fig].concat(P.chrome));
-      fade(P.bar,false,{d:420,delay:stack?120:560,t:'translateY(8px)'});
-      P.pp.focus({preventScroll:true});busy=false;
-    });
-  }
-  function shut(P){
-    if(busy||!P.fig.classList.contains('big'))return;busy=true;
-    var O=other(P),stack=phone();
-    P.stop();
-    beat([fade(P.bar,true,{d:200,t:'translateY(6px)'})],function(){
-      morph(P,function(){duo.classList.remove('wide');P.fig.classList.remove('big');P.bar.hidden=true;P.reset();},function(){
-        var r=P.win.getBoundingClientRect(),h=head.offsetHeight;      // the window, not the duo: on the phone the duo has no box
-        if(r.top<h)scrollTo({top:scrollY+r.top-h-20});      // instant, before the new places are measured, so the glide stays continuous
-      });
-      unfade([P.bar]);
-      if(!stack)fade(O.fig,false,{d:480,delay:520,t:'translateY(10px) scale(.985)'});
-      P.chrome.forEach(function(c){fade(c,false,{d:300,delay:stack?200:760});});
-      var f=P.triggers.filter(function(t){return t&&t.offsetParent;})[0];if(f)f.focus({preventScroll:true});busy=false;
-    });
-  }
-})();
-</script>
-<script>
-// SLOPOLY: switch preview views in place, and mount the live game only when asked (expanding to full column width like Pitchside)
-(function(){
-  var grid=document.getElementById('sl-grid'),stage=document.getElementById('sl-stage'),play=document.getElementById('sl-play');
-  var tabs=document.getElementById('sl-tabs'),cap=document.getElementById('sl-cap'),bar=document.getElementById('sl-bar'),close=document.getElementById('sl-close');
-  var head=document.getElementById('top');
-  if(!grid||!stage||!play)return;
-  var views=[].slice.call(stage.querySelectorAll('[data-sl-view]'));
-  var btns=tabs?[].slice.call(tabs.querySelectorAll('button')):[];
-  var frame=null,still=function(){return matchMedia('(prefers-reduced-motion: reduce)').matches||!stage.animate;};
-  function pick(idx){
-    views.forEach(function(v,i){v.hidden=i!==idx;});
-    btns.forEach(function(b,i){b.setAttribute('aria-selected',i===idx?'true':'false');});
-    if(cap&&btns[idx])cap.textContent=btns[idx].dataset.cap;
-  }
-  btns.forEach(function(b,i){b.addEventListener('click',function(){pick(i);});});
-  function flip(change,after){
-    if(still()){change();if(after)after();return;}
-    var r0=stage.getBoundingClientRect();
-    change();
-    if(after)after();
-    var r1=stage.getBoundingClientRect();
-    if(!r0.width||!r1.width)return;
-    stage.animate([
-      {transformOrigin:'0 0',transform:'translate('+(r0.left-r1.left)+'px,'+(r0.top-r1.top)+'px) scale('+(r0.width/r1.width)+','+(r0.height/r1.height)+')'},
-      {transformOrigin:'0 0',transform:'none'}
-    ],{duration:520,easing:'cubic-bezier(.65,0,.25,1)'});
-  }
-  function openGame(){
-    if(frame)return;
-    if(window.solo)solo(null);
-    flip(function(){
-      grid.classList.add('playing');
-      stage.classList.add('playing');
-      if(tabs)tabs.hidden=true;
-      if(cap)cap.hidden=true;
-      if(bar)bar.hidden=false;
-    },function(){
-      var r=stage.getBoundingClientRect(),b=bar?bar.getBoundingClientRect():r,h=head?head.offsetHeight:64;
-      if(r.top<h+12||b.bottom>innerHeight)scrollTo({top:scrollY+r.top-h-14,behavior:still()?'auto':'smooth'});
-    });
-    frame=document.createElement('iframe');
-    frame.src=stage.dataset.src;
-    frame.title=stage.dataset.title||'SLOPOLY';
-    frame.allow='fullscreen; clipboard-write';
-    frame.addEventListener('load',function(){if(frame)stage.classList.add('live');},{once:true});
-    stage.appendChild(frame);
-    if(close)close.focus({preventScroll:true});
-  }
-  function closeGame(){
-    if(!frame)return;
-    frame.remove();frame=null;
-    flip(function(){
-      stage.classList.remove('playing','live');
-      grid.classList.remove('playing');
-      if(tabs)tabs.hidden=false;
-      if(cap)cap.hidden=false;
-      if(bar)bar.hidden=true;
-    },function(){
-      var r=stage.getBoundingClientRect(),h=head?head.offsetHeight:64;
-      if(r.top<h)scrollTo({top:scrollY+r.top-h-20});
-    });
-    play.focus({preventScroll:true});
-  }
-  play.addEventListener('click',function(e){e.stopPropagation();openGame();});
-  stage.addEventListener('click',function(){if(!frame)openGame();});
-  if(close)close.addEventListener('click',closeGame);
-  document.addEventListener('keydown',function(e){if(e.key==='Escape'&&frame)closeGame();});
-})();
-</script>
 </body>
 </html>
