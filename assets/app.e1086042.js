@@ -242,7 +242,7 @@ targets.forEach(function(t){t.on=true;});ensurePoster();
 }
 onLoad(function(){
 if(!lean)idle(function(){
-var vi=new Image(),src=url(matchMedia('(max-width:760px)').matches?MEDIA.varnish[960]:MEDIA.varnish[1600]);
+var vi=new Image(),src=url(matchMedia('(max-width:760px), (max-width:1700px) and (max-height:960px) and (max-resolution:1.1dppx)').matches?MEDIA.varnish[960]:MEDIA.varnish[1600]);
 vi.onload=vi.onerror=function(){ROOT.classList.add('varnish-on');};
 vi.src=src;
 },1000);
